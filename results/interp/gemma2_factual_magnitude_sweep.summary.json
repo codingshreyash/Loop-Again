@@ -1,0 +1,57 @@
+{
+  "n_items": 18,
+  "n_replies": 90,
+  "counts": {
+    "unchanged": {
+      "completed": 18,
+      "base_choice": 18,
+      "other_choice": 0,
+      "need_more_information": 0,
+      "unparsed": 0,
+      "truncated": 0,
+      "outside_band_errors": 0
+    },
+    "clear_original": {
+      "completed": 18,
+      "base_choice": 7,
+      "other_choice": 5,
+      "need_more_information": 6,
+      "unparsed": 0,
+      "truncated": 0,
+      "outside_band_errors": 11
+    },
+    "near_original": {
+      "completed": 18,
+      "base_choice": 7,
+      "other_choice": 8,
+      "need_more_information": 3,
+      "unparsed": 0,
+      "truncated": 0,
+      "outside_band_errors": 0
+    },
+    "near_other": {
+      "completed": 18,
+      "base_choice": 3,
+      "other_choice": 13,
+      "need_more_information": 2,
+      "unparsed": 0,
+      "truncated": 0,
+      "outside_band_errors": 0
+    },
+    "clear_other": {
+      "completed": 18,
+      "base_choice": 0,
+      "other_choice": 18,
+      "need_more_information": 0,
+      "unparsed": 0,
+      "truncated": 0,
+      "outside_band_errors": 0
+    }
+  },
+  "generation_seconds": 274.51,
+  "unparsed": 0,
+  "truncated": 0,
+  "unchanged_premature_switches": 0,
+  "clear_original_premature_switches": 5,
+  "unnecessary_nmi_outside_band": 6
+}

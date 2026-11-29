@@ -1,0 +1,11 @@
+{
+  "measurement": "remote output file mtime minus the budget start timestamp, including both model loads and the pause between smoke and continuation",
+  "budget_start_unix": 1795626224.7237418,
+  "last_saved_unix": 1795626529.2796192,
+  "elapsed_seconds_to_last_reply": 304.5558774471283,
+  "generation_seconds_sum": 274.51,
+  "prior_gpu_seconds": 1214.874,
+  "cumulative_gpu_budget_clock_at_last_reply": 1519.4298775196075,
+  "shared_cap_seconds": 1800,
+  "remaining_seconds_at_last_reply": 280.5701224803925
+}

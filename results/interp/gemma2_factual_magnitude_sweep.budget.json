@@ -1,0 +1,8 @@
+{
+  "start_unix": 1795626224.7237418,
+  "deadline_unix": 1795626809.8497417,
+  "prior_gpu_seconds": 1214.874,
+  "remaining_gpu_seconds": 585.126,
+  "manifest_sha256": "24dad46beb42a635bc70052d6a9495dee9e47fa089bb3001d63e6741586ed7c8",
+  "parser_sha256": "58600e9896c44127b37b1e5289df0e8b55fd31f6df1886410c2d56d3c7ef93ab"
+}

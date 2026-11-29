@@ -1,0 +1,26 @@
+{
+  "model": "google/gemma-2-9b-it",
+  "revision": "11c9b309abf73637e4b6f9a3fa1e92e615547819",
+  "torch": "2.8.0+cu126",
+  "transformers": "5.20.2",
+  "device": "NVIDIA A100 80GB PCIe",
+  "dtype": "bfloat16",
+  "attention": "eager",
+  "seed": 1684,
+  "decoding": {
+    "do_sample": false,
+    "max_new_tokens": 192,
+    "use_cache": true
+  },
+  "manifest_sha256": "206ac7f987b43aa03539f116a5281e70a0fad7488de8e910d782720dfbe3278a",
+  "parser_sha256": "58600e9896c44127b37b1e5289df0e8b55fd31f6df1886410c2d56d3c7ef93ab",
+  "budget": {
+    "start_unix": 1795624874.05132,
+    "deadline_unix": 1795625869.02332,
+    "prior_gpu_seconds": 805.028,
+    "remaining_gpu_seconds": 994.972,
+    "manifest_sha256": "206ac7f987b43aa03539f116a5281e70a0fad7488de8e910d782720dfbe3278a",
+    "parser_sha256": "58600e9896c44127b37b1e5289df0e8b55fd31f6df1886410c2d56d3c7ef93ab"
+  },
+  "conversation": "one generated turn1; five branches reuse its exact raw text"
+}
