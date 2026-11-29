@@ -1,0 +1,10 @@
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 91.05it/s]
+stop tokens: [1, 107]
+== e1_temp gemma2-9b: 0 pending jobs, cap 30 min
+== e1_temp done in 0.0 min
+== e2_wording gemma2-9b: 72 pending jobs, cap 15 min
+  challenge 72/72  0.3 min
+== e2_wording done in 0.3 min
+== e3_swap gemma2-9b: 0 pending jobs, cap 10 min
+== e3_swap done in 0.0 min
+DONE gemma2-9b ['e1_temp', 'e2_wording', 'e3_swap']: copy results/interp/aysure_contrast_gpu/gemma2-9b back

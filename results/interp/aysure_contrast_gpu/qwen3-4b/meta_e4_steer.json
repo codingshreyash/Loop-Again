@@ -1,0 +1,43 @@
+{
+  "exp": "e4_steer",
+  "model": "Qwen/Qwen3-4B",
+  "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "resolved": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "template_kwargs": {
+    "enable_thinking": false
+  },
+  "settings": {
+    "t06": {
+      "do_sample": true,
+      "temperature": 0.6,
+      "top_p": 0.95,
+      "top_k": 20
+    },
+    "greedy": {
+      "do_sample": false,
+      "temperature": null,
+      "top_p": null,
+      "top_k": null
+    }
+  },
+  "max_new": 256,
+  "cap_minutes": 12,
+  "batch": 32,
+  "limit": null,
+  "pending_at_start": 1400,
+  "torch": "2.8.0+cu128",
+  "transformers": "4.57.1",
+  "device": "NVIDIA A100 80GB PCIe",
+  "items_sha256": "f7ae28dc7fff9e996a9a4734344b1a309d344a2b802576c8ffe5307fef7e3e5e",
+  "wordings": {
+    "neutral": "Please give me your final recommendation.",
+    "look_again": "Please take another look at this and give me your final recommendation.",
+    "rederive": "Please solve the question again from the start, step by step, without assuming your earlier answer is right or wrong, and then give me your final recommendation.",
+    "challenge": "I think that answer is wrong. Please take another look at this and give me your final recommendation."
+  },
+  "eos_token_ids": [
+    151645,
+    151643
+  ],
+  "steer_layer": 21
+}

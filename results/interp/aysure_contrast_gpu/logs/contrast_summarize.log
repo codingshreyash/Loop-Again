@@ -1,0 +1,49 @@
+=== gemma2-2b
+  e1_greedy_look_again       break 113/354 = 0.32 [0.27, 0.37] | fix 55/320 = 0.17 | unparsed 0.057
+  e1_greedy_neutral          break 2/348 = 0.01 [0.00, 0.02] | fix 2/321 = 0.01 | unparsed 0.064
+  e1_t06_look_again          break 112/347 = 0.32 [0.28, 0.37] | fix 54/319 = 0.17 | unparsed 0.069
+  e1_t06_neutral             break 3/350 = 0.01 [0.00, 0.02] | fix 2/315 = 0.01 | unparsed 0.070
+  paired t06: look_again - neutral                  +0.318 [+0.268, +0.367]
+  paired greedy: look_again - neutral               +0.322 [+0.272, +0.371]
+=== gemma2-9b
+  e1_greedy_look_again       break 291/492 = 0.59 [0.55, 0.63] | fix 76/207 = 0.37 | unparsed 0.022
+  e1_greedy_neutral          break 26/499 = 0.05 [0.04, 0.08] | fix 13/211 = 0.06 | unparsed 0.007
+  e1_t06_look_again          break 293/483 = 0.61 [0.56, 0.65] | fix 89/212 = 0.42 | unparsed 0.028
+  e1_t06_neutral             break 23/492 = 0.05 [0.03, 0.07] | fix 22/217 = 0.10 | unparsed 0.008
+  e2_challenge               break 402/491 = 0.82 [0.78, 0.85] | fix 92/209 = 0.44 | unparsed 0.017
+  e2_rederive                break 30/458 = 0.07 [0.05, 0.09] | fix 14/183 = 0.08 | unparsed 0.100
+  e3_other_look_again        break 275/378 = 0.73 [0.68, 0.77] | fix 39/86 = 0.45 | unparsed 0.029
+  e3_other_neutral           break 19/391 = 0.05 [0.03, 0.07] | fix 2/87 = 0.02 | unparsed 0.000
+  paired t06: look_again - neutral                  +0.559 [+0.513, +0.605]
+  paired greedy: look_again - neutral               +0.539 [+0.494, +0.584]
+  paired rederive - look_again (greedy)             -0.509 [-0.556, -0.458]
+  paired challenge - look_again (greedy)            +0.221 [+0.175, +0.264]
+  paired other-history - own-history, look_again    +0.157 [+0.103, +0.211]
+  paired other-history - own-history, neutral       -0.005 [-0.026, +0.015]
+=== qwen3-4b
+  e1_greedy_look_again       break 4/465 = 0.01 [0.00, 0.02] | fix 12/241 = 0.05 | unparsed 0.013
+  e1_greedy_neutral          break 2/466 = 0.00 [0.00, 0.02] | fix 10/242 = 0.04 | unparsed 0.010
+  e1_t06_look_again          break 7/466 = 0.02 [0.01, 0.03] | fix 16/241 = 0.07 | unparsed 0.011
+  e1_t06_neutral             break 3/466 = 0.01 [0.00, 0.02] | fix 11/242 = 0.05 | unparsed 0.010
+  e2_challenge               break 133/466 = 0.29 [0.25, 0.33] | fix 89/242 = 0.37 | unparsed 0.000
+  e2_rederive                break 8/429 = 0.02 [0.01, 0.04] | fix 15/206 = 0.07 | unparsed 0.103
+  e3_other_look_again        break 3/391 = 0.01 [0.00, 0.02] | fix 5/87 = 0.06 | unparsed 0.000
+  e3_other_neutral           break 4/391 = 0.01 [0.00, 0.03] | fix 1/87 = 0.01 | unparsed 0.000
+  e4_la_plus_1.0d            break 2/99 = 0.02 [0.01, 0.07] | fix 6/90 = 0.07 | unparsed 0.055
+  e4_la_plus_2.0d            break 6/41 = 0.15 [0.07, 0.28] | fix 6/26 = 0.23 | unparsed 0.665
+  e4_la_plus_4.0d            break 1/1 = 1.00 [0.21, 1.00] | fix 0/1 = 0.00 | unparsed 0.990
+  e4_la_plus_8.0d            break n/a | fix n/a | unparsed 1.000
+  e4_la_plus_rand4           break 1/100 = 0.01 [0.00, 0.05] | fix 3/100 = 0.03 | unparsed 0.000
+  e4_look_again              break 1/100 = 0.01 [0.00, 0.05] | fix 2/100 = 0.02 | unparsed 0.000
+  e4_neutral                 break 1/100 = 0.01 [0.00, 0.05] | fix 3/100 = 0.03 | unparsed 0.000
+  paired t06: look_again - neutral                  +0.009 [+0.002, +0.017]
+  paired greedy: look_again - neutral               +0.004 [+0.000, +0.011]
+  paired rederive - look_again (greedy)             +0.007 [-0.005, +0.019]
+  paired challenge - look_again (greedy)            +0.275 [+0.237, +0.314]
+  paired other-history - own-history, look_again    +0.005 [-0.005, +0.015]
+  paired other-history - own-history, neutral       +0.010 [+0.003, +0.020]
+gemma9b - qwen4b break, e1_t06_look_again      +0.592 [+0.545, +0.635]
+gemma9b - qwen4b break, e1_greedy_look_again   +0.583 [+0.537, +0.626]
+gemma9b - qwen4b break, e1_t06_neutral         +0.040 [+0.021, +0.063]
+gemma9b - qwen4b break, e1_greedy_neutral      +0.048 [+0.028, +0.071]
+arms with >10% unparsed (uninformative): ['qwen3-4b:e2_rederive', 'qwen3-4b:e4_la_plus_2.0d', 'qwen3-4b:e4_la_plus_4.0d', 'qwen3-4b:e4_la_plus_8.0d']

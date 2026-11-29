@@ -1,0 +1,74 @@
+{
+  "model": {
+    "hf": "thinkingmachines/TML-d24-varloop-research",
+    "rev": "91a57fe2b779bbd12c0f74d1f518cbd5b84e8d0d"
+  },
+  "arms": {
+    "p3": [
+      "p3",
+      3,
+      3,
+      "forced"
+    ],
+    "p1": [
+      "p1",
+      1,
+      1,
+      "forced"
+    ],
+    "p5": [
+      "p5",
+      5,
+      5,
+      "forced"
+    ],
+    "mix35": [
+      "p3",
+      3,
+      5,
+      "forced"
+    ]
+  },
+  "torch": "2.8.0+cu128",
+  "forced_prefix": "<|message_model|><|content_text|>",
+  "max_new_cot": 512,
+  "cot_limit": 100,
+  "transformers": "5.24.1",
+  "device": "NVIDIA A100 80GB PCIe",
+  "seed": 1684,
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 1.0,
+    "top_k": 0
+  },
+  "reasoning_effort": "none",
+  "max_new": 160,
+  "max_cont": 192,
+  "batch": {
+    "1": 48,
+    "3": 40,
+    "5": 24
+  },
+  "reminder": null,
+  "eos_token_ids": [
+    200006,
+    200000
+  ],
+  "code_prefix": "choice_",
+  "letter_token_ids": [
+    64,
+    65,
+    66,
+    67,
+    68
+  ],
+  "loop": [
+    6,
+    18
+  ],
+  "cap_minutes": 110,
+  "limit": 200,
+  "feat_limit": 100,
+  "items_sha256": "f7ae28dc7fff9e996a9a4734344b1a309d344a2b802576c8ffe5307fef7e3e5e",
+  "parser": "final_line_parser.parse_final_line (visible text only)"
+}

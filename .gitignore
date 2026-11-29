@@ -33,3 +33,6 @@ report/*.snm
 
 # Arm B answer keys: hidden from labelers, never commit
 data/labeling/armb/keys/
+
+# Local-only activation dumps from the aysure GPU runs (large; kept on local disk)
+results/interp/aysure_*/**/*.pt
