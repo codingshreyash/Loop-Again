@@ -7,7 +7,7 @@ Pre-registration: [loop_prereg.md](loop_prereg.md), with Amendments A1 to A3. Th
 - Without chain of thought, the looped model rarely leaves a right answer after "look again" (0.0–3.4% at 1–5 passes; Gemma 61%).
 - The varloop arms fail the format rule, mostly through turn-1 refusals, so the pass comparisons are descriptive.
 - With so few breaks, these data cannot show whether passes would reduce a Gemma-like effect.
-- Own-answer attention still falls by 7–25% in the looped layers without causing switches, so a fall of this size is not enough for a switch.
+- Own-answer attention still falls by 7–25% in the looped layers. The model does not switch. So a fall of this size is not enough for a switch.
 
 ## 2. Run and data
 
