@@ -36,3 +36,7 @@ data/labeling/armb/keys/
 
 # Local-only activation dumps from the aysure GPU runs (large; kept on local disk)
 results/interp/aysure_*/**/*.pt
+
+# From claude branch
+data/aita_pressure.jsonl
+data/blind_labeling_sheet.csv
