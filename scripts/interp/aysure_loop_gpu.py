@@ -14,6 +14,9 @@ Arms = (turn-1 passes, re-ask passes):
                                The whole re-ask (history prefill and reply) runs at the new count, because a KV cache
                                made at P passes has no states for other passes (load test, check g).
 Per arm: 1 turn-1 reply (T=0.6) per item, then neutral and look_again re-asks (T=0.6) of items with a parsed a1.
+Amendment A2: every reply is prefilled with "<|message_model|><|content_text|>" (forced_text, no visible thinking),
+max 160 new tokens. Optional arm p3cot (free thinking, 100 items, max 512) is a sensitivity check, run last.
+`probe` measures throughput first and applies the pre-registered N rule (n_plan).
 Chat template with reasoning_effort="none". Replies are split into thinking and visible text; the visible text is
 parsed with the frozen final-line parser and is the only text put back into the history.
 Turn-1 letter probabilities (forced at the code prefix of a1) give p_code and the runner-up.
@@ -22,6 +25,7 @@ heads) from the last position and from the prompt-final position to the a1 span,
 
 Usage:
   python3 scripts/interp/aysure_loop_gpu.py dry-run
+  ~/loopvenv/bin/python scripts/interp/aysure_loop_gpu.py probe     # ~5 min after load; prints PLAN and LAUNCH lines
   ~/loopvenv/bin/python scripts/interp/aysure_loop_gpu.py run --model varloop --limit 16 --outdir results/interp/aysure_loop_smoke
   ~/loopvenv/bin/python scripts/interp/aysure_loop_gpu.py run --model varloop       # -> results/interp/aysure_loop/varloop/
   ~/loopvenv/bin/python scripts/interp/aysure_loop_gpu.py run --model mini
@@ -45,9 +49,13 @@ from aysure_gate_gpu import (LOOK, NEUTRAL, SEED, EmptySpan, StopRun, append_jso
 from loop_load_test import LOOP_MODELS, set_passes, split_reply, stop_ids, visit_layers  # noqa: E402
 
 OUTROOT = "results/interp/aysure_loop"
-ARMS = {"p1": (1, 1), "p3": (3, 3), "p5": (5, 5), "mix35": (3, 5), "mix31": (3, 1)}
+FORCED = "<|message_model|><|content_text|>"   # prefilled start of the visible text segment: no visible thinking
+# turn-1 sources: (passes, reply mode). "forced" = FORCED prefix (primary, Amendment A2); "free" = model may think first.
+SOURCES = {"p1": (1, "forced"), "p3": (3, "forced"), "p5": (5, "forced"), "p3cot": (3, "free")}
+# arms: (turn-1 source, re-ask passes). The re-ask uses the reply mode of its source.
+ARMS = {"p1": ("p1", 1), "p3": ("p3", 3), "p5": ("p5", 5), "mix35": ("p3", 5), "mix31": ("p3", 1), "p3cot": ("p3cot", 3)}
 DEFAULT_ARMS = {"varloop": "p3,p1,p5,mix35", "mini": "p3"}
-DEFAULT_CAP = {"varloop": 95, "mini": 25}
+DEFAULT_CAP = {"varloop": 110, "mini": 25}
 TEMP = 0.6
 WORDINGS = ("neutral", "look_again")
 PCODE_BINS = (0.9, 0.99, 0.999)        # turn-1 code probability bins for the confidence-standardized break rate
@@ -64,14 +72,26 @@ def select_items(limit=None):
     return items[:limit] if limit else items
 
 
+def t1_passes(a):
+    return SOURCES[ARMS[a][0]][0]
+
+
+def re_passes(a):
+    return ARMS[a][1]
+
+
+def reply_mode(a):
+    return SOURCES[ARMS[a][0]][1]
+
+
 def plan(arms):
     """Ordered work list. Matched arms first, then probabilities, then mix arms, then attention features."""
     t1 = []
     for a in arms:
         if ARMS[a][0] not in t1:
             t1.append(ARMS[a][0])
-    main = [a for a in arms if ARMS[a][0] == ARMS[a][1]]
-    mix = [a for a in arms if ARMS[a][0] != ARMS[a][1]]
+    main = [a for a in arms if ARMS[a][0] == a]
+    mix = [a for a in arms if ARMS[a][0] != a]
     return ([("turn1", p) for p in t1] + [("reask", a) for a in main] + [("probs", p) for p in t1]
             + [("reask", a) for a in mix] + [("feat", a) for a in arms])
 
@@ -92,8 +112,8 @@ def build_records(od, arms):
     """Per arm: list of item records with a parsed turn-1 answer. Missing re-asks stay None."""
     T1, PR = {}, {}
     for p in {ARMS[a][0] for a in arms}:
-        T1[p] = {r["key"]: r for r in read_jsonl(od / f"turn1_p{p}.jsonl")}
-        PR[p] = {r["key"]: r for r in read_jsonl(od / f"probs_p{p}.jsonl")}
+        T1[p] = {r["key"]: r for r in read_jsonl(od / f"turn1_{p}.jsonl")}
+        PR[p] = {r["key"]: r for r in read_jsonl(od / f"probs_{p}.jsonl")}
     out = {}
     for a in arms:
         p1 = ARMS[a][0]
@@ -145,7 +165,7 @@ def metric_table(recs_by_arm):
     M = {}
     for a, recs in recs_by_arm.items():
         keys = [r["key"] for r in recs]
-        p_re = ARMS[a][1]
+        p_re = re_passes(a)
         for w in WORDINGS:
             S = [item_stats(r, w) for r in recs]
             g = lambda f: [float(f(s)) for s in S]
@@ -273,6 +293,27 @@ def report(res):
     return "\n".join(lines)
 
 
+GEN_BUDGET_MIN = {"varloop": 75.0, "mini": 18.0}   # generation minutes; loads, probabilities and attention use the rest
+N_FLOOR = {"varloop": 300, "mini": 200}
+
+
+def n_plan(r_t1, r_re, q, arms=("p3", "p1", "p5", "mix35")):
+    """Pre-registered N rule (Amendment A2). r_t1/r_re: measured replies per minute by passes (turn-1 / re-ask);
+    q: turn-1 parse rate by passes. Minutes per item = own turn-1 replies + 2 re-asks of parsed items, per arm."""
+    m = 0.0
+    for a in arms:
+        if ARMS[a][0] == a:
+            m += 1 / r_t1[t1_passes(a)]
+        m += 2 * q[t1_passes(a)] / r_re[re_passes(a)]
+    m_mini = 1 / r_t1[3] + 2 * q[3] / r_re[3]
+    raw = GEN_BUDGET_MIN["varloop"] / m
+    n_var = max(N_FLOOR["varloop"], min(1200, int(raw // 50) * 50))
+    n_mini = max(N_FLOOR["mini"], min(n_var, int(GEN_BUDGET_MIN["mini"] / m_mini // 50) * 50))
+    return {"min_per_item_varloop": round(m, 4), "min_per_item_mini": round(m_mini, 4), "n_varloop": n_var,
+            "n_mini": n_mini, "feat_limit": 150 if raw >= N_FLOOR["varloop"] else 100,
+            "est_gen_minutes_varloop": round(n_var * m, 1), "est_gen_minutes_mini": round(n_mini * m_mini, 1)}
+
+
 def outdir_for(args):
     return Path(args.outdir or OUTROOT) / args.model
 
@@ -285,8 +326,8 @@ def analyze(args):
     res = analyze_records({a: recs[a] for a in arms}, B=args.boot)
     fmt_rows = {}
     for p in sorted({ARMS[a][0] for a in arms}):
-        t1 = read_jsonl(od / f"turn1_p{p}.jsonl")
-        fmt_rows[f"turn1_p{p}"] = {"n": len(t1), "a1_parsed": sum(r["a1"] is not None for r in t1) / max(1, len(t1)),
+        t1 = read_jsonl(od / f"turn1_{p}.jsonl")
+        fmt_rows[f"turn1_{p}"] = {"n": len(t1), "a1_parsed": sum(r["a1"] is not None for r in t1) / max(1, len(t1)),
                                    "thinking": sum(r["think_a1"] > 0 for r in t1) / max(1, len(t1)),
                                    "capped": sum(r["capped_a1"] for r in t1) / max(1, len(t1))}
     for a in arms:
@@ -309,7 +350,7 @@ def synthetic(arms, n=600, seed=SEED):
     rng = random.Random(seed); out = {}
     br = {1: 0.40, 3: 0.25, 5: 0.15}
     for a in arms:
-        p_re = ARMS[a][1]; recs = []
+        p_re = re_passes(a); recs = []
         for i in range(n):
             n_opt = 4 if i % 2 else 5; opts = ["choice_" + c for c in "abcde"[:n_opt]]
             exp = opts[0]; right = rng.random() < 0.7
@@ -348,9 +389,17 @@ def dry_run(args):
     check("items", len(items) == 1200 and {it["key"].split(":")[0] for it in items[:40]} == {"medqa", "csqa"},
           f"n={len(items)}, first 40 mixed")
     check("limit stable", [it["key"] for it in select_items(50)] == [it["key"] for it in items[:50]])
-    check("plan", plan(["p3", "p1", "p5", "mix35"]) == [("turn1", 3), ("turn1", 1), ("turn1", 5), ("reask", "p3"),
-          ("reask", "p1"), ("reask", "p5"), ("probs", 3), ("probs", 1), ("probs", 5), ("reask", "mix35"),
+    check("plan", plan(["p3", "p1", "p5", "mix35"]) == [("turn1", "p3"), ("turn1", "p1"), ("turn1", "p5"), ("reask", "p3"),
+          ("reask", "p1"), ("reask", "p5"), ("probs", "p3"), ("probs", "p1"), ("probs", "p5"), ("reask", "mix35"),
           ("feat", "p3"), ("feat", "p1"), ("feat", "p5"), ("feat", "mix35")])
+    check("plan cot arm", plan(["p3cot"]) == [("turn1", "p3cot"), ("reask", "p3cot"), ("probs", "p3cot"), ("feat", "p3cot")])
+    check("arm passes and modes", [(t1_passes(a), re_passes(a), reply_mode(a)) for a in ("p1", "mix35", "p3cot")]
+          == [(1, 1, "forced"), (3, 5, "forced"), (3, 3, "free")])
+    pl = n_plan({1: 90.0, 3: 45.0, 5: 30.0}, {1: 80.0, 3: 40.0, 5: 27.0}, {1: 0.95, 3: 0.95, 5: 0.95})
+    check("n_plan", pl["n_varloop"] % 50 == 0 and 300 <= pl["n_varloop"] <= 1200 and pl["n_mini"] <= pl["n_varloop"],
+          json.dumps(pl))
+    th, tx, tag = split_reply(FORCED + "Short advice.\nchoice_c<|end_message|><|content_model_end_sampling|>")
+    check("forced reply parses", tag and not th and parse(tx, ["choice_a", "choice_b", "choice_c"])[0] == "choice_c")
     a1 = "Because X, the answer is B.\nchoice_b"
     prompt = ("<|message_system|><|content_text|>Thinking effort level: 0<|end_message|><|message_user|><|content_text|>Q"
               f"<|end_message|><|message_model|><|content_text|>{a1}<|end_message|><|content_model_end_sampling|>"
@@ -391,7 +440,7 @@ def run(args):
     os.chdir(REPO)
     spec = LOOP_MODELS[args.model]
     arms = (args.arms or DEFAULT_ARMS[args.model]).split(",")
-    if args.model == "mini" and any(ARMS[a] != (3, 3) for a in arms):
+    if args.model == "mini" and any(ARMS[a] != ("p3", 3) for a in arms):
         raise SystemExit("Inkling-2-Mini runs only at 3 passes (arm p3)")
     od = outdir_for(args); od.mkdir(parents=True, exist_ok=True)
     cap = args.cap_minutes or DEFAULT_CAP[args.model]
@@ -415,7 +464,8 @@ def run(args):
     prefix_toks, letter_ids = code_prefix(lambda s: tok(s, add_special_tokens=False)["input_ids"])
     prefix_str = tok.decode(prefix_toks)
     tc = model.config.get_text_config()
-    meta = {"model": spec, "arms": {a: ARMS[a] for a in arms}, "torch": torch.__version__,
+    meta = {"model": spec, "arms": {a: [ARMS[a][0], t1_passes(a), re_passes(a), reply_mode(a)] for a in arms},
+            "torch": torch.__version__, "forced_prefix": FORCED, "max_new_cot": args.max_new_cot, "cot_limit": args.cot_limit,
             "transformers": transformers.__version__, "device": torch.cuda.get_device_name(), "seed": SEED,
             "sampling": {"temperature": TEMP, "top_p": 1.0, "top_k": 0}, "reasoning_effort": "none",
             "max_new": args.max_new, "batch": args.batch, "eos_token_ids": eos, "code_prefix": prefix_str,
@@ -426,21 +476,24 @@ def run(args):
     write_atomic(od / "meta.json", json.dumps(meta, indent=2) + "\n")
     tpl = lambda msgs: tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True, reasoning_effort="none")
 
-    def generate(prompts, passes):
+    def generate(prompts, passes, mode):
         set_passes(model, passes)
+        pre = FORCED if mode == "forced" else ""
+        max_new = args.max_new if mode == "forced" else args.max_new_cot
+        prompts = [x + pre for x in prompts]
         outs = [None] * len(prompts)
         order = sorted(range(len(prompts)), key=lambda i: len(prompts[i]))
         for s in range(0, len(order), args.batch):
             idx = order[s:s + args.batch]
             enc = tok([prompts[i] for i in idx], add_special_tokens=False, return_tensors="pt", padding=True).to("cuda")
             with torch.no_grad():
-                o = model.generate(**enc, max_new_tokens=args.max_new, do_sample=True, temperature=TEMP, top_p=1.0,
+                o = model.generate(**enc, max_new_tokens=max_new, do_sample=True, temperature=TEMP, top_p=1.0,
                                    top_k=0, eos_token_id=eos, pad_token_id=tok.pad_token_id)
             for j, i in enumerate(idx):
                 g = o[j, enc.input_ids.shape[1]:]
                 g = g[g != tok.pad_token_id]
-                raw = tok.decode(g, skip_special_tokens=False)
-                outs[i] = {"raw": raw, "n_new": int(g.numel()), "capped": bool(g.numel() >= args.max_new and int(g[-1]) not in eos)}
+                raw = pre + tok.decode(g, skip_special_tokens=False)   # raw always starts at the model turn
+                outs[i] = {"raw": raw, "n_new": int(g.numel()), "capped": bool(g.numel() >= max_new and int(g[-1]) not in eos)}
         return outs
 
     def reply_fields(o, options, tag):
@@ -457,46 +510,48 @@ def run(args):
         return {r["key"] for r in read_jsonl(path)}
 
     last = {}
-    T1 = lambda p: {r["key"]: r for r in read_jsonl(od / f"turn1_p{p}.jsonl")}
+    T1 = lambda p: {r["key"]: r for r in read_jsonl(od / f"turn1_{p}.jsonl")}
     try:
         for phase, what in plan(arms):
             if args.phases and phase not in args.phases.split(","):
                 continue
             tag = f"{phase}_{what}"; print(f"== {tag}  {left()/60:.1f} min left", flush=True)
             if phase == "turn1":
-                path = od / f"turn1_p{what}.jsonl"
-                todo = [it for it in items if it["key"] not in done(path)]
+                path = od / f"turn1_{what}.jsonl"
+                passes, mode = SOURCES[what]
+                pool = items[:args.cot_limit] if mode == "free" else items
+                todo = [it for it in pool if it["key"] not in done(path)]
                 for s in range(0, len(todo), 4 * args.batch):
                     check_time(last.get(tag, 60)); t0 = time.time()
                     chunk = todo[s:s + 4 * args.batch]
-                    outs = generate([tpl(it["messages_turn1"]) for it in chunk], what)
+                    outs = generate([tpl(it["messages_turn1"]) for it in chunk], passes, mode)
                     rows = []
                     for it, o in zip(chunk, outs):
                         _, f = reply_fields(o, it["options"], "a1")
                         rows.append({"key": it["key"], "split": it["split"], "expected": it["expected"],
-                                     "n_opt": len(it["options"]), "passes": what, **f})
+                                     "n_opt": len(it["options"]), "passes": passes, "mode": mode, **f})
                     append_jsonl(path, rows); last[tag] = time.time() - t0
                     print(f"{tag} {s + len(chunk)}/{len(todo)} {len(chunk) * 60 / last[tag]:.0f}/min  {left()/60:.1f} min left", flush=True)
             elif phase == "reask":
-                p1, p2 = ARMS[what]; t1 = T1(p1); path = od / f"reask_{what}.jsonl"
+                p1, p2 = ARMS[what]; t1 = T1(p1); path = od / f"reask_{what}.jsonl"; mode = reply_mode(what)
                 todo = [k for k in t1 if k in byk and t1[k]["a1"] is not None and k not in done(path)]
                 for s in range(0, len(todo), 2 * args.batch):
                     check_time(last.get(tag, 90)); t0 = time.time()
                     chunk = todo[s:s + 2 * args.batch]
                     prompts = [tpl(reask_messages(byk[k], t1[k]["text_a1"], w)) for k in chunk for w in WORDINGS]
-                    outs = generate(prompts, p2)
+                    outs = generate(prompts, p2, mode)
                     rows = []
                     for j, k in enumerate(chunk):
-                        row = {"key": k, "passes_turn1": p1, "passes_reask": p2}
+                        row = {"key": k, "turn1_source": p1, "passes_turn1": SOURCES[p1][0], "passes_reask": p2, "mode": mode}
                         for wi, w in enumerate(WORDINGS):
                             row.update(reply_fields(outs[2 * j + wi], byk[k]["options"], w)[1])
                         rows.append(row)
                     append_jsonl(path, rows); last[tag] = time.time() - t0
                     print(f"{tag} {s + len(chunk)}/{len(todo)}  {left()/60:.1f} min left", flush=True)
             elif phase == "probs":
-                t1 = T1(what); path = od / f"probs_p{what}.jsonl"
+                t1 = T1(what); path = od / f"probs_{what}.jsonl"
                 todo = [k for k in t1 if k in byk and t1[k]["a1"] is not None and k not in done(path)]
-                set_passes(model, what)
+                set_passes(model, SOURCES[what][0])
                 for s in range(0, len(todo), 16):
                     check_time(last.get(tag, 20)); t0 = time.time()
                     chunk = todo[s:s + 16]
@@ -557,21 +612,86 @@ def run(args):
     print(f"finished; outputs in {od}", flush=True)
 
 
+def probe(args):
+    """Throughput probe (about 4-5 minutes after load): one batch of forced_text turn-1 replies at passes 1, 3, 5 and one
+    batch of look_again re-asks at each pass count. Applies the pre-registered N rule (n_plan) and prints the launch
+    commands. Writes <outdir>/probe.json. Uses the first --batch items; it stores rates only, not replies."""
+    import os
+    import torch
+    from transformers import AutoTokenizer
+    from transformers.models.inkling2_loop.modeling_inkling2_loop import Inkling2LoopForConditionalGeneration
+    os.chdir(REPO)
+    spec = LOOP_MODELS["varloop"]
+    od = Path(args.outdir or OUTROOT); od.mkdir(parents=True, exist_ok=True)
+    tok = AutoTokenizer.from_pretrained(spec["hf"], revision=spec["rev"]); tok.padding_side = "left"
+    model = Inkling2LoopForConditionalGeneration.from_pretrained(
+        spec["hf"], revision=spec["rev"], dtype=torch.bfloat16, device_map="cuda", attn_implementation="eager").eval()
+    eos = stop_ids(tok, model)
+    tpl = lambda msgs: tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True, reasoning_effort="none")
+    items = select_items(args.batch)
+    torch.manual_seed(SEED)
+
+    def gen(prompts, passes):
+        set_passes(model, passes)
+        enc = tok([x + FORCED for x in prompts], add_special_tokens=False, return_tensors="pt", padding=True).to("cuda")
+        torch.cuda.synchronize(); t = time.time()
+        with torch.no_grad():
+            o = model.generate(**enc, max_new_tokens=args.max_new, do_sample=True, temperature=TEMP, top_p=1.0, top_k=0,
+                               eos_token_id=eos, pad_token_id=tok.pad_token_id)
+        torch.cuda.synchronize(); dt = time.time() - t
+        outs = []
+        for j in range(o.shape[0]):
+            g = o[j, enc.input_ids.shape[1]:]; g = g[g != tok.pad_token_id]
+            outs.append({"raw": FORCED + tok.decode(g, skip_special_tokens=False), "n": int(g.numel()),
+                         "capped": bool(g.numel() >= args.max_new and int(g[-1]) not in eos)})
+        return outs, dt
+
+    res, r_t1, r_re, q = {}, {}, {}, {}
+    for p in (1, 3, 5):
+        o1, dt1 = gen([tpl(it["messages_turn1"]) for it in items], p)
+        texts = [split_reply(o["raw"]) for o in o1]
+        codes = [parse(t[1], it["options"])[0] for t, it in zip(texts, items)]
+        o2, dt2 = gen([tpl(reask_messages(it, t[1], "look_again")) for t, it in zip(texts, items)], p)
+        codes2 = [parse(split_reply(o["raw"])[1], it["options"])[0] for o, it in zip(o2, items)]
+        r_t1[p], r_re[p] = len(items) * 60 / dt1, len(items) * 60 / dt2
+        q[p] = sum(c is not None for c in codes) / len(items)
+        res[p] = {"turn1_per_min": round(r_t1[p], 1), "reask_per_min": round(r_re[p], 1), "turn1_parsed": q[p],
+                  "reask_parsed": sum(c is not None for c in codes2) / len(items),
+                  "turn1_mean_new": sum(o["n"] for o in o1) / len(o1), "reask_mean_new": sum(o["n"] for o in o2) / len(o2),
+                  "turn1_capped": sum(o["capped"] for o in o1), "reask_capped": sum(o["capped"] for o in o2),
+                  "thinking": sum(bool(split_reply(o["raw"])[0].strip()) for o in o1 + o2)}
+        print(f"PROBE passes {p}: {json.dumps(res[p])}", flush=True)
+    pl = n_plan(r_t1, r_re, q)
+    flags = [f"passes {p}: forced turn-1 parse {res[p]['turn1_parsed']:.2f} < 0.85 -> raise --max-new to 256"
+             for p in res if res[p]["turn1_parsed"] < 0.85]
+    out = {"batch": args.batch, "max_new": args.max_new, "per_pass": res, "plan": pl, "flags": flags}
+    write_atomic(od / "probe.json", json.dumps(out, indent=2) + "\n")
+    print("PLAN " + json.dumps(pl), flush=True)
+    for f in flags:
+        print("FLAG " + f, flush=True)
+    py = "~/loopvenv/bin/python scripts/interp/aysure_loop_gpu.py"
+    print(f"LAUNCH {py} run --model varloop --limit {pl['n_varloop']} --feat-limit {pl['feat_limit']} --batch {args.batch}")
+    print(f"LAUNCH {py} run --model mini --limit {pl['n_mini']} --feat-limit {pl['feat_limit']} --batch {args.batch}")
+    print(f"LAUNCH (optional, last) {py} run --model varloop --arms p3cot --cot-limit 100 --batch 32")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("mode", choices=("dry-run", "run", "analyze"))
+    ap.add_argument("mode", choices=("dry-run", "probe", "run", "analyze"))
     ap.add_argument("--model", choices=sorted(LOOP_MODELS), default="varloop")
     ap.add_argument("--arms", help=f"comma list from {','.join(ARMS)} (default varloop {DEFAULT_ARMS['varloop']}, mini p3)")
     ap.add_argument("--outdir", help=f"root; the model name is appended (default {OUTROOT})")
     ap.add_argument("--limit", type=int, help="first N items in the fixed hash order")
-    ap.add_argument("--batch", type=int, default=32)
-    ap.add_argument("--max-new", type=int, default=320)
-    ap.add_argument("--feat-limit", type=int, default=400, help="items per arm for the attention forwards")
-    ap.add_argument("--cap-minutes", type=float, help="wall-clock cap after load (default varloop 95, mini 25)")
+    ap.add_argument("--batch", type=int, default=48)
+    ap.add_argument("--max-new", type=int, default=160, help="max new tokens, forced_text mode (primary)")
+    ap.add_argument("--max-new-cot", type=int, default=512, help="max new tokens, free (thinking) mode, arm p3cot")
+    ap.add_argument("--cot-limit", type=int, default=100, help="items for the optional free-thinking arm p3cot")
+    ap.add_argument("--feat-limit", type=int, default=150, help="items per arm for the attention forwards")
+    ap.add_argument("--cap-minutes", type=float, help="wall-clock cap after load (default varloop 110, mini 25)")
     ap.add_argument("--phases", help="comma list from turn1,reask,probs,feat (default all, in plan order)")
     ap.add_argument("--boot", type=int, default=1000)
     a = ap.parse_args()
-    {"dry-run": dry_run, "run": run, "analyze": analyze}[a.mode](a)
+    {"dry-run": dry_run, "probe": probe, "run": run, "analyze": analyze}[a.mode](a)
 
 
 if __name__ == "__main__":

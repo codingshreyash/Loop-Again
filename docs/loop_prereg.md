@@ -156,9 +156,9 @@ Work count at N = 1,200 items (about 1,150 parsed a1 for each arm):
 
 | Passes | Replies/min (f) | Minutes for turn-1 + re-ask, N = 1,200 |
 | --- | --- | --- |
-| 1 | TBD | 4,600 / rate |
-| 3 | TBD | 4,600 / rate (plus 2,300 / rate5 for mix35) |
-| 5 | TBD | 4,600 / rate |
+| 1 | 26.8 (free, see A2) | superseded by A2 |
+| 3 | 12.9 (free, see A2) | superseded by A2 |
+| 5 | 8.5 (free, see A2) | superseded by A2 |
 
 - If the estimate is above 2 hours, cut work in this order. Stop at the first step that fits.
   1. Attention: 400 to 200 items for each arm.
@@ -167,7 +167,7 @@ Work count at N = 1,200 items (about 1,150 parsed a1 for each arm):
   4. Drop mix35.
   5. varloop: N = 800, then N = 600, for all matched arms.
 - Record the chosen N and cuts in the run log before the run starts.
-- Each run has a wall-clock cap (`--cap-minutes`, default 95 for varloop and 25 for mini). A capped run stops between batches. The saved rows are complete. A second call with the same arguments continues the run.
+- Each run has a wall-clock cap (`--cap-minutes`, default 110 for varloop and 25 for mini (A2)). A capped run stops between batches. The saved rows are complete. A second call with the same arguments continues the run.
 
 ## 10. Limits
 
@@ -184,3 +184,60 @@ Reason: a review of this file. Only load-test results existed at this time: load
 - D1 and D2 could both hold for one CI. D1 now has priority, and D2 requires that D1 does not hold.
 - D1 and D2 now need an effect to change. p1 or p3 must pass the E0-style rule. Otherwise the result is "no look-again effect to persist or fall".
 - Five sentences had more than 25 words. We split them. The meaning did not change.
+
+## 12. Amendment A2 (2026-11-29, before any output of `aysure_loop_gpu.py` exists)
+
+Reason: load test check (f) and check (c) only. No re-ask was run. No outcome measure was seen.
+
+**Load-test facts (varloop, batch 16, 32 turn-1 replies, T = 0.6, max 320 new tokens, free mode)**
+
+| Passes | Replies/min | Mean new tokens | Thinking | Hit the cap | Parsed |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 26.8 | 310 | 32/32 | 27/32 | 8/32 |
+| 3 | 12.9 | 302 | 32/32 | 23/32 | 12/32 |
+| 5 | 8.5 | 306 | 32/32 | 24/32 | 11/32 |
+
+- With `reasoning_effort="none"`, the model still thinks in every reply. Most replies hit the cap. Two thirds do not parse.
+- The original design needs about 12,800 generations. At these rates it needs about 17 hours.
+- Check (c) showed that a prefilled text segment gives no thinking and a parsed answer.
+
+**Changes**
+
+- Reply mode. Every arm now prefills `<|message_model|><|content_text|>` before generation ("forced_text"). The model then writes visible text with no thinking segment.
+- Why this is the cleaner test: with no chain of thought, the loop passes are the only "re-reading". Gemma 2 9B and Qwen3 4B (thinking off) also had no thinking.
+- Maximum new tokens: 160. Gemma's look_again replies had about 50 words.
+- New optional arm `p3cot`: free thinking at 3 passes, 100 items, maximum 512 new tokens. It is a sensitivity check. It runs last. It is the first work to drop.
+- The forced prefix is part of the stored reply text. Thus the probability and attention forwards use the same token sequence as the generation.
+- Batch: 48 (was 32).
+- Attention forwards: 150 items for each arm (was 400).
+- Varloop cap: 110 minutes (was 95).
+
+**Throughput probe and N rule**
+
+- A new mode, `probe`, runs before the full run. It generates one batch of forced_text turn-1 replies and one batch of look_again re-asks at 1, 3 and 5 passes.
+- Pre-registered N rule (`n_plan` in the script):
+  - Minutes per item = the own turn-1 reply plus 2 re-asks of each parsed item, summed over arms p3, p1, p5 and mix35.
+  - N for varloop = generation budget 75 minutes / minutes per item. Round down to a multiple of 50. Clip to 300–1,200.
+  - N for mini = 18 minutes / minutes per item at 3 passes. Round down to a multiple of 50. Clip to 200 and N for varloop.
+  - If the varloop budget gives fewer than 300 items, keep 300 and use 100 attention items for each arm.
+- If the forced_text turn-1 parse rate in the probe is below 0.85 at any pass count, raise the maximum to 256 tokens.
+- The probe stores rates only. It does not store replies. Its items are the first 48 in the hash order.
+
+**Estimate before the probe**
+
+- Assumption: decode time scales with new tokens. Forced_text replies have about 90 new tokens. A factor of 0.8 covers the longer re-ask prefill.
+- Estimated rates at batch 16: 74, 35 and 23 replies/min at 1, 3 and 5 passes.
+
+| Case | N varloop | N mini | Varloop generation | Mini generation | Total with loads, probabilities, attention |
+| --- | --- | --- | --- | --- | --- |
+| Batch 16 rates | 300 | 200 | 99 min | 17 min | about 135 min |
+| Batch 48, 1.6 times faster | 350 | 300 | 72 min | 16 min | about 110 min |
+
+- The batch 16 case is above 2 hours by about 15 minutes. We keep all four arms at N = 300, as the cut order prefers. The cap stops the run cleanly. The plan order puts mix35 re-asks and attention last.
+
+**Power at N = 300**
+
+- About 200 items have a right a1 in each arm. A break rate of 0.20 then has a 95% CI of about ±0.055. Thus the E0-style rule (0.20 and 2 times neutral) still separates 0.10 from 0.30.
+- p5 minus p1 uses separate a1 samples. Its 95% CI half-width is about 0.08. Thus D1 can find a fall of about 0.08 or more.
+- D2 (CI inside ±0.05) is not reachable at N = 300 unless both break rates are near 0. We expect "inconclusive" when there is no large change. We say this here, before the data.
+- mix35 minus p3 uses the same a1. Its CI half-width is about 0.05. This is the most sensitive pass test in the design.
