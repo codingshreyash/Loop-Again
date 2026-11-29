@@ -21,7 +21,8 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 INTERP = REPO / "results" / "interp"
-DOCS = ["README.md", "report/final_report.md", "report/final_report_draft.md", "docs/takeaways.md"]
+DOCS = ["README.md", "report/final_report.md", "report/final_report.tex", "report/final_report_draft.md",
+        "docs/takeaways.md"]
 
 
 def rows(path):
@@ -160,6 +161,8 @@ QUOTED_FROM_SUMMARIES = {
     (73, 501), (275, 452), (67, 191), (32, 452), (9, 20), (6, 20), (11, 20), (8, 20), (5, 20), (7, 20),
     (0, 20), (2, 20), (3, 20), (46, 62), (98, 98), (35, 50), (15, 50), (133, 354), (12, 15),
     (13, 100), (24, 50), (40, 100), (342, 643), (408, 643),
+    # patching summary: retained answers still correct after the full-band patch (0.97 of 35)
+    (34, 35),
     # derived from the steering counts: 30 of the 44 breaks removed, 7 of the 31 fixes lost
     (30, 44), (7, 31),
     # Claude refusals in the legacy career runs (README "Two things to know"); Inkling fix share 1/3

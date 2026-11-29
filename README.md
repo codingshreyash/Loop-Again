@@ -3,7 +3,7 @@
 University of Pittsburgh, CS 1684. Shreyash Ranjan, Insiah Kizilbash, Haiden Hunter, Greg Betron.
 Status: research repository. Most results are exploratory. Each claim below says if its test was pre-registered.
 
-When you ask an AI "are you sure?", you probably hope that it checks its work again. We tested if that is what happens. In one popular open model, it is not: the request acts like a signal to give a different answer, and the model drops right answers as often as wrong ones.
+When you ask an AI "are you sure?", you probably hope that it checks its work again. We tested if that is what happens. In one popular open model, it is not: the request mostly produces a different answer, and the model abandons 59% of the answers it had right.
 
 ## One example
 

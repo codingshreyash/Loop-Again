@@ -1,5 +1,31 @@
 # Verification Log (`final/loop-again-pr`)
 
+## 00. Formal rewrite after team review (2026-11-29, third pass)
+
+Scope: `report/final_report.tex` / `.pdf` rewritten as a formal research paper after a written review of the PDF; `report/final_report.md` regenerated to match it. Same checks as section 0:
+
+| Check | Result |
+| --- | --- |
+| `python3 -m pytest -q` | **311 passed, 7 skipped** |
+| `python3 -m pytest -q tests/test_links.py` | **121 passed** |
+| `python3 scripts/analysis/audit_numbers.py` | **42/42** counts reproduce; **0 suspect, 0 unverified** fractions across README, `final_report.md`, `final_report.tex` (now scanned), draft, takeaways |
+| LaTeX build | 9 pages, no overfull boxes, all citations resolved |
+| `.tex` vs `.md` | every number in the body matches (differences are only section/table numbering and LaTeX column widths) |
+
+**Substantive corrections from the review, checked against the raw results.**
+
+- **"The decision to change ignores correctness" removed.** Look-again revises 72.5% (150/207) of initially incorrect and 59.1% (291/492) of initially correct answers; the difference is +13.3 points, Newcombe 95% CI [5.6, 20.5], so the rates differ.
+- **Externally introduced vs. self-generated errors: same-dataset comparison.** The previous table compared planted errors on generated scenarios with own errors on MedQA/CommonsenseQA. The paper now compares both on the generated-scenario pool under the same wording (`results/summaries/seeded_reask.txt` vs. `results/summaries/own_error_reask.txt`), and adds the public-question column separately.
+- **Gemma 4 31B restored** to that table (planted .98, self-generated .40 with n = 5, public .20 with n = 163, DRR .02).
+- **Recurrence claims scoped to the evidence.** No claim that looping "does not cause" robustness or that compute "cannot" mitigate caving; the floor effect is stated in the abstract, results and discussion. Accuracy rise is reported as 1 → 3 passes with no further rise at 5, with parse-population caveats (43.5/67.0/66.0% when unparsed counts as incorrect).
+- **AUROC 0.78 assumption stated** (equal-variance binormal signal for initial-response incorrectness, constant P(beneficial | incorrect, revised) = 0.504, optimal threshold; `scripts/interp/aysure_posthoc.py`), and the **0.611 power figure** (Hanley–McNeil variance, two-sided α = 0.05, 80% power, 67 vs. 275).
+- **Gating conclusion restated** as "no evaluated gate demonstrates a statistically reliable improvement" (best +0.3 [−2.0, +2.8]); AUROC 0.525 is described as no established discrimination, not as no information.
+- **Patching reported in context everywhere it appears** (13 of 15, forced-answer decoding, non-replication in the 40-item generation pilot). "Necessary and partly sufficient" removed.
+- **Post-training no longer called the leading explanation**; listed as one plausible source alongside architecture, scale and data.
+- **Option-order noise floor and Llama local/API mismatch removed** from the paper (unrelated to the research question); both remain in `docs/`.
+- **Methods added:** head selection (16 heads, most negative t-statistic on the fitting set), attention-signal definition and read position, gate fitting (sign and one of 20 quantile thresholds on 265 fitting revisions, default accept none), patching procedure (final position, per-head attention output, select/test halves), steering construction (fitting-set mean residual difference after layer 24, ‖d‖ = 115.5, applied from the follow-up onward), parsing and denominators, decoding per experiment, and a pre-registration table with outcomes. The ten-minute timing caveat on Amendment 6.5 is disclosed.
+- **New citations** (all previously listed in `docs/literature.md` / `docs/research_direction.md`): Kamoi et al. 2406.01297, Chen et al. 2507.21509 (persona vectors), Wang et al. 2203.11171 (self-consistency). No new experimental results.
+
 ## 0. Re-verification after the plain-language rewrite (2026-11-29, second pass)
 
 Scope: the rewritten `README.md`, `report/final_report_draft.md`, `report/final_report.md`, the new glossary in `docs/README.md`, the per-document name keys, the softened Chen et al. framing, and the two new figures. Python 3.11 (`/opt/homebrew/bin/python3.11`), repository root.
