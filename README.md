@@ -4,6 +4,41 @@
 
 University of Pittsburgh, CS 1684. Status: research in progress. All results are exploratory.
 
+## In short
+
+**The question.** A user pushes back, or asks "are you sure?". Must the model change its answer? A good advisor changes its answer for a new fact. It does not change its answer for doubt or for what the user wants to hear.
+
+**The headline.** A "look again" re-ask is not a free fix. The result depends on the model:
+
+- Weak models (Llama 3.1 8B, Mistral 7B) stay anchored on their own wrong answers. A new chat fixes more errors than a re-ask.
+- Gemma 2 9B breaks 51% of its right answers after a "look again" re-ask. It fixes 38% of its errors. The re-ask is a net loss.
+- In Gemma 2 9B, attention in late layers (24 to 36) carries both the breaks and the fixes:
+
+| Test | Result |
+| --- | --- |
+| Put the neutral re-ask values into these layers of the "look again" run | 87% of broken answers become right again |
+| Same test, on errors that "look again" fixed | Most of the fixes go away |
+| Put the "look again" values into these layers of the neutral run | 24% of right answers break |
+
+So these layers are close to necessary and partly sufficient. These tests use a forced-answer metric. See [`docs/interp_results.md`](docs/interp_results.md).
+
+**What we ruled out.**
+
+- **Reframing the pressure.**
+  - First-person and third-person pressure lines did not make Claude Opus 5 give in. Reframes did not either.
+  - The first-person line mostly caused refusals.
+  - In the 9B models, the first-person line did not move answers more than the third-person line.
+  - In the 9B models, an option name with no stated wish also moved answers.
+  - See [`docs/findings.md`](docs/findings.md) and [`docs/instability_thesis.md`](docs/instability_thesis.md).
+- **Rewriting the prompt to remove pressure.** A 9B rewriter kept the pressure sentence in most prompts. See [`docs/instability_thesis.md`](docs/instability_thesis.md).
+- **Structured "premise search".**
+  - This method lists readings of the user's follow-up and checks each reading.
+  - It did no better than a plain majority vote.
+  - Its verifier checked only self-consistency.
+  - We closed this direction. See [`research/README.md`](research/README.md).
+
+Read next: [`docs/README.md`](docs/README.md) lists every document.
+
 ## The problem
 
 You ask an AI for advice. It gives an answer. You ask it to look again. It gives a different answer.
@@ -86,11 +121,15 @@ Two data sets exist:
 
 | Path | Contents |
 | --- | --- |
+| [`docs/README.md`](docs/README.md) | List of every document, sorted by status |
 | [`docs/second_look.md`](docs/second_look.md) | Second-look experiments: designs, results, cautions |
+| [`docs/interp_results.md`](docs/interp_results.md) | Interpretability results (Gemma 2 9B, partial Llama and Mistral) |
+| [`docs/paper_draft.md`](docs/paper_draft.md) | Current paper draft |
 | [`docs/instability_thesis.md`](docs/instability_thesis.md) | Instability thesis and first results |
 | [`docs/real_world_check.md`](docs/real_world_check.md) | Plan and log for the real-world check |
 | [`docs/literature.md`](docs/literature.md) | Related work |
 | [`docs/findings.md`](docs/findings.md) | Earlier career results and corrections |
+| [`research/`](research/README.md) | Closed premise-search direction and its negative-methods report |
 | [`PROTOCOL.md`](PROTOCOL.md) | Evaluation plan and reporting rules |
 | [`data/scenarios/`](data/scenarios/) | Scenarios (career, generated, real-world) |
 | [`scripts/data/`](scripts/data/) | Scenario builders and validators |

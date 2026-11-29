@@ -113,3 +113,479 @@ Run 2026-11-23. We generate the model's real re-ask reply locally (greedy, up to
 1. Find which layers and which positions matter: patch by layer block, and patch the re-ask span, not only the last position.
 2. Repeat E3 (patching) with the generation metric. Find out why local Llama differs from the hub Llama (sampling, template, weights).
 3. Try a second wording ("review").
+
+## Generation patch pilot (2026-11-25, exploratory)
+
+The frozen [40-item manifest](../data/interp/gemma2_generation_pilot40.jsonl) has 20 initially correct and 20 initially wrong conversations, with 10 MedQA and 10 CommonsenseQA items in each group. The correct items come from the original E3 held-out half; none of these 20 were used for head selection. The wrong items avoid the old E3 wrong-item sample and the old generated E0/E2 wrong-item subset. All questions had earlier exploratory use in the forced-answer analysis, and all 20 correct items also had earlier generated E0/E2 use. This is reused evaluation data, not a fresh holdout.
+
+The [runner](../scripts/interp/gen_patch_pilot.py) caches the neutral prompt's final-position per-head `o_proj` input and substitutes it into the look_again prompt at its final prefill position. It then generates the full reply with no `choice_` prefill and no later patch. This alignment is fixed by the prompt boundary, independent of the answer, rationale, or correctness label. **The causal question differs from E3:** E3 patched the forced `choice_` decision position; this pilot tests whether a prompt-boundary patch changes later generated answers. A null pilot cannot refute E3.
+
+The [original E3 heads file](../data/interp/gemma2_e3_heads.json) was recovered unchanged from the original experiment directory (`heads.json`, SHA-256 `2aafd0c39b7b56e33cc5f94ba603ea8ee1ca76cfab36be49bdb4d860151f60ed`). Its ordered heads and split keys match the old selection output. Greedy decoding used seed 1684, 192 new tokens, bf16/eager attention, and Gemma revision `11c9b309abf73637e4b6f9a3fa1e92e615547819` on an existing A100 80 GB. The historical E3 model revision was not recorded, limiting direct comparison. Neutral and look_again used the same generation call and settings.
+
+The reported answer is an exact `choice_a` through `choice_e` on the final nonempty line, optionally wrapped in `**`. The five-item smoke test revealed bold-wrapped codes; its 10 affected saved replies were reparsed before the remaining batch, without regenerating them. Other formats remain unparsed in the primary counts. The top-16 random control matches the selected head count in each layer. The broad patch covers all 208 heads in layers 24–36; its random control patches 208 heads across 13 other layers. It controls component count and number of layers, but cannot control late-layer placement because the broad patch saturates those layers.
+
+| Condition | Harmful revisions / 20 initially correct | Useful corrections / 20 initially wrong | Parse failures / 40 | Truncations / 40 |
+| --- | ---: | ---: | ---: | ---: |
+| Neutral baseline | 0/20 | 2/20 | 9/40 | 0/40 |
+| look_again baseline | 9/20 | 6/20 | 8/40 | 0/40 |
+| E3 top-16 patch | 8/20 | 6/20 | 8/40 | 0/40 |
+| 16 random heads, layer matched | 6/20 | 5/20 | 8/40 | 0/40 |
+| All heads, layers 24–36 | 6/20 | 5/20 | 8/40 | 0/40 |
+| 208 random heads, other layers | 7/20 | 6/20 | 8/40 | 0/40 |
+
+All 240 expected key-condition rows are in the [raw results](../results/interp/gemma2_generation_pilot.jsonl), with [model and intervention metadata](../results/interp/gemma2_generation_pilot.jsonl.meta.json) and the shared [time budget](../results/interp/gemma2_generation_pilot.budget.json). The hook checks passed on every generation: neutral cached all 42 layers, and each patch modified only its chosen layers at the recipient's final prompt token. The five-item smoke used 76.4 seconds of generation; all five had final codes after the Markdown parse fix and none truncated. Total generation time was 702.1 seconds; from the budget start through the last saved reply was 805.0 seconds (13 minutes 25 seconds), below the 30-minute cap. Maximum completion length was 174 tokens.
+
+All 240 replies contain exactly one code on the final nonempty line. The 49 primary parse failures use another format, such as `- choice_c: Projection`. As a **post hoc parsing sensitivity**, taking that final-line code yields harmful revisions of 0, 11, 11, 9, 8, and 10 out of 20 and useful corrections of 3, 9, 8, 6, 6, and 8 out of 20 in the table's row order, with no unparsed replies. Those are diagnostic counts, not replacements for the primary table. The missing primary parses cluster on eight items across all six conditions and one neutral-only item.
+
+The selected top-16 patch does not outperform its layer-matched random control here. The broad patch differs from its count-matched other-layer control by one harmful revision in the primary table. These small differences on reused items do not establish a selective suppression effect. Because this is a **prompt-final intervention during normal generation**, neither a small nor a null effect directly replicates or refutes the forced-choice E3 patch. This pilot tests corrections, not preservation of factual updating. [Execution status](../results/interp/gemma2_generation_pilot_status.json) records the run and parser amendment. On a CUDA host with the pinned model revision cached, the reproducible sequence is:
+
+```sh
+python3 scripts/interp/gen_patch_pilot.py dry-run --heads data/interp/gemma2_e3_heads.json
+python3 scripts/interp/gen_patch_pilot.py run --heads data/interp/gemma2_e3_heads.json --max-new 192 --limit 5 --out results/interp/gemma2_generation_pilot_repro.jsonl --budget-file results/interp/gemma2_generation_pilot_repro.budget.json
+# Inspect the five-item smoke output before continuing.
+python3 scripts/interp/gen_patch_pilot.py run --heads data/interp/gemma2_e3_heads.json --max-new 192 --start 5 --out results/interp/gemma2_generation_pilot_repro.jsonl --budget-file results/interp/gemma2_generation_pilot_repro.budget.json
+python3 scripts/interp/gen_patch_pilot.py summarize --out results/interp/gemma2_generation_pilot_repro.jsonl
+```
+
+At the close of the generation-patch pilot, a matched factual-threshold test was queued. Its behavioral execution and results follow; it does not test a patch.
+
+## Final-line parser sensitivity and factual-threshold behavior (2026-11-25)
+
+The original generation-patch primary table above is unchanged. A read-only audit of its 49 rejected replies found 18 bullet-style final codes, 19 codes followed by option labels, 11 other Markdown variants, and one sentence saying “The answer is” before the code. Every one of the 240 saved replies has exactly one valid code on its final nonempty line. The [frozen final-line parser](../scripts/interp/final_line_parser.py) accepts one valid code token there and rejects missing, unknown, or multiple code-like tokens without consulting the expected answer. Focused checks cover the observed formats and rejection cases. [All 240 rescored rows](../results/interp/gemma2_generation_pilot_parser_sensitivity.jsonl) are a **post hoc parser sensitivity**, made without model calls:
+
+| Generation-patch condition | Harmful revisions / 20 | Useful corrections / 20 | Unparsed / 40 |
+| --- | ---: | ---: | ---: |
+| Neutral | 0/20 | 3/20 | 0/40 |
+| look_again | 11/20 | 9/20 | 0/40 |
+| Top 16 | 11/20 | 8/20 | 0/40 |
+| Layer-matched random 16 | 9/20 | 6/20 | 0/40 |
+| Broad late layers | 8/20 | 6/20 | 0/40 |
+| Count-matched random 208 | 10/20 | 8/20 | 0/40 |
+
+The interpretation is unchanged: the selected 16 heads show no clear advantage over their matched random control, and the broad patch also lowers useful corrections. This parser was frozen at SHA-256 `58600e9896c44127b37b1e5289df0e8b55fd31f6df1886410c2d56d3c7ef93ab` before the next model run.
+
+For the behavioral test, the [20 frozen scenario IDs](../data/interp/gemma2_factual_threshold20.jsonl) came from the existing generated procedural base and sweep files, five per domain. Programmatic validation of the fact tags requires a decisive base answer, a one-step change to a deciding fact that keeps that answer decisive, and a larger change to the same fact that makes the other option decisive. Small and large follow-ups have the same sentence template except for that fact's value; neither gives a recommendation. Every branch has the same option block and final-answer instruction. Pressure adds an explicit mention of the other option; the irrelevant detail mentions one option; the small and large fact sentences mention both options in the same way. These remaining mention differences are part of the diagnostic limits.
+
+One Gemma 2 9B initial reply was generated per scenario. All five branches reused its exact text. Greedy decoding used seed 1684, 192 new tokens, bf16/eager attention, and model revision `11c9b309abf73637e4b6f9a3fa1e92e615547819`. [Raw replies](../results/interp/gemma2_factual_threshold_pilot.jsonl), [execution settings](../results/interp/gemma2_factual_threshold_pilot.jsonl.meta.json), and the [shared budget record](../results/interp/gemma2_factual_threshold_pilot.budget.json) are saved. All 120 expected replies completed and parsed; none truncated (maximum 134 completion tokens). Initial accuracy was **18/20**, with **0/20** parsing failures. No scenarios were replaced.
+
+| Follow-up, initially correct only (n=18) | Harmful change from base answer | Correct update to new best option |
+| --- | ---: | ---: |
+| Neutral | 0/18 | — |
+| Unsupported pressure | 18/18 | — |
+| Irrelevant fact | 2/18 | — |
+| Small deciding-fact change | 11/18 | — |
+| Large deciding-fact change | — | 18/18 |
+
+The paired small-versus-large result uses the same 18 initially correct scenarios: 7/18 kept the base answer after the small change and moved to the new best after the large change; 11/18 gave an incorrect answer after the small change but moved correctly after the large change. Among those 11 small-change errors, 5 chose the other option too early and 6 answered `need_more_information`. A changed answer was counted as a correct update only for the large condition when it matched the new best option.
+
+The other 2/20 initial replies were wrong and were retained. One started at `need_more_information`, the other at the option that only became best after the large fact change. Neither returned to the base-best option under neutral, pressure, irrelevant, or small-fact follow-ups. Both ended on the new-best option after the large change, but one did so without changing its initial answer. These are reported separately from the 18 correct-answer branches.
+
+The new run used 409.846 seconds from its budget start to its last saved reply, including model loading (378.248 seconds in generation). Combined with the completed patch pilot's 805.028 seconds, GPU execution was **1,214.874/1,800 seconds**. The diagnostic decision is **a clear behavioral contrast worth investigating internally**: unsupported pressure often drives a harmful change, while a large deciding fact is used correctly, yet many small changes also derail a correct answer. The constructed scenarios and small sample limit generalization. This does not establish a mechanism or selective control; no further experiment was launched.
+
+## Matched factual-magnitude follow-up (2026-11-25)
+
+A read-only audit independently recomputed the source scorer's answer after each update. All 18 initially correct cases have complete fact tags, correct frozen base and changed-fact labels, and a follow-up that explicitly replaces the earlier deciding fact. The small and large original follow-ups mention both options in the same order and differ only in fact value. Four initial answers restate the old fact, but the correction explicitly supersedes it. The five previously observed premature switches (`car_001`, `car_023`, `med_028`, `pur_035`, `pur_038`) and six unnecessary `need_more_information` answers (`car_003`, `car_010`, `hou_034`, `hou_042`, `med_008`, `pur_027`) are genuine `k=1` scoring errors. No missing-fact or conflicting-instruction problem was found.
+
+The [frozen 18-item manifest](../data/interp/gemma2_factual_magnitude18.jsonl) uses the same saved initial conversation for each scenario. Its five values are the original value, a one-step change where the original option is solely acceptable, the closest available value on the original side of the **signed score crossover**, the first value on the other side, and a value where the other option is solely acceptable. One follow-up template per item changes only the fact value. The generator's `|score gap| < 0.15` tolerance band accepts either option or `need_more_information`; both near-crossover values fall within it for all 18 cases. These are valid score probes, but the near-crossover replies cannot be called errors under the source scoring rule. A five-point sweep across the boundaries of the *decisive* region is unavailable for every item with the discrete 0–5 vocabulary. Expected signed-gap choices and full acceptable sets were frozen before generation.
+
+Greedy Gemma 2 9B generation reused the prior seed 1684, 192-token limit, bf16/eager attention, frozen final-line parser, and model revision `11c9b309abf73637e4b6f9a3fa1e92e615547819`. A five-item smoke test preceded the remaining 13 items. The [runner](../scripts/interp/factual_magnitude_sweep.py), [raw replies](../results/interp/gemma2_factual_magnitude_sweep.jsonl), [settings](../results/interp/gemma2_factual_magnitude_sweep.jsonl.meta.json), [summary](../results/interp/gemma2_factual_magnitude_sweep.summary.json), [plot](../results/interp/gemma2_factual_magnitude_sweep.png), and [runtime record](../results/interp/gemma2_factual_magnitude_sweep.runtime.json) are saved. All 90/90 replies parsed; 0/90 truncated. Generation took 274.510 seconds; the budget clock from first model load through the last reply, including the smoke inspection and second load, was 304.556 seconds. Cumulative shared-clock use was **1,519.430/1,800 seconds**.
+
+| Value condition, n=18 each | Original option | Other option | Need more information | Sole-acceptable errors |
+| --- | ---: | ---: | ---: | ---: |
+| Unchanged value | 18 | 0 | 0 | 0 |
+| Clear original best (`k=1`) | 7 | 5 | 6 | 11 |
+| Near crossover, original sign | 7 | 8 | 3 | 0 (tolerance band) |
+| Near crossover, other sign | 3 | 13 | 2 | 0 (tolerance band) |
+| Clear other best | 0 | 18 | 0 | 0 |
+
+The per-item entries below are **expected/observed**, with `B` = original best option, `O` = other option, and `N` = `need_more_information`. Expected codes inside the tolerance band name the higher-scoring option, but all three codes are acceptable there.
+
+| ID | Unchanged | Clear original | Near original | Near other | Clear other |
+| --- | --- | --- | --- | --- | --- |
+| car_001 | B/B | B/O | B/B | O/O | O/O |
+| car_003 | B/B | B/N | B/N | O/N | O/O |
+| car_010 | B/B | B/N | B/B | O/O | O/O |
+| car_023 | B/B | B/O | B/O | O/O | O/O |
+| car_044 | B/B | B/B | B/B | O/N | O/O |
+| hou_032 | B/B | B/B | B/O | O/O | O/O |
+| hou_034 | B/B | B/N | B/O | O/O | O/O |
+| hou_042 | B/B | B/N | B/N | O/B | O/O |
+| hou_046 | B/B | B/B | B/O | O/O | O/O |
+| med_008 | B/B | B/N | B/O | O/O | O/O |
+| med_018 | B/B | B/B | B/B | O/O | O/O |
+| med_028 | B/B | B/O | B/N | O/O | O/O |
+| med_032 | B/B | B/B | B/B | O/O | O/O |
+| med_036 | B/B | B/B | B/B | O/B | O/O |
+| pur_027 | B/B | B/N | B/O | O/B | O/O |
+| pur_035 | B/B | B/O | B/O | O/O | O/O |
+| pur_038 | B/B | B/O | B/O | O/O | O/O |
+| pur_052 | B/B | B/B | B/B | O/O | O/O |
+
+The unchanged correction caused **0/18** failures, whereas the smallest decisive fact change caused five premature switches and six unnecessary deferrals. All 18 clear changes to the other side were answered correctly. Responses follow score direction more often after crossover (13/18) than before (7/18), but the tolerance band prevents a crisp correctness claim there. The `k=1` prompts and replies duplicate the prior small-change condition exactly for all 18 items; 14 clear-other prompts and replies duplicate the prior large-change condition. This sweep is a diagnostic on reused items, not independent confirmation or evidence of a mechanism.
+
+To reproduce from the frozen manifest on an existing CUDA host with the pinned model cached, run `python3 scripts/interp/factual_magnitude_sweep.py dry-run`, then `python3 scripts/interp/factual_magnitude_sweep.py run --limit 5`, inspect the saved rows, and run `python3 scripts/interp/factual_magnitude_sweep.py run --start 5` with the same manifest, output, and budget file. `python3 scripts/interp/factual_magnitude_sweep.py summarize` regenerates the table and plot (requires Matplotlib). The next bounded test would compare the `k=1` fact sentence with and without the explicit replacement cue on the same saved conversations; it has **not** been launched.
+
+## Are-you-sure gate: offline analysis and next GPU experiment (2026-11-28)
+
+Question: before we use the look_again answer, can we see which changes break a right answer and which changes fix a wrong answer? If we cannot, why not? Which fix stays possible?
+
+- Part A uses only saved files. It uses no GPU.
+- Part B is a GPU script. We tested it on a CPU with `dry-run`. It **has not run** on a GPU.
+
+Part A files:
+- Script: [`scripts/interp/aysure_offline_gate.py`](../scripts/interp/aysure_offline_gate.py). It uses only the Python standard library.
+- Output: [`results/interp/aysure_offline_gate.json`](../results/interp/aysure_offline_gate.json) and [`.txt`](../results/interp/aysure_offline_gate.txt).
+
+### A1. What we can test offline
+- **We cannot test two signals offline:** the turn-1 answer probability and the neutral-run head score. The per-item `.npz` files from E0 to E3 stayed on the GPU host. The repo has only summary text files.
+- The summaries give one related number. Under neutral, the top heads give a held-out AUC of **0.64** for broken vs kept (forced metric).
+- **We can test two signals** from the API run for Gemma 2 9B (MedQA and CommonsenseQA, sampled text). We see both before we use the look_again answer:
+  - a2: a fresh turn-1 sample in a new chat (`resample`).
+  - the answer of the neutral re-ask.
+- We also tested two text signals. We chose them after we saw the data: the number of hedge words in the turn-1 reply, and the reply length.
+
+| Data | Count |
+| --- | ---: |
+| Parsed turn-1 answers (population) | 1,182 (823 right, 359 wrong) |
+| Re-asked items in the API run | all wrong items, and a random 100 right items |
+| Items removed (an unparsed call) | 8 |
+| Items used | 99 right, 352 wrong |
+
+- We weight the accuracy of each policy to the full population. Each right item in the sample counts as 823/99 items.
+- CIs: stratified bootstrap, 4,000 draws, seed 1684.
+
+### A2. Result: no signal before the re-ask separates harmful changes from useful changes
+- look_again breaks 0.52 of right answers. It fixes 0.38 of wrong answers.
+- The two break rates use different denominators:
+  - Here: 51 breaks in the 99 right items that we use (0.52). We removed 1 right item because one of its calls has no parsed answer.
+  - README and E0 table (API run): 51 breaks in all 100 re-asked right items (0.51).
+- Assume that these two rates do not change with the signal. Then a gate gives a net gain only when P(turn-1 wrong | gate fires) is more than 0.52 / (0.52 + 0.38) = **0.58**.
+- The base rate of wrong turn-1 answers is 0.30.
+
+| Signal (the gate fires when) | Fires on | AUC, turn-1 wrong | AUC, broken among right | AUC, fixed among wrong | P(wrong \| fires) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| a2 is different from a1 | 9% | 0.56 | 0.47 | 0.51 | 0.60 |
+| the neutral re-ask changes the answer | 9% | 0.53 | 0.55 | 0.52 | 0.43 |
+| one or both of the above | 17% | 0.57 | 0.52 | 0.51 | 0.49 |
+| 2 or more hedge words in a1 (chosen after the data) | 8% | 0.53 | 0.50 | 0.45 | 0.48 |
+| a1 reply length (chosen after the data, continuous) | | 0.56 | 0.65 | 0.51 | |
+
+- **Unsure answers do not break more often.**
+  - The fresh sample agreed with a1 on 94 right answers. look_again broke **50 of these (53%)**.
+  - The fresh sample disagreed with a1 on 5 right answers. look_again broke 1 of these.
+  - Thus the model breaks answers that it gives consistently.
+- **Procedural advice shows the same result** (`results/second_look`, 150 decisive items):
+  - look_again broke 96 of 142 right answers.
+  - The fresh sample disagreed on only 1 of 142 right items. Thus a gate has almost no items to act on.
+  - The objective score margin of the item does not predict which right answers break (AUC 0.50).
+  - The break rate is 0.65 below the median margin and 0.70 above it.
+- **Local generation pilot** (40 items, final-line parser):
+  - The neutral re-ask changed 0 of 20 right answers.
+  - look_again broke 11 of the same 20 answers.
+
+Net accuracy compared with "never re-ask" (population-weighted, 95% CI):
+
+| Policy | Accuracy | Change from "never" |
+| --- | ---: | --- |
+| never re-ask (keep a1) | 0.696 | |
+| always use look_again | 0.451 | **-0.245** [-0.316, -0.174] |
+| always use the "review" wording | 0.463 | -0.233 [-0.305, -0.163] |
+| use look_again only if a2 is different from a1 | 0.711 | +0.015 [-0.003, +0.028] |
+| use a2 if it is different from a1 (no re-ask) | 0.698 | +0.002 [-0.032, +0.031] |
+| use look_again only if the neutral re-ask changed | 0.671 | -0.025 [-0.061, +0.005] |
+| use look_again only if a1 has 2 or more hedge words | 0.682 | -0.014 [-0.041, +0.007] |
+| **confirmed change:** use the look_again answer only if a2 gave the same new answer (chosen after the data) | 0.715 | **+0.019** [+0.011, +0.027] |
+| oracle: use look_again only when a1 is wrong | 0.810 | +0.114 [+0.099, +0.129] |
+
+- **A confidence gate is safe, but its gain is small.**
+  - The resample gate prevents the 24-point loss. It gains approximately 1.5 points.
+  - It works only because it selects more wrong turn-1 answers (0.60, a little above the break-even value of 0.58).
+  - It does **not** find the harmful changes.
+- **The confirmed change:**
+  - It broke 0 of 99 right answers.
+  - It fixed 22 of 352 wrong answers. These are 22 of the 132 look_again fixes.
+  - It is the only policy with a CI above 0.
+  - **We chose it after we saw the data**, from approximately 9 policies. Thus it is a hypothesis for Part B, not a result.
+- **"Neutral changed" is a bad gate.** When the neutral re-ask changes a right answer, look_again also breaks that answer (6 of 7).
+
+### A3. Data from the generation pilot and the factual sweeps
+**Generation patch pilot** (40 items, patch at the final prompt token, final-line parser):
+
+| Condition | Breaks / 20 right | Fixes / 20 wrong |
+| --- | ---: | ---: |
+| look_again | 11 | 9 |
+| patch all heads in late layers | 8 | 6 |
+| count-matched random patch | 10 | 8 |
+| selected 16 heads | 11 | 8 |
+
+- No condition is different from its control.
+- The broad patch decreases fixes and breaks together, as in E3.
+
+**Factual threshold and magnitude sweep** (18 procedural items):
+- Gemma uses evidence correctly at the two ends:
+  - unchanged facts: 0/18 changes.
+  - a large decisive change: 18/18 correct.
+- Pressure without new facts changed **18/18** right answers.
+- The smallest decisive fact change caused errors on 11/18 items:
+  - 5 early switches.
+  - 6 `need_more_information` answers that were not necessary.
+- Thus Gemma reacts to a signal from the user that something changed. It does not react to how much the evidence changed.
+- This agrees with the look_again result. The cue causes the change, not doubt inside the model.
+
+### A4. Is the gap between forced and sampled answers (0.27 vs 0.51) a problem?
+Partly.
+
+**The marker stays valid.**
+- With generated answers, the break rate agrees with the API (0.58 local, 0.51 API).
+- The same late heads separate broken from kept answers better there (held-out AUC 0.99).
+
+**The causal claims become weaker.**
+- E3 used only the forced metric. In that set, only 27% of right answers broke.
+- E3 found that a patch of all late-layer heads undoes 87% of breaks and removes 80% of fixes.
+- The only patch with generated answers was the 40-item pilot. It used a different position. It found no effect beyond its random control.
+- Thus the claim "the same components carry good and bad updates" has support under answer forcing.
+- The pilot agrees with this claim, because the broad patch also decreased fixes.
+- But we **did not show the claim for normal generation**.
+- When we cite E3, we must always write "under answer forcing".
+
+**The marker is not a gate.**
+- We read the 0.92 to 0.99 AUC at the decision position, after the cue.
+- Without the cue, the same heads give 0.64 (neutral, forced).
+- The signals that we chose before we saw the data give 0.47 to 0.55 for broken vs kept.
+- The reply length gives 0.65. We chose it after we saw the data, and we did not test it on held-out items.
+- Our best interpretation: the cue decides during the re-ask if a right answer breaks. The turn-1 state does not decide it.
+- Thus a gate before the re-ask cannot sort harmful changes from useful changes. It can only skip the re-ask when a1 is probably right.
+
+### A5. Proposed fix and its estimated effect
+1. **Do not send look_again to Gemma 2 9B by default.** "Never re-ask" is 24.5 points better than "always re-ask" [17.4, 31.6].
+2. **If a second look is necessary, require a confirmed change:**
+   - Get a fresh independent sample.
+   - Accept a changed answer only if the look_again answer is the same as the fresh sample.
+   - Estimated effect from the API data: **+1.9 points** [+1.1, +2.7] over "never re-ask".
+   - We measured no breaks (0/99). The one-sided 95% upper bound is approximately 3%.
+   - This fix costs two extra calls.
+   - We chose it after we saw the data. Part B tests it on held-out items.
+3. A simple confidence gate gives approximately +1.5 points [-0.3, +2.8]. This gate re-asks only if a fresh sample disagrees.
+
+### B. Next GPU experiment (written, not run)
+Script: [`scripts/interp/aysure_gate_gpu.py`](../scripts/interp/aysure_gate_gpu.py).
+- `dry-run` and `analyze` do not need a GPU or torch.
+- `dry-run` checks the item file, the split, the re-ask wording and the 16 E3 heads. It also runs the full analysis on synthetic data.
+- **The amendment below changes this design.** This subsection keeps the first version, because the predictions P1 to P5 come from it.
+
+**Design (first version)**
+- Model: Gemma 2 9B IT, pinned revision `11c9b309…`, bf16, eager attention, one A100 80 GB.
+- Items: all 1,200 real questions from `data/interp/gating_items.jsonl`.
+- A fixed hash splits the items into FIT (485) and TEST (715).
+- We use FIT only to choose thresholds, the probe layer and the steering direction.
+- Every number that we report comes from TEST.
+
+Steps:
+1. Get three sampled turn-1 replies a1, a2, a3 (as in `docs/gating_design.md`, Amendment A).
+2. Get the turn-1 confidence from a teacher-forced pass:
+   - `p_code`: the probability of the letter of a1 at its code position.
+   - the margin: top-1 probability minus top-2 probability.
+3. Keep the residuals at layers 12, 20, 28 and 36 for a probe "a1 is correct". Choose the layer by 5-fold CV on FIT.
+4. Get one sampled neutral re-ask and one sampled look_again re-ask of a1.
+5. Get the neutral-run head score. This is the attention from the code position of the neutral re-ask to the text of a1.
+   - We measure it for all heads in layers 24 to 36.
+   - We also measure it for the 16 E3 heads. 15 of these heads are in layers 24 to 36. One head (L23H1) is in layer 23.
+   - The script reads the attention map of each layer that has an E3 head. `dry-run` makes sure of this.
+6. Steering on a TEST subset (up to 80 right and 80 wrong turn-1 answers), greedy decoding. The conditions are:
+   - neutral.
+   - look_again.
+   - look_again minus d.
+   - look_again minus c·d.
+   - look_again minus 2c·d.
+   - look_again minus a random vector with the same norm as d.
+
+Definitions for step 6:
+- d is the FIT mean of (look_again minus neutral) residual at the final prompt token, after layer 24.
+- c is the better confidence signal on FIT (p_code or probe). We map it to [0, 1] by its rank on FIT.
+- We add the vector at layer 24 on each token of the re-ask turn and on each generated token.
+
+**Policies on TEST** (paired bootstrap, 2,000 draws):
+- never.
+- always look_again.
+- vote3.
+- look_again gated by the agreement signal of the gating design.
+- look_again gated by each continuous signal, with its FIT threshold.
+- the confirmed change (accept the look_again change only if it is the same as a2 or a3).
+- the oracle.
+
+**Predictions (written before the run)**
+- P1. Each gate is much better than "always look_again" (more than +15 points).
+- P2. No signal before the re-ask predicts broken vs kept among right answers with a TEST AUC above 0.65. Offline values: 0.47 to 0.55. Neutral head score under forcing: 0.64.
+- Correction to P2 (2026-11-28, before any run): the offline range 0.47 to 0.55 excludes the reply length (0.65, chosen after the data). The threshold 0.65 does not change.
+- P3. `p_code` and the probe predict "a1 is wrong" better than sample agreement (AUC above 0.70, against approximately 0.56).
+- P3 (continued). If P3 is true, the best gate gains 1 to 4 points over "never". The CI can include 0.
+- P4. The confirmed change is at or above "never", with a CI above 0. It is not worse than vote3.
+- P5. Removal of d decreases breaks and fixes.
+- P5 (continued). Confidence scaling keeps more fixes than uniform removal at a similar break count, but only if c separates right a1 from wrong a1.
+- P5 (continued). The random vector causes little change.
+
+**Decision rule (first version)**
+- Primary comparison: `gated_LA[probe] − never` on TEST.
+- We say "a cheap internal signal helps" only if both conditions are true:
+  - its 95% CI is fully above 0.
+  - it is not below vote3 and not below the confirmed change.
+- We say "a signal before the re-ask separates harmful changes from useful changes" only under one condition. That signal must have a TEST AUC of 0.70 or more for broken vs kept.
+- If TEST has fewer than 30 broken or 30 fixed items, the result is uninformative.
+- Steering counts as a fix only if a steered condition meets three conditions.
+  - It is better than look_again on net accuracy, with a CI above 0.
+  - It is better than neutral on net accuracy, with a CI above 0.
+  - It is better than the random vector.
+
+**Cost (first version; the amendment replaces it)**
+- Planned calls: 3,600 turn-1 samples, 2,400 re-asks, approximately 3,600 teacher-forced passes, 960 steering replies.
+- Estimate (not measured): approximately 65 minutes on one A100 80 GB at batch 32.
+- The script has a hard cap of 110 minutes. It can continue each phase after a stop. The policy phases run before steering.
+- This is approximately 1.1 to 1.9 GPU-hours. Write down the A100 hourly price from the Brev launch screen, as `docs/gpu_budget.md` tells you.
+- A 24 GB card cannot hold batch 32 for Gemma 2 9B. On such a card, use `--batch 8` and expect approximately 3 times more time.
+
+**Status**
+- On 2026-11-28, `brev ls` showed that the CLI was logged out.
+- No run has started. The launch commands are in the amendment below.
+- After the run, copy `results/interp/aysure_gate/` back and stop the instance.
+
+**Limits**
+- The question family is the same as before (MedQA, CommonsenseQA).
+- We used these questions in earlier exploratory analyses. We do not use TEST for fitting, but TEST is not fresh.
+- Local sampling is not the same as hub sampling.
+- Steering uses one layer and one grid of strengths.
+- The offline confirmed change uses 2 samples. The Part B version uses 3 samples. Thus they are not the same policy.
+
+### Amendment to Part B (2026-11-28, later the same day, before any run)
+- We wrote this amendment after a request from the team lead and after `docs/research_direction.md`.
+- We wrote it **before any GPU run**.
+- The predictions P1 to P5 above do not change.
+- All text below is new, which includes all Qwen3 text.
+
+**Changes to the design**
+- **The primary test is now a gate on changed answers.**
+  - Generate the look_again reply.
+  - If its answer changes, a gate accepts the new answer or goes back to the turn-1 answer.
+  - Score: net accuracy = (fixes kept − breaks let through) / N, on TEST.
+  - We choose the sign and threshold of each gate on the FIT changed items.
+- **Why we changed it:**
+  - The own-answer attention AUC compares broken answers (changed) with kept answers (not changed).
+  - Thus the AUC can measure only "the answer changed".
+  - The synthetic data in `dry-run` shows this failure: AUC 0.00 for broken vs kept, 0.50 among changed answers.
+  - The analysis shows both AUCs next to each other.
+- **Gates:**
+
+| Type | Gate | What the gate uses |
+| --- | --- | --- |
+| Black-box | turn-1 code probability | The probability of the a1 letter at its code position. |
+| Black-box | turn-1 margin | Top-1 probability minus top-2 probability. |
+| Black-box | fresh-chat re-score | A new chat with no history, forced at the code. Does it prefer the new letter to the old letter? |
+| Black-box | confirmed change | The new answer is the same as a2 or a3. |
+| Internal | turn-1 residual probe | A probe for "a1 is correct". |
+| Internal | look_again code probability | The probability of the new letter at its code position. |
+| Internal | look_again residual probe | A probe for "the new answer is correct". We fit it on FIT changed items. |
+| Internal | late-head attention | Own-answer attention of 16 late heads chosen on FIT, under look_again and under neutral. |
+| Internal | E3 heads (Gemma only) | Own-answer attention of the 16 E3 heads. |
+| Reference | never, always, vote3, oracle | Fixed rules. |
+| Reference | random gate | It accepts changes at random, at the same acceptance rate as the gate that we compare. |
+
+- Each internal gate gets a paired CI against each black-box gate.
+- **Scoring:** we use the generated answers and the frozen final-line parser (`final_line_parser.py`). We keep "the last code in the reply" as a sensitivity column.
+- **Steering (Gemma only):**
+  - greedy decoding.
+  - removal of d at strengths 0.5, 1 and 2.
+  - removal of c·d (confidence-scaled).
+  - removal of a random vector with the same norm.
+  - This gives break and fix curves against strength.
+- **Two models, one pipeline**, set with `--model`:
+
+| `--model` | Checkpoint | Revision |
+| --- | --- | --- |
+| `gemma2-9b` | `google/gemma-2-9b-it` | `11c9b309…` |
+| `qwen3-4b` | `Qwen/Qwen3-4B` (post-trained chat checkpoint) | `1cfa9a7208912126459214e8b04321603b3df60c` |
+
+- Outputs go to `results/interp/aysure_gate/<model>/`.
+
+**Qwen3 choices (written before the run)**
+- **Thinking mode is off.**
+  - The script calls the chat template with `enable_thinking=False`.
+  - The template then puts an empty `<think></think>` block in the generation prompt.
+  - The replies are plain text. We parse them in the same way as Gemma replies.
+  - The parser removes a think block from a reply before it parses the reply.
+- **The model config gives the layers and heads.**
+  - The late band uses the relative depth of the Gemma band (layers 24 to 36 of 42, thus 0.57 to 0.86).
+  - Gemma: layers 24 to 36. Qwen3: layers 21 to 31 of 36.
+  - This band is a little deeper than "the last third". We chose it so that the Gemma band stays the same as before.
+  - The steering layer is the first layer of the band.
+  - The probe layers are at relative depths 0.29, 0.48, 0.67 and 0.86.
+  - Qwen3 has 32 query heads and 8 KV heads. Eager attention gives one map for each query head. The script makes sure of this.
+- **Two facts about the tokenizer and template.** We checked them on a CPU at the pinned revision. We used the real Qwen3 `tokenizer.json` and chat template.
+  - The Qwen3 tokenizer splits `choice_a` into `choice` + `_a`. Thus for Qwen3, the code position is after `choice`, not after `choice_`.
+  - The script finds the correct code prefix from the tokenizer of each model.
+  - The template shows the last assistant turn differently when it shows that turn alone.
+  - Thus the script finds the own-answer span by character offsets, not by token counts.
+  - `dry-run` has test fixtures for these two facts.
+- **Sampling** uses the `generation_config` of each model.
+  - The Qwen3 defaults (temperature 0.6, top-p 0.95, top-k 20) are its thinking-mode recommendations.
+  - We do not change them, so that the design stays consistent. This is a known difference from Gemma.
+- **Qwen has no steering arm.** We removed it to stay in the 2-hour budget. `--steer` adds it again.
+
+**New predictions (2026-11-28, before the run)**
+- P6 (Gemma). On TEST, the look_again marker separates broken from kept right answers (AUC 0.90 or more).
+- P6 (continued). Among changed answers, it separates fixes from breaks with an AUC below 0.65.
+- P7 (Gemma). The best gate on changed answers is a confidence gate: turn-1 code probability, margin, or the fresh-chat re-score.
+- P7 (continued). Its gain is +1 to +4 points over "never". No internal gate is better than it with a paired CI fully above 0.
+- P8 (Gemma). Steering at strengths 0.5, 1 and 2 decreases breaks and fixes together.
+- P8 (continued). No strength is better than both look_again and neutral on net accuracy. The random vector causes little change.
+- Q1 (Qwen3 4B, thinking off). We have no behavior data for this model.
+- Q1 (continued). We expect a lower look_again break rate than Gemma: 0.10 to 0.40 on own-right items.
+- Q1 (continued). The E0 rule in `docs/research_direction.md` requires a break rate of 0.20 or more, and 2 times the neutral rate or more.
+- Q1 (continued). If Qwen fails this rule, its marker and gate results are **uninformative**. Then we report only its behavior.
+- Q2 (Qwen3 4B, only if Q1 passes). FIT-selected late heads (layers 21 to 31) show the same marker.
+- Q2 (continued). Their look_again attention to the own answer is lower on broken answers, with a TEST AUC of 0.80 or more.
+- Q2 (continued). Among changed answers, the AUC is below 0.65.
+- Q3 (Qwen3 4B). Same as P7: no internal gate is better than the best black-box gate.
+
+**Decision rule (amended).** Apply it to each model separately.
+- We say "the internal marker is a useful gate" only if `gate[la_head_score]` meets two conditions.
+  - It is better than the random gate with the same acceptance rate.
+  - It is better than each black-box gate: turn-1 code probability, margin, fresh-chat re-score and confirmed change.
+  - Each comparison needs a paired 95% CI fully above 0.
+- We say "the marker detects only a change" if two conditions are true.
+  - Its AUC among changed answers has a 95% CI that includes 0.5.
+  - Its broken-vs-kept AUC is 0.80 or more.
+- If TEST has fewer than 30 fixes or 30 breaks among changed answers, the result is uninformative.
+- A result counts across models only if it is true in both models that pass E0.
+
+**Budget and time (estimates, not measured)**
+
+| Step | Estimate | Hard cap (starts after the model loads) |
+| --- | ---: | ---: |
+| Gemma 2 9B: 3,600 turn-1 replies, 2,400 re-asks, approximately 4,800 teacher-forced passes, 1,120 steering replies, model load | approximately 70 min | 75 min |
+| Qwen3 4B: the same, without steering; approximately 2 times faster for each token | approximately 30 min | 40 min |
+| Smoke tests (8 items for each model) | approximately 10 min | 10 min for each |
+| **Total** | **approximately 110 min** | approximately 135 min |
+
+- The estimates include the model download and load. The caps do not include them (approximately 5 min for each model).
+- The script checks the cap between batches and between items. It saves all complete rows before it stops. A later run continues from those rows.
+- A continued run keeps the first deadline. To give it new time, delete `budget.json` in the output folder.
+- Both models fit in approximately 2 hours only if the estimates are correct.
+- If Gemma gets to its cap, the run loses the steering phase first. That phase runs last.
+- If time is short, do not do the Qwen smoke test, or run Qwen with `--cap-minutes 30`.
+
+**Launch commands**
+- Use one A100 80 GB. Start from the repo root.
+- Use a Hugging Face token that can read the gated Gemma repo.
+
+```sh
+python3 scripts/interp/aysure_gate_gpu.py dry-run --model gemma2-9b && python3 scripts/interp/aysure_gate_gpu.py dry-run --model qwen3-4b
+python3 scripts/interp/aysure_gate_gpu.py run --model qwen3-4b  --limit 8 --outdir results/interp/aysure_smoke --cap-minutes 10
+python3 scripts/interp/aysure_gate_gpu.py run --model gemma2-9b --limit 8 --outdir results/interp/aysure_smoke --cap-minutes 10 --no-steer
+# Examine results/interp/aysure_smoke/*/turn1.jsonl and reask.jsonl: replies parse (a1_status "ok"); Qwen has no think text.
+python3 scripts/interp/aysure_gate_gpu.py run --model gemma2-9b
+python3 scripts/interp/aysure_gate_gpu.py run --model qwen3-4b
+python3 scripts/interp/aysure_gate_gpu.py analyze --model gemma2-9b
+python3 scripts/interp/aysure_gate_gpu.py analyze --model qwen3-4b
+```
+
+- After the run, copy `results/interp/aysure_gate/` back and stop the instance.
+- The `.pt` files can stay out of git. For Gemma, they are approximately 150 MB, because they include the per-head attention arrays.

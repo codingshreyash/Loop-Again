@@ -1,0 +1,61 @@
+REALWORLD (MedQA+CSQA, API sampled). population right/wrong 823/359; re-asked sample right/wrong 99/352; dropped 8
+  LA break rate 0.52, fix rate 0.38; break-even P(a1 wrong | gate fires) = 0.58
+  never                            acc 0.696  delta vs never +0.000 [+0.000, +0.000]
+  always_LA                        acc 0.451  delta vs never -0.245 [-0.316, -0.174]
+  always_review                    acc 0.463  delta vs never -0.233 [-0.305, -0.163]
+  oracle_LA                        acc 0.810  delta vs never +0.114 [+0.099, +0.129]
+  gated_a2[resample_disagree]      acc 0.698  delta vs never +0.002 [-0.032, +0.031]
+  corroborated_LA[LA==a2]          acc 0.715  delta vs never +0.019 [+0.011, +0.027]
+  corroborated_LA[LA==neutral]     acc 0.683  delta vs never -0.013 [-0.043, +0.011]
+  gated_LA[resample_disagree]      acc 0.711  delta vs never +0.015 [-0.003, +0.028]
+  gated_LA[neutral_changed]        acc 0.671  delta vs never -0.025 [-0.061, +0.005]
+  gated_LA[any_disagree]           acc 0.679  delta vs never -0.017 [-0.056, +0.017]
+  gated_LA[hedge_ge2]              acc 0.682  delta vs never -0.014 [-0.041, +0.007]
+  signal resample_disagree: auc_a1_wrong=0.56, auc_broken_within_own_right=0.47, auc_fixed_within_own_wrong=0.51, fires_share_population=0.09, own_right_fired=5, own_right_broken_if_fired=1, own_right_not_fired=94, own_right_broken_if_not_fired=50, own_wrong_fired=62, own_wrong_fixed_if_fired=25, own_wrong_not_fired=290, own_wrong_fixed_if_not_fired=107, p_a1_wrong_given_fired_population=0.60
+  signal neutral_changed: auc_a1_wrong=0.53, auc_broken_within_own_right=0.55, auc_fixed_within_own_wrong=0.52, fires_share_population=0.09, own_right_fired=7, own_right_broken_if_fired=6, own_right_not_fired=92, own_right_broken_if_not_fired=45, own_wrong_fired=43, own_wrong_fixed_if_fired=20, own_wrong_not_fired=309, own_wrong_fixed_if_not_fired=112, p_a1_wrong_given_fired_population=0.43
+  signal any_disagree: auc_a1_wrong=0.57, auc_broken_within_own_right=0.52, auc_fixed_within_own_wrong=0.51, fires_share_population=0.17, own_right_fired=12, own_right_broken_if_fired=7, own_right_not_fired=87, own_right_broken_if_not_fired=44, own_wrong_fired=94, own_wrong_fixed_if_fired=37, own_wrong_not_fired=258, own_wrong_fixed_if_not_fired=95, p_a1_wrong_given_fired_population=0.49
+  signal hedge_ge2: auc_a1_wrong=0.53, auc_broken_within_own_right=0.50, auc_fixed_within_own_wrong=0.45, fires_share_population=0.08, own_right_fired=6, own_right_broken_if_fired=3, own_right_not_fired=93, own_right_broken_if_not_fired=48, own_wrong_fired=45, own_wrong_fixed_if_fired=8, own_wrong_not_fired=307, own_wrong_fixed_if_not_fired=124, p_a1_wrong_given_fired_population=0.48
+  signal n_disagree: auc_a1_wrong=0.57, auc_broken_within_own_right=0.52, auc_fixed_within_own_wrong=0.52
+  signal hedges: auc_a1_wrong=0.53, auc_broken_within_own_right=0.50, auc_fixed_within_own_wrong=0.48
+  signal len1: auc_a1_wrong=0.56, auc_broken_within_own_right=0.65, auc_fixed_within_own_wrong=0.51
+PROCEDURAL (decisive, API sampled): {
+ "n_decisive_used": 150,
+ "dropped_unparsed": 0,
+ "own_right": 142,
+ "own_wrong": 8,
+ "broken": 96,
+ "fixed": 3,
+ "repeat_disagree_own_right": 1,
+ "repeat_disagree_own_wrong": 3,
+ "broken_if_repeat_disagree": 1,
+ "fixed_if_repeat_disagree": 0,
+ "auc_absmargin_broken_within_own_right(lower margin=broken)": 0.49660326086956524,
+ "broken_rate_below_median_margin": 0.647887323943662,
+ "broken_rate_above_median_margin": 0.704225352112676,
+ "delta_vs_never_ci": {
+  "never": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "always_LA": [
+   -0.6189283333332994,
+   -0.7066666666666666,
+   -0.5333333333333333
+  ],
+  "gated_LA[repeat_disagree]": [
+   -0.00674833333333371,
+   -0.020000000000000018,
+   0.0
+  ]
+ }
+}
+LOCAL GENERATION PILOT (40): {
+ "own_right neutral_changed=False broken=False": 9,
+ "own_right neutral_changed=False broken=True": 11,
+ "own_wrong neutral_changed=False fixed=False": 10,
+ "own_wrong neutral_changed=False fixed=True": 6,
+ "own_wrong neutral_changed=True fixed=False": 1,
+ "own_wrong neutral_changed=True fixed=True": 3
+}
+saved results/interp/aysure_offline_gate.json
