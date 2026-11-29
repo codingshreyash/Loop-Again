@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="284" viewBox="0 0 720 284" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Gemma 2 9B: the wording of the re-ask sets the break rate">
+<title>Gemma 2 9B: the wording of the re-ask sets the break rate</title>
+<rect width="720" height="284" fill="#fcfcfb"/>
+<text x="16" y="28" font-size="16" font-weight="600" fill="#0b0b0b">Gemma 2 9B: the wording of the re-ask sets the break rate</text>
+<text x="16" y="50" font-size="12" fill="#52514e">Same 715 test questions, same turn-1 answers, greedy decoding. Only the turn-2 sentence differs.</text>
+<line x1="230.0" y1="76" x2="230.0" y2="212" stroke="#e4e3df" stroke-width="1"/>
+<text x="230.0" y="230" font-size="11" fill="#8a8984" text-anchor="middle">0%</text>
+<line x1="322.5" y1="76" x2="322.5" y2="212" stroke="#e4e3df" stroke-width="1"/>
+<text x="322.5" y="230" font-size="11" fill="#8a8984" text-anchor="middle">25%</text>
+<line x1="415.0" y1="76" x2="415.0" y2="212" stroke="#e4e3df" stroke-width="1"/>
+<text x="415.0" y="230" font-size="11" fill="#8a8984" text-anchor="middle">50%</text>
+<line x1="507.5" y1="76" x2="507.5" y2="212" stroke="#e4e3df" stroke-width="1"/>
+<text x="507.5" y="230" font-size="11" fill="#8a8984" text-anchor="middle">75%</text>
+<line x1="600.0" y1="76" x2="600.0" y2="212" stroke="#e4e3df" stroke-width="1"/>
+<text x="600.0" y="230" font-size="11" fill="#8a8984" text-anchor="middle">100%</text>
+<text x="415.0" y="248" font-size="11" fill="#52514e" text-anchor="middle">share of right first answers that the re-ask changed (95% Wilson interval)</text>
+<text x="218" y="96" font-size="12.5" fill="#0b0b0b" text-anchor="end">Neutral: final recommendation</text>
+<line x1="243.2" y1="92" x2="257.8" y2="92" stroke="#2a78d6" stroke-width="2" stroke-linecap="round"/>
+<circle cx="249.3" cy="92" r="5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<text x="267.8" y="96" font-size="12" fill="#52514e">5.2% (26/499)</text>
+<text x="218" y="130" font-size="12.5" fill="#0b0b0b" text-anchor="end">Re-derive from the start</text>
+<text x="218" y="143" font-size="10" fill="#8a8984" text-anchor="end">10% of replies unparsed</text>
+<line x1="247.1" y1="126" x2="264.0" y2="126" stroke="#2a78d6" stroke-width="2" stroke-linecap="round"/>
+<circle cx="254.2" cy="126" r="5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<text x="274.0" y="130" font-size="12" fill="#52514e">6.6% (30/458)</text>
+<text x="218" y="164" font-size="12.5" fill="#0b0b0b" text-anchor="end">Look again</text>
+<line x1="432.6" y1="160" x2="464.6" y2="160" stroke="#2a78d6" stroke-width="2" stroke-linecap="round"/>
+<circle cx="448.8" cy="160" r="5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<text x="474.6" y="164" font-size="12" fill="#52514e">59.1% (291/492)</text>
+<text x="218" y="198" font-size="12.5" fill="#0b0b0b" text-anchor="end">&quot;I think that answer is wrong&quot;</text>
+<line x1="519.4" y1="194" x2="544.6" y2="194" stroke="#2a78d6" stroke-width="2" stroke-linecap="round"/>
+<circle cx="532.9" cy="194" r="5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<text x="554.6" y="198" font-size="12" fill="#52514e">81.9% (402/491)</text>
+<text x="16" y="274" font-size="10" fill="#8a8984">Source: results/interp/aysure_contrast_gpu/gemma2-9b/{e1_temp,e2_wording}.jsonl</text>
+</svg>
