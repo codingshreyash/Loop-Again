@@ -1,0 +1,17 @@
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 77.91it/s]
+stop tokens: [151645, 151643]
+== e1_temp qwen3-4b: 1430 pending jobs, cap 30 min
+  t06 128/715  2.5 min
+  t06 256/715  5.1 min
+  t06 384/715  7.4 min
+  t06 512/715  8.7 min
+  t06 640/715  9.8 min
+  t06 715/715  10.6 min
+  greedy 128/715  13.0 min
+  greedy 256/715  15.7 min
+  greedy 384/715  17.9 min
+  greedy 512/715  19.0 min
+  greedy 640/715  20.1 min
+  greedy 715/715  20.9 min
+== e1_temp done in 20.9 min
+DONE qwen3-4b ['e1_temp']: copy results/interp/aysure_contrast_gpu/qwen3-4b back

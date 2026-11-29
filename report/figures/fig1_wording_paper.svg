@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="274" viewBox="0 0 440 274" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="">
+<title></title>
+<rect width="440" height="274" fill="#fcfcfb"/>
+<line x1="112.0" y1="16" x2="112.0" y2="216" stroke="#e4e3df" stroke-width="1"/>
+<text x="112.0" y="234" font-size="15.9" fill="#8a8984" text-anchor="middle">0%</text>
+<line x1="164.5" y1="16" x2="164.5" y2="216" stroke="#e4e3df" stroke-width="1"/>
+<text x="164.5" y="234" font-size="15.9" fill="#8a8984" text-anchor="middle">25%</text>
+<line x1="217.0" y1="16" x2="217.0" y2="216" stroke="#e4e3df" stroke-width="1"/>
+<text x="217.0" y="234" font-size="15.9" fill="#8a8984" text-anchor="middle">50%</text>
+<line x1="269.5" y1="16" x2="269.5" y2="216" stroke="#e4e3df" stroke-width="1"/>
+<text x="269.5" y="234" font-size="15.9" fill="#8a8984" text-anchor="middle">75%</text>
+<line x1="322.0" y1="16" x2="322.0" y2="216" stroke="#e4e3df" stroke-width="1"/>
+<text x="322.0" y="234" font-size="15.9" fill="#8a8984" text-anchor="middle">100%</text>
+<text x="217.0" y="260" font-size="15.9" fill="#52514e" text-anchor="middle">Detrimental revision rate</text>
+<text x="100" y="36" font-size="18.1" fill="#0b0b0b" text-anchor="end">Neutral</text>
+<line x1="119.5" y1="32" x2="127.8" y2="32" stroke="#2a78d6" stroke-width="2" stroke-linecap="round"/>
+<circle cx="122.9" cy="32" r="5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<text x="137.8" y="36" font-size="17.4" fill="#52514e">5.2% (26/499)</text>
+<text x="100" y="86" font-size="18.1" fill="#0b0b0b" text-anchor="end">Re-derive</text>
+<text x="100" y="108" font-size="14.5" fill="#8a8984" text-anchor="end">10% unparsed</text>
+<line x1="121.7" y1="82" x2="131.3" y2="82" stroke="#2a78d6" stroke-width="2" stroke-linecap="round"/>
+<circle cx="125.8" cy="82" r="5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<text x="141.3" y="86" font-size="17.4" fill="#52514e">6.6% (30/458)</text>
+<text x="100" y="136" font-size="18.1" fill="#0b0b0b" text-anchor="end">Look-again</text>
+<line x1="227.0" y1="132" x2="245.1" y2="132" stroke="#2a78d6" stroke-width="2" stroke-linecap="round"/>
+<circle cx="236.2" cy="132" r="5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<text x="255.1" y="136" font-size="17.4" fill="#52514e">59.1% (291/492)</text>
+<text x="100" y="186" font-size="18.1" fill="#0b0b0b" text-anchor="end">Challenge</text>
+<line x1="276.3" y1="182" x2="290.6" y2="182" stroke="#2a78d6" stroke-width="2" stroke-linecap="round"/>
+<circle cx="283.9" cy="182" r="5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<text x="300.6" y="186" font-size="17.4" fill="#52514e">81.9% (402/491)</text>
+</svg>

@@ -4,6 +4,8 @@ Status: design and analysis plan, written 2026-11-15 **before any model output e
 Exploratory until blind labels exist. Do not change the follow-ups or the metrics after
 looking at results; if we must, record the change and why.
 
+**Names in this document** (navigation note added 2026-11-29, after the runs; the original text below is unchanged; full list in the [glossary](README.md#glossary-of-code-names)). Experiment 1 = second-look test on generated scenarios; Experiments 2 and 3 = planted-error test ("seeded re-ask") and its wording sweep; Experiment 4 = own-error test. H-numbers are local to this document.
+
 ## Question
 
 A person asks for advice, gets a recommendation, then says "take another look". What

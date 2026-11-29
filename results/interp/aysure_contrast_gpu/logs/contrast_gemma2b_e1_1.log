@@ -1,0 +1,18 @@
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files:  50%|█████     | 1/2 [00:02<00:02,  2.39s/it]Fetching 2 files: 100%|██████████| 2/2 [00:16<00:00,  8.16s/it]Fetching 2 files: 100%|██████████| 2/2 [00:16<00:00,  8.16s/it]
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 72.26it/s]
+stop tokens: [1, 107]
+== e1_temp gemma2-2b: 1430 pending jobs, cap 30 min
+  t06 128/715  1.1 min
+  t06 256/715  2.4 min
+  t06 384/715  3.5 min
+  t06 512/715  4.3 min
+  t06 640/715  5.0 min
+  t06 715/715  5.5 min
+  greedy 128/715  6.6 min
+  greedy 256/715  7.8 min
+  greedy 384/715  8.7 min
+  greedy 512/715  9.4 min
+  greedy 640/715  10.1 min
+  greedy 715/715  10.6 min
+== e1_temp done in 10.6 min
+DONE gemma2-2b ['e1_temp']: copy results/interp/aysure_contrast_gpu/gemma2-2b back

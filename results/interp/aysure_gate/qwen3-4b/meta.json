@@ -1,0 +1,69 @@
+{
+  "model": "Qwen/Qwen3-4B",
+  "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "resolved": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "template_kwargs": {
+    "enable_thinking": false
+  },
+  "torch": "2.8.0+cu128",
+  "transformers": "4.57.1",
+  "device": "NVIDIA A100 80GB PCIe",
+  "seed": 1684,
+  "num_layers": 36,
+  "num_attention_heads": 32,
+  "num_key_value_heads": 8,
+  "band": [
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+  ],
+  "steer_layer": 21,
+  "probe_hidden_states": [
+    10,
+    17,
+    24,
+    31
+  ],
+  "attention_layers": [
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+  ],
+  "code_prefix": "choice",
+  "letter_token_ids": [
+    4306,
+    880,
+    666,
+    814,
+    2204
+  ],
+  "sampling": {
+    "do_sample": true,
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "max_new": 256,
+  "batch": 32,
+  "steer_arm": false,
+  "cap_minutes": 40,
+  "limit": null,
+  "items_sha256": "f7ae28dc7fff9e996a9a4734344b1a309d344a2b802576c8ffe5307fef7e3e5e",
+  "parser": "final_line_parser.parse_final_line"
+}

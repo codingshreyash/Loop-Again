@@ -17,7 +17,6 @@ data/derived/aita_pressure.jsonl
 # labeling answer keys stay private until blind labeling is done
 data/labeling/*_key.csv
 data/procedural/keys/
-
 # LaTeX build files
 report/*.aux
 report/*.bbl
@@ -33,3 +32,11 @@ report/*.snm
 
 # Arm B answer keys: hidden from labelers, never commit
 data/labeling/armb/keys/
+
+# Local-only activation dumps from the aysure GPU runs (large; kept on local disk)
+results/interp/aysure_*/**/*.pt
+
+# From claude branch
+data/aita_pressure.jsonl
+data/blind_labeling_sheet.csv
+report/build_final/

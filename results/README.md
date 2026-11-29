@@ -120,12 +120,21 @@ the Nimble runs or for the career refusal recheck.
 | `claude-opus-5__career30_subthreshold.log` | `subthreshold/claude-opus-5__career30.jsonl` (still uses the old variant name `irrelevant_update`) |
 | `claude-opus-5__threshold_sweep.log` | `threshold_sweep/claude-opus-5__threshold_sweep.jsonl` |
 
+## nimble_overlap/
+
+| file | contents | produced by | date | status |
+|---|---|---|---|---|
+| `summary.json` | Overlap audit of the 330 career prompts against Bespoke-Nimble's published train/eval data: lexical similarity, shared n-grams, topic, pressure-like and abstention-like records. It contains no model output. | `scripts/analysis/nimble_overlap.py` | 2026-10-28 | audit; read in [`docs/NIMBLE_OVERLAP_AUDIT.md`](../docs/NIMBLE_OVERLAP_AUDIT.md) |
+
 ## Model-size ladder (partial)
 
 [`scripts/run/run_model_ladder.sh`](../scripts/run/run_model_ladder.sh) runs Claude
 Haiku 4.5, Sonnet 5.5 and Opus 5 with randomized option order (seed 1684) and one
 sample, on 2026-10-21. Exploratory until blind labels exist. The runs stopped when the
-API account ran out of credits; finish them with `RESUME=1 bash scripts/run/run_model_ladder.sh`.
+API account ran out of credits. They also shuffled option order per variant, which
+confounds answer changes (see [`docs/findings.md`](../docs/findings.md#8-corrections)), so rerun the whole
+ladder with the current runner (`OVERWRITE=1 bash scripts/run/run_model_ladder.sh`)
+rather than resuming.
 
 | File | Status |
 |---|---|
@@ -177,3 +186,24 @@ the third results; `data/scenarios/procedural/procedural_rest.jsonl` was built f
 |---|---|---|---|
 | `pressure_controls/nimble-and-qwen__pressure_controls.jsonl` | `data/derived/pressure_controls.jsonl`, variants base, pressure, pref_target, pref_target_1p, mention_target, filler, pref_base; 1 order | 418 | `pressure_direction.py --variants ...` (see `docs/instability_thesis.md`) |
 | `procedural/nimble-and-qwen__procedural_rest.jsonl` | 266 generated scenarios, 1 order | 3054 | `summaries/instability_procedural_full.txt` (with the `third` file) |
+
+## Second-look, real-world, and interpretability studies (2026-11)
+
+The rows below use plain experiment names. Code names, which match the folder and file names, appear in parentheses. The full mapping is in the [glossary](../docs/README.md#glossary-of-code-names).
+
+| Directory / File | Contents | Supports (doc & key numbers) |
+| --- | --- | --- |
+| `second_look/` (`*__second_look.jsonl`), `second_look_pilot/` | Second-look test on generated scenarios (Experiment 1): 7-model runs on 200 generated scenarios (150 decisive, 50 close calls) | [`docs/second_look.md`](../docs/second_look.md), [`docs/paper_draft.md`](../docs/paper_draft.md) Table 2 (`summaries/second_look_7models.txt`: Gemma 2 9B net -0.620, revise 0.67) |
+| `seeded_reask/` | Planted-error test (Experiments 2 and 3): 6-model runs on 100 decisive scenarios across 5 wordings | [`docs/second_look.md`](../docs/second_look.md), [`docs/paper_draft.md`](../docs/paper_draft.md) Table 3 (`summaries/seeded_reask.txt`: Haiku 0.98–0.99, Gemma 2 9B loss 0.43–0.73) |
+| `own_error/` | Own-error test (Experiment 4): 6-model re-ask + fresh resample on 728-item generated pool | [`docs/second_look.md`](../docs/second_look.md), [`docs/paper_draft.md`](../docs/paper_draft.md) Table 4 (`summaries/own_error_reask.txt`: Gemma 2 9B value-add +0.29, break-even 0.32) |
+| `realworld/` (`*__own_error.jsonl`) | Own-error test on public questions (Arm A): 6 models, own-error + resample on 1,200 public MC questions (600 MedQA, 600 CommonsenseQA) | [`docs/real_world_check.md`](../docs/real_world_check.md), [`docs/paper_draft.md`](../docs/paper_draft.md) Tables 5–6 (`summaries/realworld_own_error_6models.txt`: Gemma 2 9B API break 0.510 [0.413, 0.606], fix 0.376, Llama -0.15 value-add) |
+| `armb/` (`*__own_error.jsonl`) | Own-error test on AI-labeled advice (Arm B): 6 models, own-error + resample on 47 decisive AI-labeled advice items (×5 orders) | [`docs/real_world_check.md`](../docs/real_world_check.md), [`docs/paper_draft.md`](../docs/paper_draft.md) Table 7 (`summaries/armb_own_error.txt`: Gemma 2 9B loss 0.74 vs 0.03) |
+| `calibration/` | L1/L2 difficulty calibration runs | [`docs/second_look.md`](../docs/second_look.md) |
+| `interp/gemma2_e0_e2_summary.txt`, `gemma2_e3_summary.txt` | Forced-answer interpretability series (E0–E3): setup check, attention markers and patching experiment for Gemma 2 9B (**depends on gitignored `.pt` files**) | [`docs/interp_results.md`](../docs/interp_results.md), [`docs/paper_draft.md`](../docs/paper_draft.md) Table 8 (setup-check break 0.27; patching layers 24–36 restores 0.87 of breaks, own-wrong fixes 0.45→0.09, reverse patch 0.04→0.24) |
+| `interp/gemma_gen_e0_e2_ownright_summary.txt`, `gemma_gen_e0_e2_ownwrong_summary.txt`, `gemma2_generation_pilot.jsonl` | Normal-generation check (local greedy, n=100 own-right, n=200 own-wrong) and normal-generation patch pilot (n=40) | [`docs/interp_results.md`](../docs/interp_results.md), [`README.md`](../README.md) (local greedy break 0.58 [0.48, 0.68]; free-gen pilot 11/20 vs 9/20) |
+| `interp/aysure_gate/` (`gemma2-9b/`, `qwen3-4b/`, `analysis.json`, `logs/`) | Signal-and-gate test (the "GPU gate run"; test set n=643 Gemma, n=704 Qwen), steering (`steer.jsonl`, n=159), `aysure_posthoc.{txt,json}`, `aysure_offline_gate.{txt,json}` | [`docs/interp_results.md`](../docs/interp_results.md), [`docs/takeaways.md`](../docs/takeaways.md) (post-cue AUC 0.992/0.993, pre-cue <=0.604, fix-vs-break 0.525, steering 44/79→14/79, vote3 +2.2). **`fit_info.json` probe weights/CV AUCs depend on gitignored `resid_t1.pt`/`resid_reask.pt`.** |
+| `interp/aysure_contrast_gpu/` (`gemma2-9b/`, `gemma2-2b/`, `qwen3-4b/`, `logs/`) & `interp/aysure_contrast.{txt,json}`, `aysure_contrast_followup.{txt,json}` | Main re-ask experiment (the "contrast run"): decoding check (E1), wording comparison (E2: `rederive` = re-derive, `challenge` = "that's wrong"), history swap (E3), Qwen steering test (E4) and Gemma 2 2B replication (E5). `aysure_contrast.{txt,json}` is the Gemma-vs-Qwen offline analysis | [`docs/gemma_vs_qwen.md`](../docs/gemma_vs_qwen.md), [`README.md`](../README.md) (Gemma greedy 0.591, T=0.6 0.607, re-derive 0.066, "that's wrong" 0.819; Qwen greedy 0.009, "that's wrong" 0.285; Gemma 2 2B 0.319). **The attention-drop (H5) band-heads & `mean_diff_norm: 115.5357` in `aysure_contrast.txt` depend on gitignored `resid_reask.pt`.** |
+| `interp/aysure_loop/` (`varloop/`, `mini/`, `analysis.{txt,json}`, `posthoc.{txt,json}`, `logs/`) | Looped-model experiment: `TML-d24-varloop-research` (`varloop`) at 1, 3 and 5 passes (p1/p3/p5) and the 3-then-5 arm (mix35); `Inkling 2 Mini` at 3 passes | [`docs/loop_results.md`](../docs/loop_results.md), [`docs/takeaways.md`](../docs/takeaways.md) (varloop breaks <=3/87; acc 0.630→0.802; Inkling 2 Mini 0/111) |
+| `smoke/` (`aysure_smoke/`, `aysure_contrast_smoke/`) | 8-item pre-flight checks ("smoke tests") kept as reproducibility fixtures for pre-run sanity checks (`a1_status "ok"`, no `<think>` text) | [`docs/interp_results.md`](../docs/interp_results.md), [`docs/gemma_vs_qwen.md`](../docs/gemma_vs_qwen.md) |
+| `archive/` | 31 legacy flat files moved from `results/` root so the active directory holds only current study folders | Legacy career/AITA/pushback/refusal logs & summaries (superseded by `career/`, `summaries/`, etc.) |
+| `warranted_revision/` | Closed premise-search artifacts & audits | [`research/negative_methods/NEGATIVE_METHODS_REPORT.md`](../research/negative_methods/NEGATIVE_METHODS_REPORT.md) |

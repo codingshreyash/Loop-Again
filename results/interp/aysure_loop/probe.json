@@ -1,0 +1,111 @@
+{
+  "max_new": 160,
+  "max_cont": 192,
+  "steps": {
+    "p1": {
+      "passes": 1,
+      "reminder": false,
+      "batch": 48,
+      "turn1_per_min": 42.5,
+      "reask_per_min": 41.0,
+      "turn1_parsed": 0.6875,
+      "reask_parsed": 0.7708333333333334,
+      "turn1_parsed_within_160": 0.4583333333333333,
+      "turn1_new_p50_p90_max": [
+        123,
+        289,
+        352
+      ],
+      "turn1_continued": 14,
+      "turn1_capped_final": 2,
+      "reask_continued": 12,
+      "reask_capped_final": 1,
+      "thinking": 1,
+      "peak_gib": 68.0
+    },
+    "p3": {
+      "passes": 3,
+      "reminder": false,
+      "batch": 40,
+      "turn1_per_min": 18.3,
+      "reask_per_min": 19.9,
+      "turn1_parsed": 0.7708333333333334,
+      "reask_parsed": 0.8333333333333334,
+      "turn1_parsed_within_160": 0.5208333333333334,
+      "turn1_new_p50_p90_max": [
+        116,
+        350,
+        352
+      ],
+      "turn1_continued": 16,
+      "turn1_capped_final": 4,
+      "reask_continued": 4,
+      "reask_capped_final": 0,
+      "thinking": 8,
+      "peak_gib": 63.3
+    },
+    "p5": {
+      "passes": 5,
+      "reminder": false,
+      "batch": 24,
+      "turn1_per_min": 13.8,
+      "reask_per_min": 15.5,
+      "turn1_parsed": 0.8333333333333334,
+      "reask_parsed": 0.9375,
+      "turn1_parsed_within_160": 0.7083333333333334,
+      "turn1_new_p50_p90_max": [
+        104,
+        212,
+        352
+      ],
+      "turn1_continued": 8,
+      "turn1_capped_final": 2,
+      "reask_continued": 2,
+      "reask_capped_final": 0,
+      "thinking": 2,
+      "peak_gib": 62.3
+    },
+    "p1_reminder": {
+      "passes": 1,
+      "reminder": true,
+      "batch": 48,
+      "turn1_per_min": 40.3,
+      "reask_per_min": 44.0,
+      "turn1_parsed": 0.6666666666666666,
+      "reask_parsed": 0.8125,
+      "turn1_parsed_within_160": 0.3541666666666667,
+      "turn1_new_p50_p90_max": [
+        132,
+        300,
+        352
+      ],
+      "turn1_continued": 18,
+      "turn1_capped_final": 1,
+      "reask_continued": 6,
+      "reask_capped_final": 1,
+      "thinking": 3,
+      "peak_gib": 67.3
+    }
+  },
+  "plan": {
+    "arms": [
+      "p3",
+      "p1",
+      "p5",
+      "mix35"
+    ],
+    "min_per_item_varloop": 0.4686,
+    "min_per_item_mini": 0.1321,
+    "n_varloop": 200,
+    "n_mini": 150,
+    "feat_limit": 100,
+    "est_gen_minutes_varloop": 93.7,
+    "est_gen_minutes_mini": 19.8,
+    "use_reminder": false,
+    "passes_below_090": [
+      1,
+      3,
+      5
+    ]
+  }
+}

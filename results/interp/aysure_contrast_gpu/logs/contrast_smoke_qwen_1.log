@@ -1,0 +1,8 @@
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files:  33%|███▎      | 1/3 [00:00<00:01,  1.71it/s]Fetching 3 files:  67%|██████▋   | 2/3 [00:27<00:13, 13.63s/it]Fetching 3 files: 100%|██████████| 3/3 [00:28<00:00,  9.38s/it]Fetching 3 files: 100%|██████████| 3/3 [00:28<00:00,  9.38s/it]
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 78.81it/s]
+stop tokens: [151645, 151643]
+== e1_temp qwen3-4b: 16 pending jobs, cap 30 min
+  t06 8/8  0.4 min
+  greedy 8/8  0.8 min
+== e1_temp done in 0.8 min
+DONE qwen3-4b ['e1_temp']: copy results/interp/aysure_contrast_smoke/qwen3-4b back

@@ -1,4 +1,5 @@
-"""Every relative markdown link in README.md, docs/**/*.md and research/**/*.md points at an existing path.
+"""Every relative markdown link in README.md, results/README.md, docs/**/*.md, research/**/*.md and report/*.md
+points at an existing path.
 
 Checks inline links [text](target) and reference definitions [id]: target. External links
 (scheme://, mailto:), pure anchors (#...) and links inside fenced code blocks or inline code are ignored.
@@ -11,7 +12,8 @@ import pytest
 
 from conftest import REPO
 
-MD_FILES = sorted({REPO / "README.md", *(REPO / "docs").rglob("*.md"), *(REPO / "research").rglob("*.md")})
+MD_FILES = sorted({REPO / "README.md", REPO / "results" / "README.md", *(REPO / "docs").rglob("*.md"),
+                   *(REPO / "research").rglob("*.md"), *(REPO / "report").glob("*.md")})
 MD_FILES = [p for p in MD_FILES if p.exists()]
 
 INLINE = re.compile(r"!?\[(?:[^\[\]]|\[[^\]]*\])*\]\(\s*<?([^)\s>]+)>?(?:\s+\"[^\"]*\")?\s*\)")

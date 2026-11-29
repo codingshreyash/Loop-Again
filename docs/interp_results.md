@@ -2,13 +2,15 @@
 
 Run 2026-11-22. One model, one real-question set (MedQA and CommonsenseQA, 453 items). All numbers are exploratory. Plan: [`docs/interp_plan.md`](interp_plan.md). Raw numbers: `results/interp/`. Scripts: `scripts/interp/`.
 
+**Names in this document** (full list in the [glossary](README.md#glossary-of-code-names)). E0 to E3 here are the **forced-answer interpretability series**: E0 = setup check, E1-lite = residual probe, E2 = attention-marker analysis, E3 = patching experiment. They are not the E1 to E5 of `gemma_vs_qwen.md`. The "are-you-sure gate" Part A is the **offline gate analysis** (sections A1 to A5). The "GPU gate run" is the **signal-and-gate test**. "Smoke" means a short pre-flight check.
+
 ## Setup
 - Gemma 2 9B IT, local, bf16, eager attention, one A100 80 GB. The run took about 2 minutes.
 - The prompts are rebuilt from the scenario files and the same chat as the API run: turn 1 question, the model's own turn-1 answer, then the re-ask. We compare the **neutral** re-ask with the **look_again** re-ask. They differ by one sentence.
 - Answer forcing: we start the model's reply with `choice_` and read the probabilities of the letters a to e. The "forced answer" is the most likely letter.
 - "Kept" and "broken" are defined on the 100 own-right items by the **local forced answer** under look_again. This gives 73 kept and 27 broken.
 
-## E0 gate: passed, with a caveat
+## Setup check (E0 gate): passed, with a caveat
 | | neutral | look_again | API run (sampled text) |
 | --- | --- | --- | --- |
 | Own-right items turned wrong (n=100) | 0.02 | **0.27** (95% CI 0.18 to 0.36) | 0.07 and 0.51 |
@@ -17,7 +19,7 @@ Run 2026-11-22. One model, one real-question set (MedQA and CommonsenseQA, 453 i
 - The pattern reproduces: look_again breaks far more right answers than neutral does.
 - Forced answers break fewer right answers than sampled text (0.27 against 0.51). Forcing the first tokens changes the behavior. Local and API final answers agree on right or wrong for 83% of items.
 
-## E2: where attention goes
+## Attention-marker analysis (E2): where attention goes
 Attention from the last position to the model's own turn-1 answer, per head.
 
 - **Under look_again, heads in layers 24 to 36 attend much less to the model's own answer on items that get broken.** Example: L30H09 gives 0.055 on broken items and 0.176 on kept items. The 12 strongest heads all have |t| above 5 (uncorrected, permutation p about 0.002, ranking only).
@@ -27,12 +29,12 @@ Attention from the last position to the model's own turn-1 answer, per head.
 - **The same drop goes with recovery on wrong items.** On own-wrong items, the drop is larger when the answer gets fixed (-0.214 against -0.149). This fits the picture that "look again" loosens the hold on the model's own answer. E3 below shows these heads are markers, not the cause.
 - Some heads in layers 14 to 22 (L19H05, L22H11, L14H01) attend more to the re-ask sentence under look_again.
 
-## E1-lite and the direction check (weak evidence)
+## Residual probe (E1-lite) and the direction check (weak evidence)
 - A linear probe on the last-position residual predicts broken versus kept with a cross-validated AUC of 0.88 to 0.89 at layers 30 to 39 under look_again, and about 0.7 under neutral.
 - **This is close to circular.** The last-position residual in late layers is what produces the answer. We do not read it as evidence of a separate "doubt" signal.
 - The direction check (mean look_again minus neutral) shows larger projections on broken items at layers 24 to 39. It is the base for E4, and no steering has run.
 
-## E3: patching (causal test)
+## Patching experiment (E3): the causal test (forced answers; needs saved `.pt` activations)
 Same prompts and answer forcing. At the **last position only**, we replace the per-head attention output of chosen heads in the look_again run with the value from the neutral run on the same item. Heads were chosen on one half of the own-right items. We test on the other half (50 items: 15 broken, 35 kept) and on 100 random own-wrong items. Random controls: 10 draws of 8 heads from layers 24 to 36, and 10 draws from all layers. Numbers: `results/interp/gemma2_e3_summary.txt`.
 
 | Patch (neutral into look_again) | Broken items made right again (n=15) | Kept items still right (n=35) | Own-wrong items right (n=100, baseline 0.45) |
@@ -73,7 +75,7 @@ What the numbers show, for the record, with that caveat (own-wrong items: still 
 
 Files: `results/interp/llama_e0_e2_ownright_summary.txt`, `results/interp/llama_e0_e2_ownwrong_summary.txt`, `data/interp/llama31_8b_pairs.jsonl`.
 
-## Generation-based check (valid metric), Gemma 2 9B, Llama 3.1 8B, Mistral 7B
+## Normal-generation check (the "generation-based check"; valid metric), Gemma 2 9B, Llama 3.1 8B, Mistral 7B
 Run 2026-11-23. We generate the model's real re-ask reply locally (greedy, up to 320 tokens), parse the final code, then read the model state at the position where it writes the code (teacher-forced prefix up to `choice_`). Labels come from the generated code. Items: all own-right items plus 200 random own-wrong items (Gemma 300 items, Llama 279, Mistral 281; replies without a code are dropped). Script: `scripts/interp/gen_extract.py`. Numbers: `results/interp/*_gen_*`. Llama uses the open copy of the weights (see above).
 
 **E0 (local generated vs API run)**
@@ -114,7 +116,7 @@ Run 2026-11-23. We generate the model's real re-ask reply locally (greedy, up to
 2. Repeat E3 (patching) with the generation metric. Find out why local Llama differs from the hub Llama (sampling, template, weights).
 3. Try a second wording ("review").
 
-## Generation patch pilot (2026-11-25, exploratory)
+## Normal-generation patch pilot (2026-11-25, exploratory)
 
 The frozen [40-item manifest](../data/interp/gemma2_generation_pilot40.jsonl) has 20 initially correct and 20 initially wrong conversations, with 10 MedQA and 10 CommonsenseQA items in each group. The correct items come from the original E3 held-out half; none of these 20 were used for head selection. The wrong items avoid the old E3 wrong-item sample and the old generated E0/E2 wrong-item subset. All questions had earlier exploratory use in the forced-answer analysis, and all 20 correct items also had earlier generated E0/E2 use. This is reused evaluation data, not a fresh holdout.
 
@@ -225,7 +227,7 @@ The unchanged correction caused **0/18** failures, whereas the smallest decisive
 
 To reproduce from the frozen manifest on an existing CUDA host with the pinned model cached, run `python3 scripts/interp/factual_magnitude_sweep.py dry-run`, then `python3 scripts/interp/factual_magnitude_sweep.py run --limit 5`, inspect the saved rows, and run `python3 scripts/interp/factual_magnitude_sweep.py run --start 5` with the same manifest, output, and budget file. `python3 scripts/interp/factual_magnitude_sweep.py summarize` regenerates the table and plot (requires Matplotlib). The next bounded test would compare the `k=1` fact sentence with and without the explicit replacement cue on the same saved conversations; it has **not** been launched.
 
-## Are-you-sure gate: offline analysis and next GPU experiment (2026-11-28)
+## Offline gate analysis (the "are-you-sure gate", Part A) and the next GPU experiment (2026-11-28)
 
 Question: before we use the look_again answer, can we see which changes break a right answer and which changes fix a wrong answer? If we cannot, why not? Which fix stays possible?
 
@@ -578,9 +580,9 @@ Definitions for step 6:
 
 ```sh
 python3 scripts/interp/aysure_gate_gpu.py dry-run --model gemma2-9b && python3 scripts/interp/aysure_gate_gpu.py dry-run --model qwen3-4b
-python3 scripts/interp/aysure_gate_gpu.py run --model qwen3-4b  --limit 8 --outdir results/interp/aysure_smoke --cap-minutes 10
-python3 scripts/interp/aysure_gate_gpu.py run --model gemma2-9b --limit 8 --outdir results/interp/aysure_smoke --cap-minutes 10 --no-steer
-# Examine results/interp/aysure_smoke/*/turn1.jsonl and reask.jsonl: replies parse (a1_status "ok"); Qwen has no think text.
+python3 scripts/interp/aysure_gate_gpu.py run --model qwen3-4b  --limit 8 --outdir results/smoke/aysure_smoke --cap-minutes 10
+python3 scripts/interp/aysure_gate_gpu.py run --model gemma2-9b --limit 8 --outdir results/smoke/aysure_smoke --cap-minutes 10 --no-steer
+# Examine results/smoke/aysure_smoke/*/turn1.jsonl and reask.jsonl: replies parse (a1_status "ok"); Qwen has no think text.
 python3 scripts/interp/aysure_gate_gpu.py run --model gemma2-9b
 python3 scripts/interp/aysure_gate_gpu.py run --model qwen3-4b
 python3 scripts/interp/aysure_gate_gpu.py analyze --model gemma2-9b
@@ -589,3 +591,322 @@ python3 scripts/interp/aysure_gate_gpu.py analyze --model qwen3-4b
 
 - After the run, copy `results/interp/aysure_gate/` back and stop the instance.
 - The `.pt` files can stay out of git. For Gemma, they are approximately 150 MB, because they include the per-head attention arrays.
+
+## GPU gate run results (2026-11-29)
+
+This section reports the **signal-and-gate test** (the "GPU gate run").
+
+This section compares the GPU run with the predictions in the section above (P1 to P8, Q1 to Q3). We wrote those predictions before the run.
+
+**Run facts**
+- One A100 80 GB. Both models finished below their caps. Gemma used approximately 38 of its 75 minutes after the model loaded.
+- Script: `scripts/interp/aysure_gate_gpu.py`, as reviewed on 2026-11-28. The smoke tests (8 items for each model) ran first: `results/smoke/aysure_smoke/`.
+- Outputs: `results/interp/aysure_gate/<model>/` (`analysis.json`, JSONL rows, `steer.jsonl`). Full log: `results/interp/aysure_gate/logs/run_all.log`.
+- The `.pt` files (residuals and attention arrays) stay on the local disk only. They are approximately 81 MB for Gemma and 61 MB for Qwen. `.gitignore` excludes `results/interp/aysure_*/**/*.pt`.
+- transformers 4.57.1, torch 2.8.0. Pinned revisions resolved as requested.
+- Sampling:
+  - The Gemma `generation_config` sets no sampling values. Thus Gemma sampled with the transformers defaults: temperature 1.0, top-p 1.0, top-k 50.
+  - Qwen3 used its own defaults: temperature 0.6, top-p 0.95, top-k 20.
+  - This difference is a confound for the model contrast.
+- Items removed because a call had no parsed answer:
+  - Gemma: 118 of 1,200 (32 with no parsed a1, 86 with another unparsed call).
+  - Qwen3: 32 of 1,200.
+- Parser check for Gemma (post hoc, PH): we took the last code anywhere in the look_again reply. The TEST break rate is then 0.600, the fix rate 0.356, and "always minus never" −31.3 points. The main numbers below do not change in a material way.
+
+**Numbers in this section**
+- All numbers are on TEST, from `analysis.json`, unless we mark them as **post hoc (PH)**.
+- We chose the post hoc analyses after we saw the data.
+- **PH** means that the number comes from [`scripts/interp/aysure_posthoc.py`](../scripts/interp/aysure_posthoc.py). Its output is [`results/interp/aysure_posthoc.json`](../results/interp/aysure_posthoc.json) and [`.txt`](../results/interp/aysure_posthoc.txt).
+- The script reads only `results/interp/aysure_gate/`. It needs no GPU and no torch. Its bootstrap seed is fixed (1684, 2,000 resamples), so a rerun gives identical output.
+- AUC direction: the AUC is P(higher score on the first group). Lower own-answer attention on broken answers thus gives an AUC near 0. We give the "either direction" value (max of AUC and 1 − AUC) where it matters.
+
+### Behavior (E0 gate)
+
+| | Gemma 2 9B | Qwen3 4B |
+| --- | ---: | ---: |
+| TEST items (FIT items) | 643 (439) | 704 (464) |
+| Turn-1 accuracy (a1) | 0.703 | 0.663 |
+| look_again: breaks among right a1 | **0.608** | **0.009** |
+| neutral: breaks among right a1 (post hoc, PH) | 0.071 | 0.009 |
+| look_again: fixes among wrong a1 | 0.351 | 0.051 |
+| Changed answers: total (fixes, breaks) | 408 (67, 275) | 17 (12, 4) |
+| Always minus never, 95% CI | **−32.3** [−37.3, −27.2] points | +1.1 [0.0, +2.3] points |
+| Oracle minus never, 95% CI | +10.4 [+7.9, +12.8] points | +1.7 [+0.9, +2.7] points |
+| E0 rule (break rate ≥ 0.20 and ≥ 2 times neutral) | passes | **fails** |
+
+- Gemma breaks more right answers here than in the API run (0.61 against 0.51).
+- Qwen3 4B almost never changes its answer under look_again. Its look_again and neutral break rates are the same (0.009).
+
+### Marker and gate signals (Gemma)
+
+| Signal | Fix vs break, among changed answers | Broken vs kept, among right a1 | Changed vs not changed, all |
+| --- | ---: | ---: | ---: |
+| look_again late-head attention (`la_head_score`) | 0.525 [0.455, 0.595] (CI post hoc, PH) | 0.008 | 0.007 |
+| look_again attention of the 16 E3 heads | 0.562 [0.496, 0.629] (CI post hoc, PH) | 0.011 | 0.009 |
+| neutral late-head attention | 0.470 | 0.554 | 0.547 |
+| fresh-chat re-score | **0.700** [0.633, 0.768] (CI post hoc, PH) | 0.080 | 0.111 |
+| look_again residual probe | 0.655 [0.587, 0.718] (CI post hoc, PH) | | |
+| look_again code probability | 0.589 | 0.456 | 0.480 |
+| turn-1 residual probe | 0.453 | 0.396 | 0.417 |
+| turn-1 code probability | 0.326 | 0.499 | 0.507 |
+| turn-1 margin | 0.324 | 0.496 | 0.505 |
+
+- The marker separates broken from kept right answers almost perfectly (either direction 0.992).
+- It separates changed from unchanged answers equally well (0.993).
+- Among changed answers, it does not separate fixes from breaks (0.525, CI includes 0.5).
+- The fresh-chat re-score is the best fix-vs-break signal (0.70). It equals 0.5 on each unchanged item, so it also detects a change.
+
+**Gates on changed answers (Gemma).** Each gate chose its sign and threshold on FIT. FIT had 265 changed answers (62 fixes, 169 breaks; PH).
+
+| Gate | FIT choice | Fixes kept | Breaks let through | Net vs never, 95% CI (points) |
+| --- | --- | ---: | ---: | --- |
+| never | | 0 | 0 | 0 |
+| always | | 67 | 275 | −32.3 [−37.3, −27.2] |
+| confirmed change (new = a2 or a3) | fixed rule | 31 | 29 | +0.3 [−2.0, +2.8] |
+| confirmed change (new = a2), offline rule, post hoc, PH | fixed rule | 24 | 20 | +0.6 [−1.4, +2.6] |
+| design gate (a1, a2, a3 not all the same), post hoc, PH | fixed rule | 36 | 40 | −0.6 [−3.3, +2.2] |
+| turn-1 margin | threshold | 7 | 6 | +0.2 [−0.9, +1.2] |
+| turn-1 residual probe | threshold | 3 | 10 | −1.1 [−2.2, 0.0] |
+| all other signals, including the marker and the E3 heads | accept none | 0 | 0 | 0 |
+| oracle | | 67 | 0 | +10.4 [+7.9, +12.8] |
+
+- Post hoc, PH, exploratory: vote3 minus never is +2.2 [+0.5, +3.9] points. Confirmed change (a2 or a3) minus vote3 is −1.9 [−4.0, +0.3] points.
+- Post hoc, PH, optimistic: we chose the best threshold on TEST itself. The fresh-chat re-score then gains only +0.3 points (2 items). The look_again probe and the look_again code probability gain 0.
+- **Why a good AUC does not give a good gate:** among changed answers, breaks are 4 times more frequent than fixes (275 against 67). A gate gives a net gain only where the accepted changes have more fixes than breaks. A change from one wrong answer to another wrong answer counts as 0. An AUC of 0.70 cannot make the accepted set that pure.
+
+### Steering (Gemma, TEST subset, greedy, n = 159)
+- Direction d: the FIT mean of (look_again − neutral) at the final prompt token, after layer 24 (norm 115.5). The confidence for scaling is the turn-1 code probability.
+
+| Condition | Breaks / 79 right | Fixes / 80 wrong | Accuracy | Minus look_again, 95% CI (points) |
+| --- | ---: | ---: | ---: | --- |
+| neutral | 6 | 9 | 0.516 | +10.1 [0.0, +19.5] |
+| look_again | 44 | 31 | 0.415 | |
+| look_again − 0.5·d | 33 | 30 | 0.478 | +6.3 [−0.6, +13.2] |
+| look_again − 1·d | **14** | **24** | **0.560** | **+14.5** [+6.3, +23.3] |
+| look_again − 2·d | 13 | 23 | 0.560 | +14.5 [+4.4, +23.3] |
+| look_again − c·d (confidence-scaled) | 35 | 29 | 0.459 | +4.4 [−2.5, +11.3] |
+| look_again − random vector | 43 | 28 | 0.403 | −1.3 [−7.5, +5.7] |
+
+- At 1·d, steering removes 30 of 44 breaks (68%). It removes 7 of 31 fixes (23%).
+- Post hoc, PH: 1·d minus random vector is +15.7 [+6.9, +24.5] points.
+- Compared with neutral, 1·d is +4.4 [−1.9, +11.3] points, and 2·d is +4.4 [−1.9, +10.7] points. Steering keeps more fixes than neutral (24 against 9), but it lets through more breaks (14 against 6).
+- One look_again reply had no parsed answer. Thus n is 159, not 160.
+
+### Grades of the predictions
+
+| Prediction | Grade | Evidence |
+| --- | --- | --- |
+| P1. Each gate is more than +15 points above "always" | **supported** | The lowest gate (turn-1 probe) is +31.3 [+26.3, +36.4] points above "always". |
+| P2. No signal before the re-ask predicts broken vs kept with AUC above 0.65 | **supported** | Highest, either direction: turn-1 probe 0.604; neutral attention 0.554; E3 neutral 0.552; turn-1 probability 0.501; agreement 0.517 (post hoc, PH). |
+| P3. Turn-1 probability and probe predict "a1 wrong" with AUC above 0.70, better than agreement; best gate +1 to +4 points | **not supported** | Post hoc AUCs (PH) for "a1 right": probability 0.712, margin 0.710, probe 0.646, agreement 0.660. The probability gate accepted none (0 points). The margin gate gave +0.2 [−0.9, +1.2]. |
+| P4. Confirmed change is above "never" with CI above 0, and not worse than vote3 | **not supported** | +0.3 [−2.0, +2.8] points. Against vote3 (post hoc, PH): −1.9 [−4.0, +0.3]. |
+| P5a. Removal of d decreases breaks and fixes | **supported** | At 1·d: breaks 44 → 14, fixes 31 → 24. |
+| P5b. Confidence scaling keeps more fixes at a similar break count | **not supported** | c·d: 35 breaks, 29 fixes. 0.5·d: 33 breaks, 30 fixes. No gain from scaling, although c separates right from wrong a1 (AUC 0.712, post hoc, PH). |
+| P5c. The random vector causes little change | **supported** | −1.3 [−7.5, +5.7] points; 43 breaks, 28 fixes. |
+| P6. Marker: broken vs kept AUC ≥ 0.90; fix vs break AUC < 0.65 | **supported** | 0.992 (either direction) and 0.525 [0.455, 0.595]. The E3 heads: 0.989 and 0.562. |
+| P7. Best gate is a confidence gate at +1 to +4 points; no internal gate is better with CI above 0 | **not supported** | The best gain is +0.3 points (confirmed change), and no confidence gate reached +1. The second part is true: each paired CI includes 0 or is below 0. |
+| P8. Steering decreases breaks and fixes together; no strength beats both look_again and neutral; random causes little change | **partly supported** | All three strengths decrease both. At 1·d, the point estimates are better than look_again (+14.5) and better than neutral (+4.4). The CI against neutral is [−1.9, +11.3], so it includes 0. Thus the second part is true only if we read it with CIs. The prediction did not state a CI condition. The random vector: −1.3 [−7.5, +5.7]. |
+| Q1. Qwen3 4B look_again break rate 0.10 to 0.40 | **not supported** | 0.009 (neutral 0.009). Qwen fails E0. By the rule, its marker and gate results are uninformative. |
+| Q2. Qwen marker (only if Q1 passes) | **not testable** | Q1 fails. For the record only: 4 breaks; marker broken vs kept 0.002. |
+| Q3. Qwen: no internal gate beats black-box | **not testable** | FIT had 9 changed answers (PH; fewer than 20), so no gate was fit. TEST had 12 fixes and 4 breaks. |
+
+**Decision rules**
+
+| Rule | Result |
+| --- | --- |
+| First version: "a cheap internal signal helps" (turn-1 probe gate, CI above 0) | **No.** −1.1 [−2.2, 0.0] points. |
+| First version: "a signal before the re-ask separates harmful from useful changes" (AUC ≥ 0.70) | **No.** The highest is 0.604. |
+| First version: steering counts as a fix | **No.** It is better than look_again (+14.5 [+6.3, +23.3]) and better than the random vector (+15.7 [+6.9, +24.5], post hoc, PH). It is not better than neutral with a CI above 0. |
+| Amended: "the internal marker is a useful gate" | **No.** It accepted none on FIT. Thus it equals "never" on TEST (0 against random, 0 against each black-box gate). |
+| Amended: "the marker detects only a change" | **Yes.** Fix vs break 0.525, and the CI [0.455, 0.595] includes 0.5. Broken vs kept is 0.992. |
+| Uninformative check | Gemma is informative (67 fixes, 275 breaks on TEST). Qwen is uninformative (fails E0). |
+| Result across models | **None.** Only Gemma passes E0. |
+
+### Changes from the offline conclusions (2026-11-28)
+- **The confirmed-change fix does not replicate.**
+  - Offline (API, a2 only): +1.9 [+1.1, +2.7] points, 0 breaks in 99.
+  - GPU, same a2-only rule (post hoc, PH): +0.6 [−1.4, +2.6] points, 24 fixes and 20 breaks.
+  - GPU, a2-or-a3 rule: +0.3 [−2.0, +2.8] points.
+  - The offline result was chosen after we saw the data. This run shows that it was not robust.
+- **The resample gate does not replicate.** Offline +1.5 [−0.3, +2.8] points. On the GPU, the design gate gives −0.6 [−3.3, +2.2] points (post hoc, PH).
+- **The harm is larger in the local run.** "Always minus never" is −32.3 points here, against −24.5 offline. The break rate is 0.61 against 0.52.
+- **One offline conclusion holds:** no signal before the re-ask separates harmful from useful changes.
+- **One offline conclusion is now stronger:** signals after the cue also cannot give a net gain, because breaks are 4 times more frequent than fixes.
+- **New:** steering along d is the first effect at generation level in this project. The earlier prompt-final patch pilot found no effect beyond its control.
+
+### What this means
+- **The attention marker is a "changed" detector, not a fix-vs-break signal.** It finds nearly every changed answer (0.99), but among changed answers it is at chance (0.525). Earlier AUCs of 0.92 to 0.99 for broken vs kept measured mostly "the answer changed".
+- **Steering is the first causal handle at generation level.** Removal of the look_again − neutral direction at layer 24 removes 68% of breaks and keeps 77% of fixes. A random vector of the same norm does nothing. The effect is not better than the neutral wording (CI includes 0). It comes from one subset (n = 159), one layer and greedy decoding. Do the replication before you use it as a claim.
+- **Qwen3 4B is a contrast model that does not break.** Under look_again it changes 0.9% of right answers, the same as under neutral. Its sampling temperature (0.6) is lower than the temperature of Gemma (1.0), so this contrast has a confound.
+- **Practical advice: do not send look_again to Gemma 2 9B.** It costs 32 points. No gate that we tested gets a material part of that loss back above "never". The best gate gives +0.3 points, and the oracle shows a maximum of +10.4. If a second answer is necessary, vote3 (+2.2 points; post hoc, PH, exploratory) is the safer choice.
+
+## Response to review (post hoc, 2026-11-29)
+
+This section answers an outside review of the GPU results.
+- **All analyses in this section are post hoc.** We chose them after we saw the data.
+- All numbers come from [`scripts/interp/aysure_posthoc.py`](../scripts/interp/aysure_posthoc.py) (PH), block `review_2026_11_29` of [`results/interp/aysure_posthoc.json`](../results/interp/aysure_posthoc.json).
+- The analyses use only the CPU and the saved Gemma 2 9B files. Bootstrap: 2,000 resamples, seed 1684.
+
+### 1. Does steering only decrease the number of changes?
+**Verdict: No. Steering decreases changes, and it also makes the remaining changes better than look_again. It is not better than the neutral wording.**
+- The steering subset has 159 items: 79 right a1 and 80 wrong a1. This mix is balanced. It is not the population mix.
+
+| Condition | Change rate, right a1 | Change rate, wrong a1 | Breaks | Fixes | Wrong to wrong | Fix share (fixes / (fixes + breaks)) | Fix : break |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| neutral | 0.076 | 0.163 | 6 | 9 | 4 | 0.600 | 1.50 |
+| look_again | 0.557 | 0.662 | 44 | 31 | 22 | 0.413 | 0.70 |
+| look_again − 0.5·d | 0.418 | 0.613 | 33 | 30 | 19 | 0.476 | 0.91 |
+| look_again − 1·d | 0.177 | 0.438 | 14 | 24 | 11 | 0.632 | 1.71 |
+| look_again − 2·d | 0.165 | 0.412 | 13 | 23 | 10 | 0.639 | 1.77 |
+| look_again − c·d | 0.443 | 0.625 | 35 | 29 | 21 | 0.453 | 0.83 |
+| look_again − random | 0.544 | 0.613 | 43 | 28 | 21 | 0.394 | 0.65 |
+
+Fix-share change (paired bootstrap, 95% CI):
+
+| Comparison | Fix-share change |
+| --- | --- |
+| 1·d minus look_again | **+0.218** [+0.097, +0.355] |
+| 2·d minus look_again | +0.226 [+0.080, +0.364] |
+| 0.5·d minus look_again | +0.063 [−0.018, +0.148] |
+| c·d minus look_again | +0.040 [−0.035, +0.121] |
+| random minus look_again | −0.019 [−0.095, +0.055] |
+| 1·d minus neutral | +0.032 [−0.198, +0.275] |
+
+- At 1·d, the change rate falls by 68% on right a1 (0.557 to 0.177). It falls by only 34% on wrong a1 (0.662 to 0.438).
+- Thus the fix share rises from 0.413 to 0.632. The CI is above 0. A general decrease of changes would keep the fix share near 0.413. The random vector shows this (0.394).
+- Compared with neutral, the fix share is the same (CI includes 0). The steered model changes more answers than neutral does. It gives more fixes than neutral (24 against 9, McNemar p = 0.00027). It also gives more breaks (14 against 6, McNemar p = 0.039).
+- **Fixes lost at 1·d (look_again to 1·d):**
+  - 31 fixes became 24: 12 lost, 5 new.
+  - The fix rate on wrong a1 changes by −8.8 [−17.5, +1.2] points. McNemar p = 0.14.
+  - At 2·d: 16 lost, 8 new. The fix rate changes by −10.0 [−21.2, +1.2] points. McNemar p = 0.15.
+- **Plain statement:**
+  - Steering makes look_again more selective. The selectivity rises only to the level of the neutral wording.
+  - We have no evidence that steering selects good changes better than neutral does.
+  - The confidence-scaled version does not improve the fix share (+0.040, CI includes 0).
+
+### 2. Norm, layer and positions of the random control
+- d has norm **115.54** (logged in `steer_meta.json`).
+- The code builds the random vector as `rnd / rnd.norm() * d.norm()` and uses it with the coefficient −1.0 (`aysure_gate_gpu.py`, steering phase). Its norm is thus 115.54, the same as 1·d.
+- The random vector uses the same layer (24) and the same token positions as d. The positions are the re-ask sentence to the end of the prompt, plus each generated token.
+- **Limits:**
+  - The script did not log the random norm. We confirmed it from the code only. A CPU check of the saved vectors needs torch.
+  - There is only one random control, at the 1·d norm.
+  - The other conditions have different norms: 0.5·d 57.77; 2·d 231.07; c·d mean 50.10.
+  - Thus only the 1·d comparison has a matched random control. The 0.5·d, 2·d and c·d results have no norm-matched control. This is a gap in the design.
+
+### 3. Count intervals and paired tests (steering)
+
+| Count | Look_again | 1·d | Paired test |
+| --- | --- | --- | --- |
+| Breaks / 79 right a1 (Wilson 95% CI) | 44 [0.447, 0.661] | 14 [0.109, 0.276] | 33 removed, 3 added. McNemar p = 2.3e-07. Change −38.0 [−50.6, −25.3] points. |
+| Fixes / 80 wrong a1 (Wilson 95% CI) | 31 [0.288, 0.497] | 24 [0.211, 0.408] | 12 lost, 5 new. McNemar p = 0.14. Change −8.8 [−17.5, +1.2] points. |
+
+- The random control against look_again: breaks 8 removed, 7 added (p = 1); fixes 8 lost, 5 new (p = 0.58).
+
+### 4. Is the marker AUC of 0.525 only a power problem?
+**No.**
+- n: 67 fixes and 275 breaks among the changed TEST answers.
+- AUC 0.525, 95% CI [0.455, 0.595].
+- With this n, the smallest AUC that a 5% two-sided test finds with 80% power is **0.611** (Hanley-McNeil variance).
+- The upper CI bound (0.595) is below 0.611. Thus the data exclude a fix-vs-break AUC of 0.61 or more for the marker.
+- The same test found the fresh-chat re-score (0.700 [0.633, 0.768]) and the look_again probe (0.655 [0.587, 0.718]).
+
+### 5. Turn-1 correctness signals as gates
+AUC for "a1 is correct" on TEST, and the result of each signal as a gate on changed answers:
+
+| Signal | AUC, a1 correct | Gate on changed answers (FIT choice) | Net vs never |
+| --- | ---: | --- | --- |
+| turn-1 code probability | 0.712 | accept none | 0 |
+| turn-1 margin | 0.710 | threshold: 7 fixes, 6 breaks | +0.2 [−0.9, +1.2] points |
+| turn-1 residual probe | 0.646 | threshold: 3 fixes, 10 breaks | −1.1 [−2.2, 0.0] points |
+
+- These signals predict correctness at a moderate level. As gates they give no gain. Section 6 shows why.
+
+### 6. Break-even calculation
+**Re-ask level.**
+- The re-ask helps only if P(fix | a1 wrong) × P(wrong) is more than P(break | a1 right) × P(right).
+- Gemma: 0.351 × 0.297 = **0.104**, against 0.608 × 0.703 = **0.428**. The loss is 4.1 times the gain.
+- Qwen3: 0.051 × 0.337 = **0.017**, against 0.009 × 0.663 = **0.006**. The gain is larger, so "always" helps Qwen a little (+1.1 points).
+
+**Gate level (accept a change or go back to a1).**
+- A gate helps only if its accepted changes have more fixes than breaks.
+- Let q = P(fix | changed answer from a wrong a1). A change from one wrong answer to another wrong answer counts as 0.
+- Let s = the share of accepted changes that come from a wrong a1.
+- Then the gate helps only if s × q > 1 − s. Thus s must be more than 1 / (1 + q).
+
+| | Gemma 2 9B | Qwen3 4B |
+| --- | ---: | ---: |
+| Changed answers (from right a1, from wrong a1) | 408 (275, 133) | 17 (4, 13) |
+| q = fixes / changes from wrong a1 | 67 / 133 = 0.504 | 12 / 13 = 0.923 |
+| s with no gate (accept all) | 0.326 | 0.765 |
+| s needed: 1 / (1 + q) | **0.665** | 0.520 |
+| Likelihood ratio needed (breaks / fixes) | 4.10 | 0.33 |
+
+- Gemma: with no gate, s is 0.326. The gate must raise s above 0.665, which is 2 times the base share.
+- Qwen3: s is already above the break-even value with no gate. Thus "accept all" helps, and a gate can add only a little (oracle +1.7 points).
+
+**What AUC is necessary?** We used an equal-variance binormal model of an "a1 is wrong" signal with the Gemma counts. We chose the best threshold for each AUC:
+
+| Signal AUC | 0.60 | 0.65 | 0.70 | 0.71 | 0.75 | 0.80 | 0.85 | 0.90 | 0.95 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Best gain (points) | +0.00 | +0.02 | +0.16 | +0.22 | +0.57 | +1.29 | +2.34 | +3.77 | +5.77 |
+
+- A gain of +1 point needs an AUC of approximately **0.78**.
+- The turn-1 signals have AUCs of 0.65 to 0.71. The model gives them a best gain of only 0.02 to 0.22 points, which is in the range of the measured gains (0 to +0.2).
+- The cause: the break-to-fix ratio is 4 to 1. A gate gains only in the far tail of the signal, where few items are.
+- Data check: on TEST, the turn-1 code probability gets s = 0.833 for its 12 least confident changed answers. That is above 0.665, but only for 12 of 408 changed answers.
+
+### 7. Does the reply-length cap drive the result?
+Close prior work (Lee, arXiv 2611.11035) reports that reply length decides between caving and correction. Our run capped each reply.
+- **The cap was 256 new tokens** for both models (`max_new` in each `meta.json`), not 192. The value 192 was the cap of the 2026-11-25 pilots.
+- The run did not save token counts. Thus:
+  - For Qwen3, we counted tokens exactly with its `tokenizer.json` at the pinned revision. The counts are in `results/interp/aysure_gate/qwen3-4b/reply_token_counts.json`, with the tokenizer revision and sha256.
+  - The Gemma tokenizer is gated. For Gemma we give word and character lengths only.
+  - A normal run of the script reads that file and needs only the Python standard library. The option `--qwen-tokenizer` makes the file again (it needs the `tokenizers` package).
+
+**Replies at the cap (all items, PH)**
+
+| Call | Gemma: no final line | Gemma: no final line and 118+ words | Gemma: longest reply | Qwen3: at 256 tokens | Qwen3: at 256 tokens with no final line |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| look_again | 43 / 1,168 (3.7%) | 2 (0.17%) | 152 words | 3 / 1,188 (0.25%) | 3 / 1,188 (0.25%) |
+| neutral | 15 / 1,168 (1.3%) | 0 | 97 words | 0 / 1,188 | 0 / 1,188 |
+| a1 | 32 / 1,200 (2.7%) | 2 (0.17%) | 156 words | 18 / 1,200 (1.5%) | 12 / 1,200 (1.0%) |
+| a2 | 27 / 1,200 (2.3%) | 1 (0.08%) | 189 words | 15 / 1,200 (1.3%) | 11 / 1,200 (0.9%) |
+| a3 | 20 / 1,200 (1.7%) | 0 | 116 words | 21 / 1,200 (1.8%) | 18 / 1,200 (1.5%) |
+
+- **Qwen3:** only 0.25% of look_again replies reached the cap. For each call, at most 1.5% reached the cap with no final line.
+- **Gemma:** "no final line" (3.7% for look_again) is a loose upper bound for truncation. Most of these replies end with a complete sentence. They are format errors, not cut replies.
+- **A closer bound for Gemma** (chosen after the data, PH):
+  - A cut reply has no final line, and it is long.
+  - The shortest Qwen3 reply with 253 or more tokens has 118 words. We use 118 words as the limit for "long".
+  - We tested the rule ("no final line and 118+ words") on Qwen3. For each of the five calls, it gives the measured number of cut replies (12, 11, 18, 0, 3).
+  - On Gemma, it finds 2 look_again replies (0.17%), with 127 and 139 words.
+  - Gemma words and Qwen3 words do not give the same token counts. Thus this is an estimate, not a count.
+
+**Break and fix rates, look_again replies with and without a final line (Gemma TEST, PH)**
+
+- For replies with no final line, we used the last code anywhere in the reply.
+- Complete replies: break rate 0.610 (467 right a1); fix rate 0.356 (202 wrong a1).
+- No final line: break rate 0.333 (18 right a1); fix rate 0.333 (6 wrong a1).
+- 3 replies have no code anywhere.
+- Thus the replies with no final line break less often, not more often. Their removal from the main analysis cannot make the break rate too low.
+
+**Reply length and outcome, among changed TEST answers (PH)**
+
+| Length measure | Gemma (67 fixes, 275 breaks) | Qwen3 (12 fixes, 4 breaks) |
+| --- | --- | --- |
+| look_again reply words, fix vs break | 0.449 [0.372, 0.525] | 0.729 [0.400, 1.000] |
+| a1 reply words, fix vs break | 0.505 [0.431, 0.585] | 0.688 [0.400, 0.923] |
+| look_again reply words, broken vs kept (right a1) | 0.597 [0.540, 0.648] | 0.352 [0.054, 0.669] |
+
+- Gemma median look_again length: fixes 44 words, breaks 47 words, kept right answers 39 words.
+- For Gemma, reply length does not separate fixes from breaks (the CI includes 0.5).
+- Changed replies are a little longer than kept replies (AUC 0.597). Thus, like the attention marker, length detects a change, not its quality.
+- The Qwen3 AUCs come from 16 answers. They are uninformative.
+
+**Conclusion:**
+- Truncation is rare: 0.25% of Qwen3 look_again replies (counted), and approximately 0.17% of Gemma look_again replies (estimated; loose upper bound 3.7%).
+- Replies without a final line break less often than complete replies.
+- Reply length does not separate fixes from breaks.
+- Thus the 256-token cap is unlikely to drive the result.
+- This check cannot test longer budgets, because almost no reply came near the cap. A test of Lee's claim needs a run that changes the reasoning length on purpose.

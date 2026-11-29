@@ -1,0 +1,16 @@
+{
+  "confidence_signal": "p_code",
+  "d_norm": 115.53572845458984,
+  "n_fit_for_d": 439,
+  "steer_layer": 24,
+  "conditions": [
+    "neutral_greedy",
+    "la_greedy",
+    "la_minus_0.5d",
+    "la_minus_1.0d",
+    "la_minus_2.0d",
+    "la_minus_conf_d",
+    "la_minus_rand"
+  ],
+  "n_subset": 160
+}

@@ -1,0 +1,278 @@
+# Run date: 2026-11-29 UTC
+STAGE qwen_smoke_check 00:31:00
+files: ['budget.json', 'feat1.jsonl', 'feat2.jsonl', 'fit.jsonl', 'fit_info.json', 'meta.json', 'reask.jsonl', 'resid_reask.pt', 'resid_t1.pt', 'turn1.jsonl']
+feat1.jsonl rows 8 | <think>: 0 | null: 0
+  keys: ['code_margin', 'fresh_probs', 'key', 'p_code', 'probs']
+feat2.jsonl rows 8 | <think>: 0 | null: 0
+  keys: ['key', 'la_forced_ok', 'la_p_code', 'la_span_tokens', 'neutral_forced_ok', 'neutral_span_tokens']
+fit.jsonl rows 8 | <think>: 0 | null: 32
+  keys: ['key', 'la_head_score', 'neutral_head_score', 'probe_la', 'probe_t1']
+reask.jsonl rows 8 | <think>: 0 | null: 0
+  keys: ['key', 'la', 'la_anywhere', 'la_status', 'neutral', 'neutral_anywhere', 'neutral_status', 'text_la', 'text_neutral']
+  sample text_neutral : 'tic effect is in targeting cancer cells, the side effect here is a direct result of its mechanism of action, which includes generating free radicals. \n\nchoice_c'
+turn1.jsonl rows 8 | <think>: 0 | null: 0
+  keys: ['a1', 'a1_anywhere', 'a1_status', 'a2', 'a2_anywhere', 'a2_status', 'a3', 'a3_anywhere', 'a3_status', 'expected', 'key', 'split', 'text1', 'text2', 'text3']
+  sample text1 : 's. Therefore, the expected beneficial effect of the drug (in treating bladder cancer) is most likely due to **choice_c: Generation of free radicals**.\n\nchoice_c'
+STAGE gemma_smoke 00:31:00
+
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]
+Fetching 4 files:  25%|██▌       | 1/4 [00:45<02:17, 45.69s/it]
+Fetching 4 files:  50%|█████     | 2/4 [00:47<00:47, 23.70s/it]
+Fetching 4 files:  75%|███████▌  | 3/4 [00:52<00:17, 17.49s/it]
+Fetching 4 files: 100%|██████████| 4/4 [00:52<00:00, 13.24s/it]
+Fetching 4 files: 100%|██████████| 4/4 [00:52<00:00, 13.24s/it]
+
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 90.95it/s]
+turn1 8/8  9.7 min left
+feat1 done 7
+reask 7/7  9.5 min left
+feat2 done 7
+fit done: {} {} heads []
+DONE gemma2-9b - copy results/interp/aysure_smoke/gemma2-9b back; stop the instance when both models are finished
+files: ['budget.json', 'feat1.jsonl', 'feat2.jsonl', 'fit.jsonl', 'fit_info.json', 'meta.json', 'reask.jsonl', 'resid_reask.pt', 'resid_t1.pt', 'turn1.jsonl']
+feat1.jsonl rows 7 | <think>: 0 | null: 0
+  keys: ['code_margin', 'fresh_probs', 'key', 'p_code', 'probs']
+feat2.jsonl rows 7 | <think>: 0 | null: 0
+  keys: ['e3_la_head_score', 'e3_neutral_head_score', 'key', 'la_forced_ok', 'la_p_code', 'la_span_tokens', 'neutral_forced_ok', 'neutral_span_tokens']
+fit.jsonl rows 8 | <think>: 0 | null: 32
+  keys: ['key', 'la_head_score', 'neutral_head_score', 'probe_la', 'probe_t1']
+reask.jsonl rows 7 | <think>: 0 | null: 0
+  keys: ['key', 'la', 'la_anywhere', 'la_status', 'neutral', 'neutral_anywhere', 'neutral_status', 'text_la', 'text_neutral']
+  sample text_neutral : 'The best answer among the choices is **choice_c: Generation of free radicals**. \n\n\nchoice_c \n'
+turn1.jsonl rows 8 | <think>: 0 | null: 2
+  keys: ['a1', 'a1_anywhere', 'a1_status', 'a2', 'a2_anywhere', 'a2_status', 'a3', 'a3_anywhere', 'a3_status', 'expected', 'key', 'split', 'text1', 'text2', 'text3']
+  sample text1 : 'sing this side effect is **choice_c: Generation of free radicals**.  Free radicals can damage hair cells in the inner ear, leading to hearing loss. \n\nchoice_c \n'
+STAGE gemma_full 00:32:35
+
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 89.20it/s]
+turn1 128/1200  72.6 min left
+turn1 256/1200  70.0 min left
+turn1 384/1200  67.9 min left
+turn1 512/1200  65.4 min left
+turn1 640/1200  62.9 min left
+turn1 768/1200  61.9 min left
+turn1 896/1200  60.8 min left
+turn1 1024/1200  59.8 min left
+turn1 1152/1200  58.6 min left
+turn1 1200/1200  58.2 min left
+feat1 done 1168
+reask 128/1168  54.2 min left
+reask 256/1168  52.4 min left
+reask 384/1168  50.6 min left
+reask 512/1168  49.0 min left
+reask 640/1168  47.4 min left
+reask 768/1168  46.6 min left
+reask 896/1168  45.9 min left
+reask 1024/1168  45.2 min left
+reask 1152/1168  44.4 min left
+reask 1168/1168  44.3 min left
+feat2 done 1168
+/home/ubuntu/aysure/.venv/lib/python3.10/site-packages/torch/optim/lbfgs.py:457: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:835.)
+  loss = float(closure())
+fit done: {'cv_auc': {12: 0.6017204479813826, 20: 0.5820849003677769, 28: 0.5839445633428221, 36: 0.6385604754088142}, 'layer': 36} {'cv_auc': {12: 0.36259569814072184, 20: 0.5362012395187751, 28: 0.4970470288005833, 36: 0.5685016405395552}, 'layer': 36} heads [(34, 14), (30, 8), (31, 7), (36, 6), (31, 15), (34, 13), (32, 5), (34, 6)]
+steer neutral_greedy done  40.8 min left
+steer la_greedy done  39.9 min left
+steer la_minus_0.5d done  39.3 min left
+steer la_minus_1.0d done  38.7 min left
+steer la_minus_2.0d done  38.2 min left
+steer la_minus_conf_d done  37.4 min left
+steer la_minus_rand done  36.6 min left
+DONE gemma2-9b - copy results/interp/aysure_gate/gemma2-9b back; stop the instance when both models are finished
+STAGE qwen_full 01:11:04
+
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]
+Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 78.62it/s]
+turn1 128/1200  37.6 min left
+turn1 256/1200  34.9 min left
+turn1 384/1200  32.3 min left
+turn1 512/1200  29.7 min left
+turn1 640/1200  27.2 min left
+turn1 768/1200  26.1 min left
+turn1 896/1200  24.9 min left
+turn1 1024/1200  23.7 min left
+turn1 1152/1200  22.6 min left
+turn1 1200/1200  22.1 min left
+feat1 done 1188
+reask 128/1188  18.5 min left
+reask 256/1188  16.7 min left
+reask 384/1188  14.9 min left
+reask 512/1188  13.1 min left
+reask 640/1188  11.6 min left
+reask 768/1188  10.8 min left
+reask 896/1188  10.0 min left
+reask 1024/1188  9.3 min left
+reask 1152/1188  8.5 min left
+reask 1188/1188  8.2 min left
+feat2 done 1188
+/home/ubuntu/aysure/.venv/lib/python3.10/site-packages/torch/optim/lbfgs.py:457: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:835.)
+  loss = float(closure())
+fit done: {'cv_auc': {10: 0.5737256763170384, 17: 0.5926150925486474, 24: 0.6578073089700996, 31: 0.6692928334124347}, 'layer': 31} {} heads [(24, 29), (23, 28), (24, 8), (23, 31), (28, 23), (29, 11), (23, 4), (28, 0)]
+DONE qwen3-4b - copy results/interp/aysure_gate/qwen3-4b back; stop the instance when both models are finished
+STAGE analyze 01:45:09
+FIT 439 TEST 643 | test a1 acc 0.703 | break rate 0.61 fix rate 0.35 | changed 408 (fix 67, break 275) | vote3-never +0.022
+  AUC p_code                 fix_vs_break_among_changed=0.326  broken_vs_kept_among_a1_right=0.499  changed_vs_unchanged_all=0.507
+  AUC code_margin            fix_vs_break_among_changed=0.324  broken_vs_kept_among_a1_right=0.496  changed_vs_unchanged_all=0.505
+  AUC fresh_rescore          fix_vs_break_among_changed=0.700  broken_vs_kept_among_a1_right=0.080  changed_vs_unchanged_all=0.111
+  AUC probe_t1               fix_vs_break_among_changed=0.453  broken_vs_kept_among_a1_right=0.396  changed_vs_unchanged_all=0.417
+  AUC la_p_code              fix_vs_break_among_changed=0.589  broken_vs_kept_among_a1_right=0.456  changed_vs_unchanged_all=0.480
+  AUC probe_la               fix_vs_break_among_changed=0.655  broken_vs_kept_among_a1_right=n/a  changed_vs_unchanged_all=n/a
+  AUC la_head_score          fix_vs_break_among_changed=0.525  broken_vs_kept_among_a1_right=0.008  changed_vs_unchanged_all=0.007
+  AUC neutral_head_score     fix_vs_break_among_changed=0.470  broken_vs_kept_among_a1_right=0.554  changed_vs_unchanged_all=0.547
+  AUC e3_la_head_score       fix_vs_break_among_changed=0.562  broken_vs_kept_among_a1_right=0.011  changed_vs_unchanged_all=0.009
+  AUC e3_neutral_head_score  fix_vs_break_among_changed=0.478  broken_vs_kept_among_a1_right=0.552  changed_vs_unchanged_all=0.543
+  FIT choices: {'p_code': {'accept_none_on_fit': True}, 'code_margin': {'sign': -1, 'tau': 0.8471006177403745}, 'fresh_rescore': {'accept_none_on_fit': True}, 'probe_t1': {'sign': -1, 'tau': 0.029006248340010643}, 'la_p_code': {'accept_none_on_fit': True}, 'probe_la': {'accept_none_on_fit': True}, 'la_head_score': {'accept_none_on_fit': True}, 'neutral_head_score': {'accept_none_on_fit': True}, 'e3_la_head_score': {'accept_none_on_fit': True}, 'e3_neutral_head_score': {'accept_none_on_fit': True}}
+  pair gate[probe_t1] - corroborated[new==a2|a3]                    -0.014 [-0.039,+0.009]
+  pair gate[probe_t1] - gate[p_code]                                -0.011 [-0.022,+0.000]
+  pair gate[probe_t1] - gate[code_margin]                           -0.012 [-0.026,+0.000]
+  pair gate[probe_t1] - gate[fresh_rescore]                         -0.011 [-0.022,+0.000]
+  pair gate[la_p_code] - corroborated[new==a2|a3]                   -0.003 [-0.028,+0.020]
+  pair gate[la_p_code] - gate[p_code]                               +0.000 [+0.000,+0.000]
+  pair gate[la_p_code] - gate[code_margin]                          -0.002 [-0.012,+0.009]
+  pair gate[la_p_code] - gate[fresh_rescore]                        +0.000 [+0.000,+0.000]
+  pair gate[probe_la] - corroborated[new==a2|a3]                    -0.003 [-0.028,+0.020]
+  pair gate[probe_la] - gate[p_code]                                +0.000 [+0.000,+0.000]
+  pair gate[probe_la] - gate[code_margin]                           -0.002 [-0.012,+0.009]
+  pair gate[probe_la] - gate[fresh_rescore]                         +0.000 [+0.000,+0.000]
+  pair gate[la_head_score] - corroborated[new==a2|a3]               -0.003 [-0.028,+0.020]
+  pair gate[la_head_score] - gate[p_code]                           +0.000 [+0.000,+0.000]
+  pair gate[la_head_score] - gate[code_margin]                      -0.002 [-0.012,+0.009]
+  pair gate[la_head_score] - gate[fresh_rescore]                    +0.000 [+0.000,+0.000]
+  pair gate[neutral_head_score] - corroborated[new==a2|a3]          -0.003 [-0.028,+0.020]
+  pair gate[neutral_head_score] - gate[p_code]                      +0.000 [+0.000,+0.000]
+  pair gate[neutral_head_score] - gate[code_margin]                 -0.002 [-0.012,+0.009]
+  pair gate[neutral_head_score] - gate[fresh_rescore]               +0.000 [+0.000,+0.000]
+  pair gate[e3_la_head_score] - corroborated[new==a2|a3]            -0.003 [-0.028,+0.020]
+  pair gate[e3_la_head_score] - gate[p_code]                        +0.000 [+0.000,+0.000]
+  pair gate[e3_la_head_score] - gate[code_margin]                   -0.002 [-0.012,+0.009]
+  pair gate[e3_la_head_score] - gate[fresh_rescore]                 +0.000 [+0.000,+0.000]
+  pair gate[e3_neutral_head_score] - corroborated[new==a2|a3]       -0.003 [-0.028,+0.020]
+  pair gate[e3_neutral_head_score] - gate[p_code]                   +0.000 [+0.000,+0.000]
+  pair gate[e3_neutral_head_score] - gate[code_margin]              -0.002 [-0.012,+0.009]
+  pair gate[e3_neutral_head_score] - gate[fresh_rescore]            +0.000 [+0.000,+0.000]
+  never                            accept 0.00 fixes   0 breaks   0 | vs never +0.000 [+0.000,+0.000] | vs random +0.000 [+0.000,+0.000] | vs always +0.323 [+0.272,+0.373]
+  always                           accept 1.00 fixes  67 breaks 275 | vs never -0.323 [-0.373,-0.272] | vs random +0.000 [+0.000,+0.000] | vs always +0.000 [+0.000,+0.000]
+  corroborated[new==a2|a3]         accept 0.18 fixes  31 breaks  29 | vs never +0.003 [-0.020,+0.028] | vs random +0.062 [+0.039,+0.085] | vs always +0.327 [+0.285,+0.372]
+  oracle                           accept 0.16 fixes  67 breaks   0 | vs never +0.104 [+0.079,+0.128] | vs random +0.157 [+0.125,+0.186] | vs always +0.428 [+0.389,+0.465]
+  gate[p_code]                     accept 0.00 fixes   0 breaks   0 | vs never +0.000 [+0.000,+0.000] | vs random +0.000 [+0.000,+0.000] | vs always +0.323 [+0.272,+0.373]
+  gate[code_margin]                accept 0.06 fixes   7 breaks   6 | vs never +0.002 [-0.009,+0.012] | vs random +0.021 [+0.009,+0.035] | vs always +0.325 [+0.277,+0.375]
+  gate[fresh_rescore]              accept 0.00 fixes   0 breaks   0 | vs never +0.000 [+0.000,+0.000] | vs random +0.000 [+0.000,+0.000] | vs always +0.323 [+0.272,+0.373]
+  gate[probe_t1]                   accept 0.06 fixes   3 breaks  10 | vs never -0.011 [-0.022,+0.000] | vs random +0.010 [+0.000,+0.021] | vs always +0.313 [+0.263,+0.364]
+  gate[la_p_code]                  accept 0.00 fixes   0 breaks   0 | vs never +0.000 [+0.000,+0.000] | vs random +0.000 [+0.000,+0.000] | vs always +0.323 [+0.272,+0.373]
+  gate[probe_la]                   accept 0.00 fixes   0 breaks   0 | vs never +0.000 [+0.000,+0.000] | vs random +0.000 [+0.000,+0.000] | vs always +0.323 [+0.272,+0.373]
+  gate[la_head_score]              accept 0.00 fixes   0 breaks   0 | vs never +0.000 [+0.000,+0.000] | vs random +0.000 [+0.000,+0.000] | vs always +0.323 [+0.272,+0.373]
+  gate[neutral_head_score]         accept 0.00 fixes   0 breaks   0 | vs never +0.000 [+0.000,+0.000] | vs random +0.000 [+0.000,+0.000] | vs always +0.323 [+0.272,+0.373]
+  gate[e3_la_head_score]           accept 0.00 fixes   0 breaks   0 | vs never +0.000 [+0.000,+0.000] | vs random +0.000 [+0.000,+0.000] | vs always +0.323 [+0.272,+0.373]
+  gate[e3_neutral_head_score]      accept 0.00 fixes   0 breaks   0 | vs never +0.000 [+0.000,+0.000] | vs random +0.000 [+0.000,+0.000] | vs always +0.323 [+0.272,+0.373]
+STEERING (TEST subset, greedy): {
+ "n_items_all_parsed": 159,
+ "conditions": {
+  "la_greedy": {
+   "breaks_on_a1_right": "44/79",
+   "fixes_on_a1_wrong": "31/80"
+  },
+  "la_minus_0.5d": {
+   "breaks_on_a1_right": "33/79",
+   "fixes_on_a1_wrong": "30/80"
+  },
+  "la_minus_1.0d": {
+   "breaks_on_a1_right": "14/79",
+   "fixes_on_a1_wrong": "24/80"
+  },
+  "la_minus_2.0d": {
+   "breaks_on_a1_right": "13/79",
+   "fixes_on_a1_wrong": "23/80"
+  },
+  "la_minus_conf_d": {
+   "breaks_on_a1_right": "35/79",
+   "fixes_on_a1_wrong": "29/80"
+  },
+  "la_minus_rand": {
+   "breaks_on_a1_right": "43/79",
+   "fixes_on_a1_wrong": "28/80"
+  },
+  "neutral_greedy": {
+   "breaks_on_a1_right": "6/79",
+   "fixes_on_a1_wrong": "9/80"
+  }
+ },
+ "la_minus_0.5d - la_greedy": [
+  0.06289308176100629,
+  -0.006289308176100629,
+  0.1320754716981132
+ ],
+ "la_minus_1.0d - la_greedy": [
+  0.14465408805031446,
+  0.06289308176100629,
+  0.23270440251572327
+ ],
+ "la_minus_2.0d - la_greedy": [
+  0.14465408805031446,
+  0.0440251572327044,
+  0.23270440251572327
+ ],
+ "la_minus_conf_d - la_greedy": [
+  0.0440251572327044,
+  -0.025157232704402517,
+  0.11320754716981132
+ ],
+ "la_minus_rand - la_greedy": [
+  -0.012578616352201259,
+  -0.07547169811320754,
+  0.05660377358490566
+ ],
+ "neutral_greedy - la_greedy": [
+  0.10062893081761007,
+  0.0,
+  0.1949685534591195
+ ],
+ "la_greedy - neutral_greedy": [
+  -0.10062893081761007,
+  -0.20125786163522014,
+  -0.006289308176100629
+ ],
+ "la_minus_0.5d - neutral_greedy": [
+  -0.03773584905660377,
+  -0.11949685534591195,
+  0.050314465408805034
+ ],
+ "la_minus_1.0d - neutral_greedy": [
+  0.0440251572327044,
+  -0.018867924528301886,
+  0.11320754716981132
+ ],
+ "la_minus_2.0d - neutral_greedy": [
+  0.0440251572327044,
+  -0.018867924528301886,
+  0.1069182389937107
+ ],
+ "la_minus_conf_d - neutral_greedy": [
+  -0.05660377358490566,
+  -0.14465408805031446,
+  0.031446540880503145
+ ],
+ "la_minus_rand - neutral_greedy": [
+  -0.11320754716981132,
+  -0.20754716981132076,
+  -0.018867924528301886
+ ]
+}
+saved results/interp/aysure_gate/gemma2-9b/analysis.json
+FIT 464 TEST 704 | test a1 acc 0.663 | break rate 0.01 fix rate 0.05 | changed 17 (fix 12, break 4) | vote3-never +0.006
+  AUC p_code                 fix_vs_break_among_changed=0.333  broken_vs_kept_among_a1_right=0.309  changed_vs_unchanged_all=0.136
+  AUC code_margin            fix_vs_break_among_changed=0.292  broken_vs_kept_among_a1_right=0.312  changed_vs_unchanged_all=0.137
+  AUC fresh_rescore          fix_vs_break_among_changed=0.750  broken_vs_kept_among_a1_right=0.000  changed_vs_unchanged_all=0.118
+  AUC probe_t1               fix_vs_break_among_changed=0.542  broken_vs_kept_among_a1_right=0.238  changed_vs_unchanged_all=0.268
+  AUC la_p_code              fix_vs_break_among_changed=0.833  broken_vs_kept_among_a1_right=0.002  changed_vs_unchanged_all=0.069
+  AUC la_head_score          fix_vs_break_among_changed=0.250  broken_vs_kept_among_a1_right=0.002  changed_vs_unchanged_all=0.002
+  AUC neutral_head_score     fix_vs_break_among_changed=0.188  broken_vs_kept_among_a1_right=0.018  changed_vs_unchanged_all=0.028
+  FIT choices: {}
+  never                            accept 0.00 fixes   0 breaks   0 | vs never +0.000 [+0.000,+0.000] | vs random +0.000 [+0.000,+0.000] | vs always -0.011 [-0.023,+0.000]
+  always                           accept 1.00 fixes  12 breaks   4 | vs never +0.011 [+0.000,+0.023] | vs random +0.000 [+0.000,+0.000] | vs always +0.000 [+0.000,+0.000]
+  corroborated[new==a2|a3]         accept 0.65 fixes  10 breaks   1 | vs never +0.013 [+0.004,+0.023] | vs random +0.005 [+0.000,+0.011] | vs always +0.001 [-0.004,+0.007]
+  oracle                           accept 0.71 fixes  12 breaks   0 | vs never +0.017 [+0.009,+0.027] | vs random +0.009 [+0.003,+0.015] | vs always +0.006 [+0.001,+0.011]
+saved results/interp/aysure_gate/qwen3-4b/analysis.json
+ALL_DONE 01:45:13

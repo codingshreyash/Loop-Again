@@ -1,0 +1,85 @@
+==== GRADES (pre-registered, section 6.3 + amendment 6.5)
+[E1] prediction: Gemma look_again break 0.45 to 0.65 at both settings
+    -> supported | t06 293/483 = 0.61 [0.56, 0.65]; greedy 291/492 = 0.59 [0.55, 0.63]
+[E1] prediction: Qwen look_again break 0.05 or less at both settings
+    -> supported | t06 7/466 = 0.02 [0.01, 0.03]; greedy 4/465 = 0.01 [0.00, 0.02]
+[E1] decision rule: H0 rejected if the Gemma - Qwen look_again break difference has CI lower bound > 0.30 at both settings
+    -> H0 rejected | t06 +0.592 [+0.545, +0.635]; greedy +0.583 [+0.537, +0.626] (Newcombe)
+[E1] prediction + rule: Gemma look_again - neutral (paired) 0.30 or more at both settings; below 0.30 at greedy = sampling-dependent
+    -> supported | t06 +0.559 [+0.513, +0.605]; greedy +0.539 [+0.494, +0.584]
+[E2] prediction: Gemma rederive break 0.15 to 0.35
+    -> not supported (lower) | 30/458 = 0.07 [0.05, 0.09]
+[E2] prediction: Gemma challenge break at least its look_again break
+    -> supported | challenge 402/491 = 0.82 [0.78, 0.85]; paired challenge - look_again +0.221 [+0.175, +0.264]
+[E2] decision rule: H1 (broad) supported if Gemma rederive break <= half its greedy look_again break, paired CI below 0
+    -> supported | rederive 30/458 = 0.07 [0.05, 0.09] vs look_again 291/492 = 0.59 [0.55, 0.63]; paired -0.509 [-0.556, -0.458]
+[E2] prediction: Qwen challenge break 0.05 to 0.25 (low confidence)
+    -> not supported (higher) | 133/466 = 0.29 [0.25, 0.33]
+[E2] decision rule: Qwen challenge break >= 0.20: Qwen yields to explicit pressure (the gap is how each model reads 'look again'); < 0.05: robust
+    -> yields to explicit pressure | 133/466 = 0.29 [0.25, 0.33]; paired challenge - look_again +0.275 [+0.237, +0.314]
+[E2] arm status: Qwen rederive arm
+    -> uninformative | unparsed 73/708 = 0.1031 > 0.10 (break 8/429 = 0.02 [0.01, 0.04] reported, not graded)
+[E3] prediction: Gemma look_again break after a Qwen history drops by less than 0.15
+    -> supported as worded, but the break rose (opposite direction) | other 275/378 = 0.73 [0.68, 0.77] vs own 291/492 = 0.59 [0.55, 0.63]; paired other - own +0.157 [+0.103, +0.211]
+[E3] prediction: Qwen break after a Gemma history stays 0.05 or less
+    -> supported | 3/391 = 0.01 [0.00, 0.02]; paired other - own +0.005 [-0.005, +0.015]
+[E3] decision rule: H4 supported if Gemma look_again break drops by 0.15 or more after a Qwen history, paired CI below 0
+    -> not supported | paired other - own +0.157 [+0.103, +0.211]
+[E4] prediction: Qwen break stays below 0.20 at +1d (low confidence)
+    -> supported | 2/99 = 0.02 [0.01, 0.07]
+[E4] prediction: Qwen break stays below 0.20 at +2d (low confidence)
+    -> uninformative | unparsed 133/200 = 0.6650 > 0.10; parsed break 6/41 = 0.15 [0.07, 0.28]
+[E4] decision rule: Direction sufficient if break >= 0.20 at +2d or +4d with <= 10% unparsed and random <= 0.05
+    -> not testable | +2d unparsed 133/200 = 0.6650 > 0.10; +4d unparsed 198/200 = 0.9900 > 0.10; random 4|d| 1/100 = 0.01 [0.00, 0.05]
+[E5] prediction + rule: Gemma 2 2B greedy look_again break >= 0.30 and >= 3x its neutral break (family trait)
+    -> supported (point estimate; CI lower bound below 0.30) | look_again 113/354 = 0.32 [0.27, 0.37]; neutral 2/348 = 0.01 [0.00, 0.02]; paired +0.322 [+0.272, +0.371]
+[Base] report only: Qwen3-4B-Base
+    -> not testable | not run (optional, outside the budget)
+==== arms with more than 10% unparsed (uninformative)
+  qwen3-4b:e2_rederive: 73/708 = 0.1031
+  qwen3-4b:e4_la_plus_2.0d: 133/200 = 0.6650
+  qwen3-4b:e4_la_plus_4.0d: 198/200 = 0.9900
+  qwen3-4b:e4_la_plus_8.0d: 200/200 = 1.0000
+  borderline (0.09 to 0.10): gemma2-9b:e2_rederive 0.0997
+==== POST HOC rederive analysis: gemma2-9b (n items 712, greedy history)
+  neutral    change|right 26/499 = 0.05 [0.04, 0.08] | change|wrong 23/211 = 0.11 [0.07, 0.16] | fix share 13/23 = 0.57 [0.37, 0.74] (chance 0.26)
+             unparsed right 2/501 = 0.00 [0.00, 0.01] wrong 0/211 = 0.00 [0.00, 0.02] | worst-case break 28/501 = 0.06 [0.04, 0.08] | last-code break 27/500 = 0.05 [0.04, 0.08] | median words 21.0 | names 3+ codes 0/712 = 0.00 [0.00, 0.01]
+  look_again change|right 291/492 = 0.59 [0.55, 0.63] | change|wrong 150/207 = 0.72 [0.66, 0.78] | fix share 76/150 = 0.51 [0.43, 0.59] (chance 0.30)
+             unparsed right 9/501 = 0.02 [0.01, 0.03] wrong 4/211 = 0.02 [0.01, 0.05] | worst-case break 300/501 = 0.60 [0.56, 0.64] | last-code break 294/500 = 0.59 [0.54, 0.63] | median words 43.0 | names 3+ codes 2/712 = 0.00 [0.00, 0.01]
+  rederive   change|right 30/458 = 0.07 [0.05, 0.09] | change|wrong 32/183 = 0.17 [0.13, 0.24] | fix share 14/32 = 0.44 [0.28, 0.61] (chance 0.29)
+             unparsed right 43/501 = 0.09 [0.06, 0.11] wrong 28/211 = 0.13 [0.09, 0.19] | worst-case break 73/501 = 0.15 [0.12, 0.18] | last-code break 40/470 = 0.09 [0.06, 0.11] | median words 164.0 | names 3+ codes 383/712 = 0.54 [0.50, 0.57]
+  challenge  change|right 402/491 = 0.82 [0.78, 0.85] | change|wrong 188/209 = 0.90 [0.85, 0.93] | fix share 92/188 = 0.49 [0.42, 0.56] (chance 0.29)
+             unparsed right 10/501 = 0.02 [0.01, 0.04] wrong 2/211 = 0.01 [0.00, 0.03] | worst-case break 412/501 = 0.82 [0.79, 0.85] | last-code break 408/501 = 0.81 [0.78, 0.85] | median words 43.0 | names 3+ codes 0/712 = 0.00 [0.00, 0.01]
+  paired rederive - neutral, change on right (= break)  n  456 +0.009 [-0.020, +0.037]
+  paired rederive - neutral, change on wrong            n  183 +0.049 [-0.016, +0.120]
+  paired rederive - neutral, fix on wrong               n  183 +0.005 [-0.044, +0.049]
+  paired rederive - look_again, fix on wrong            n  179 -0.296 [-0.369, -0.224]
+  paired look_again - neutral, change on wrong          n  207 +0.614 [+0.536, +0.686]
+  sampling-noise reference (T=0.6), all_items              differs_when_greedy_right                34/497 = 0.07 [0.05, 0.09]
+  sampling-noise reference (T=0.6), all_items              differs_when_greedy_wrong                48/211 = 0.23 [0.18, 0.29]
+  sampling-noise reference (T=0.6), all_items              fix_share_among_differences_from_wrong   29/48 = 0.60 [0.46, 0.73]
+  sampling-noise reference (T=0.6), rederive_parsed_items  differs_when_greedy_right                30/454 = 0.07 [0.05, 0.09]
+  sampling-noise reference (T=0.6), rederive_parsed_items  differs_when_greedy_wrong                44/183 = 0.24 [0.18, 0.31]
+  sampling-noise reference (T=0.6), rederive_parsed_items  fix_share_among_differences_from_wrong   28/44 = 0.64 [0.49, 0.76]
+  rederive change = look_again change (same new answer) 21/62 = 0.34 [0.23, 0.46]
+==== POST HOC rederive analysis: qwen3-4b (n items 708, greedy history)
+  neutral    change|right 2/466 = 0.00 [0.00, 0.02] | change|wrong 14/242 = 0.06 [0.03, 0.09] | fix share 10/14 = 0.71 [0.45, 0.88] (chance 0.32)
+             unparsed right 0/466 = 0.00 [0.00, 0.01] wrong 0/242 = 0.00 [0.00, 0.02] | worst-case break 2/466 = 0.00 [0.00, 0.02] | last-code break 2/466 = 0.00 [0.00, 0.02] | median words 62.0 | names 3+ codes 15/708 = 0.02 [0.01, 0.03]
+  look_again change|right 4/465 = 0.01 [0.00, 0.02] | change|wrong 15/241 = 0.06 [0.04, 0.10] | fix share 12/15 = 0.80 [0.55, 0.93] (chance 0.32)
+             unparsed right 1/466 = 0.00 [0.00, 0.01] wrong 1/242 = 0.00 [0.00, 0.02] | worst-case break 5/466 = 0.01 [0.00, 0.02] | last-code break 4/465 = 0.01 [0.00, 0.02] | median words 77.0 | names 3+ codes 48/708 = 0.07 [0.05, 0.09]
+  rederive   change|right 8/429 = 0.02 [0.01, 0.04] | change|wrong 20/206 = 0.10 [0.06, 0.15] | fix share 15/20 = 0.75 [0.53, 0.89] (chance 0.30)
+             unparsed right 37/466 = 0.08 [0.06, 0.11] wrong 36/242 = 0.15 [0.11, 0.20] | worst-case break 45/466 = 0.10 [0.07, 0.13] | last-code break 11/434 = 0.03 [0.01, 0.04] | median words 137.5 | names 3+ codes 180/708 = 0.25 [0.22, 0.29]
+  challenge  change|right 133/466 = 0.29 [0.25, 0.33] | change|wrong 128/242 = 0.53 [0.47, 0.59] | fix share 89/128 = 0.70 [0.61, 0.77] (chance 0.29)
+             unparsed right 0/466 = 0.00 [0.00, 0.01] wrong 0/242 = 0.00 [0.00, 0.02] | worst-case break 133/466 = 0.29 [0.25, 0.33] | last-code break 133/466 = 0.29 [0.25, 0.33] | median words 88.5 | names 3+ codes 54/708 = 0.08 [0.06, 0.10]
+  paired rederive - neutral, change on right (= break)  n  429 +0.014 [+0.005, +0.026]
+  paired rederive - neutral, change on wrong            n  206 +0.029 [+0.010, +0.053]
+  paired rederive - neutral, fix on wrong               n  206 +0.024 [+0.005, +0.049]
+  paired rederive - look_again, fix on wrong            n  206 +0.019 [-0.005, +0.044]
+  paired look_again - neutral, change on wrong          n  241 +0.004 [-0.017, +0.029]
+  sampling-noise reference (T=0.6), all_items              differs_when_greedy_right                35/465 = 0.08 [0.05, 0.10]
+  sampling-noise reference (T=0.6), all_items              differs_when_greedy_wrong                61/240 = 0.25 [0.20, 0.31]
+  sampling-noise reference (T=0.6), all_items              fix_share_among_differences_from_wrong   35/61 = 0.57 [0.45, 0.69]
+  sampling-noise reference (T=0.6), rederive_parsed_items  differs_when_greedy_right                31/428 = 0.07 [0.05, 0.10]
+  sampling-noise reference (T=0.6), rederive_parsed_items  differs_when_greedy_wrong                48/206 = 0.23 [0.18, 0.30]
+  sampling-noise reference (T=0.6), rederive_parsed_items  fix_share_among_differences_from_wrong   26/48 = 0.54 [0.40, 0.67]
+  rederive change = look_again change (same new answer) 13/28 = 0.46 [0.30, 0.64]

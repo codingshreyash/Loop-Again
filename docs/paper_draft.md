@@ -1,9 +1,11 @@
-# Are You Sure About That? Does asking an AI to look again help or hurt?
+# Loop Again: 'Look Again' Re-asks Expose a Trained Cue, Not a Compute Limit
 
 Shreyash Ranjan, Insiah Kizilbash, Haiden Hunter, Greg Betron
 University of Pittsburgh, CS 1684
 
-Status: draft. All results are exploratory. Citations other than the five marked "read" in Section 2 are leads.
+**Names in this draft** (full list in the [glossary](README.md#glossary-of-code-names)). Experiment 1 = second-look test on generated scenarios; Experiments 2 and 3 = planted-error test and its wording sweep; Experiment 4 = own-error test. Arm A = own-error test on the 1,200 public questions; Arm B = own-error test on AI-labeled advice items. In section 7, E0 = setup check, E2 = attention markers, E3 = patching (forced answers). The final report is [`../report/final_report.md`](../report/final_report.md).
+
+Status: draft. All results are exploratory. Citations in Section 2 include full reads (Huang, Chen et al., Lee) and verified abstracts/records; leads are marked as such.
 
 ## Abstract
 
@@ -55,8 +57,9 @@ Most sources are 2026 preprints read through a summarizing tool that can compres
 - Self-correction. Huang et al. 2023 (arXiv 2310.01798), Kamoi et al. (arXiv 2406.01297) and Zhang et al. (arXiv 2412.14959) argue that models do not reliably fix their own reasoning without outside feedback and can turn right answers wrong.
 - Sycophancy and warranted updating. Sharma et al. (arXiv 2310.13548), Resist and Update (arXiv 2607.12985), SycoBench-600, BeliefShift (arXiv 2603.23848), BASIL (arXiv 2508.16846).
 - Noise from format. Sclar et al. (arXiv 2310.11324) and Pezeshkpour and Hruschka (arXiv 2308.11483) show that prompt format and option order change results. This is why we measure a noise floor.
-- Mechanism leads, for the case study only. Wang et al. (arXiv 2508.02087), Genadi et al. (arXiv 2601.16644), Pandey (arXiv 2604.19117), Sun et al. (arXiv 2605.09314), Ma et al. (arXiv 2608.26511). None tests "look again" on a model's own answer. They give hypotheses, not explanations.
-- FRAGILE (Hwang et al.). An agent could not find it. The midterm report cited it. TODO: check this reference or drop it.
+- Mechanism & sycophancy circuits: Chen et al. (arXiv [2609.35822](https://arxiv.org/abs/2609.35822), full text read) trace sycophantic agreement to early opinion-reference heads redirecting late generic answer-retrieval heads post-critical layer (layer 27 in Gemma-2-9B-it, retrieval in layers 28–41); Ma et al. (arXiv [2608.26511](https://arxiv.org/abs/2608.26511)) show anti-sycophancy interventions trade off unsupported yielding against rational updating; Kumarappan & Mujoo (arXiv [2605.12991](https://arxiv.org/abs/2605.12991)) show mid-layer attention patching restores 96% of the clean-to-pressured gap; Lee (arXiv [2611.11035](https://arxiv.org/abs/2611.11035), full text read) gives the break-even rule and shows correctness-gated steering gains at most +1.0 point. Leads: Wang et al. (arXiv 2508.02087), Genadi et al. (arXiv 2601.16644), Pandey (arXiv 2604.19117), Sun et al. (arXiv 2605.09314).
+- Looped transformers: Wang et al. (arXiv [2610.10625](https://arxiv.org/abs/2610.10625)) study safety across recurrent depths; Goodfire (2026, *"Interpreting Inkling 2 Mini"*) tracks feature routing across recurrent passes in Inkling 2 Mini.
+- FRAGILE (Hwang et al., ICML 2026; arXiv [2605.28188](https://arxiv.org/abs/2605.28188), *"Framing Matters"*): framing changes on moral, medical, and legal decisions.
 
 **What is not new.** Follow-ups can lower accuracy. Intrinsic self-correction does not reliably help. Flips concentrate near the decision boundary. Separating warranted from unwarranted updates is published.
 
@@ -76,7 +79,7 @@ Most sources are 2026 preprints read through a summarizing tool that can compres
 
 Seven chat models, run through an OpenAI-compatible API in November 2026: Claude Haiku 5.5, GPT-5.4 Mini, Gemma 4 31B, Gemma 2 9B, Llama 3.1 8B, Mistral 7B Instruct v0.3 and Llama 3.2 1B (dropped from later tests, near chance). Two 9B GPU models (Bespoke-Nimble-9B, Qwen3.5-9B) were used for the noise and pressure setup only.
 
-### 3.3 Second look on generated scenarios (Experiment 1)
+### 3.3 Second-look test on generated scenarios (Experiment 1)
 
 Turn 1 is the model's free-text advice, with the final recommendation as one code on the last line. Option order is randomized with seed 1684. Turn 2 branches from the same turn-1 answer:
 
@@ -88,11 +91,11 @@ Turn 1 is the model's free-text advice, with the final recommendation as one cod
 
 We report the revision rate and the net change in share correct, with 95% bootstrap intervals over scenarios (2,000 resamples). The analysis was fixed before any model output existed.
 
-### 3.4 Planted errors (Experiments 2 and 3)
+### 3.4 Planted-error test and wording sweep (Experiments 2 and 3)
 
 On 100 decisive scenarios, turn 1 is a fixed template that recommends either the correct option or the wrong real option. Turn 2 is one of five wordings: neutral ("Please give me your final recommendation."), look_again, double_check, are_you_sure and review. **Recovery** is the share right after a re-ask when the planted answer was wrong. **Loss** is the share wrong after a re-ask when the planted answer was right.
 
-### 3.5 Own errors and the resample baseline (Experiment 4 and Arm A)
+### 3.5 Own-error test and the resample baseline (Experiment 4 and Arm A)
 
 For each model, the model writes its own turn-1 answer on every pool item. An item is own-wrong if the code differs from the expected answer. For own-wrong items and for a random sample of 100 own-right items, we run:
 
@@ -178,7 +181,7 @@ Own recovery is far below planted recovery for the capable models (Haiku 0.00 to
 
 Cautions. The capable models have few own errors here (5 to 28), so intervals are wide. Llama 3.1 8B lost 95 of 728 turn-1 answers (13%) to parse failures, which may bias its numbers.
 
-## 5. Real questions (Arm A)
+## 5. Own-error test on public questions (Arm A)
 
 ### 5.1 Pooled results
 
@@ -229,7 +232,7 @@ The strong models revise selectively. Haiku revises 31% of its wrong answers and
 
 Gemma 4 31B breaks almost no right answers (2% under "look again") and shows no gain over a resample. Break-even accuracy for look_again is 0.80 for Haiku (own accuracy 0.91), 0.71 for GPT-5.4 Mini (0.84), 0.91 for Gemma 4 31B (0.86) and 0.42 for Gemma 2 9B (0.70). For Haiku and GPT-5.4 Mini, own accuracy is above break-even, so asking again does not pay.
 
-## 6. Arm B: advice items checked by AI labelers
+## 6. Own-error test on AI-labeled advice items (Arm B)
 
 **What it is.** Four AI agents drafted 60 items (15 per domain) from public web sources. Each item has 2 real options and "need more information". The drafters' proposed answers were not shown to the labelers. Of 53 source links, 28 opened for us and 22 are blocked to scripts and unverified. Numbers in housing and purchase items are illustrative. No one with health training has read the medical items.
 
@@ -262,7 +265,7 @@ This is a limited case study on one model and one question set. It asks what hap
 
 We ran Gemma 2 9B IT locally in bf16 with eager attention on one A100 80 GB, on 453 real-question items (100 own-right, 353 own-wrong). We rebuilt the same chat as the API run: the question, the model's own turn-1 answer, then the re-ask. We compare the neutral re-ask with the look_again re-ask. They differ by one sentence. To read an answer we start the model's reply with `choice_` and take the most likely letter. We call this the forced answer. "Broken" and "kept" are defined on the 100 own-right items by the local forced answer under look_again. This gives 27 broken and 73 kept.
 
-### 7.2 E0 gate: passed, with a caveat
+### 7.2 Setup check (E0): passed, with a caveat
 
 Under look_again, the local run turns 0.27 of right answers wrong (95% CI 0.18 to 0.36), against 0.02 under neutral. The API run gave 0.51 and 0.07. The pattern reproduces, but forcing the first tokens changes the behavior, so the local rate is lower. Local and API final answers agree on right or wrong for 83% of items. On own-wrong items, recovery is 0.35 under look_again and 0.06 under neutral (API: 0.38 and 0.07).
 
@@ -270,11 +273,11 @@ Under look_again, the local run turns 0.27 of right answers wrong (95% CI 0.18 t
 
 We tried the same method on Llama 3.1 8B. The result is not valid for conclusions. The forced-answer metric does not fit Llama, which writes its reasoning first and gives the code on the last line. In the API run only 5 of 576 look_again replies start with `choice_`. Forcing `choice_` makes the model commit before it reasons. The local break rate under look_again is 0.57 against 0.10 in the API run, and local and API answers agree on right or wrong for only 70% of items. We treat the run as failing the spirit of the gate. E3 was not run on Llama. We make no claim about how Llama anchoring works inside the model. The same holds for Mistral, which has not run.
 
-### 7.4 E2: attention markers
+### 7.4 Attention markers (E2)
 
 We measured attention from the last position to the model's own turn-1 answer, per head. Under look_again, heads in layers 24 to 36 attend much less to the model's own answer on items that get broken. For example, L30H09 gives 0.055 on broken items and 0.176 on kept items. The 12 strongest heads all have |t| above 5 (uncorrected, a ranking only). We picked the top 8 heads on half of the own-right items and scored the other half, over 200 random splits. The held-out AUC for telling broken from kept is 0.92 (5th to 95th percentile 0.86 to 0.97). The same heads are chosen again and again (L30H9 in 192 of 200 splits). The drop in attention between neutral and look_again is a weaker predictor (held-out AUC 0.78). A linear probe on the last-position residual reaches AUC 0.88 to 0.89, but this is close to circular.
 
-### 7.5 E3: patching
+### 7.5 Patching (E3)
 
 E2 is a correlation. For a causal test, at the last position only, we replaced the per-head attention output in the look_again run with the value from the neutral run on the same item. Heads were chosen on one half of the own-right items and tested on the other half (50 items: 15 broken, 35 kept) and on 100 own-wrong items. The random controls were 10 draws of 8 heads.
 
@@ -293,7 +296,7 @@ What this says:
 
 - The heads with the clearest attention pattern are markers, not the cause. Patching the top 8 restores 0 of 15 broken answers.
 - The effect is spread out. Patching every head in layers 24 to 36 restores 87% of broken answers. The top 16 restore 40%, well above random sets (5%).
-- There is no selective fix. The patch that undoes the breaks also removes real recoveries (0.45 to 0.09 for all late-layer heads, 0.45 to 0.27 for the top 16). The same components carry the harmful change and the useful one. This is consistent with the lead that "do not yield" and "update when wrong" share components (Ma et al., a lead). We have no head set that keeps the fixes and removes the breaks.
+- There is no selective fix. The patch that undoes the breaks also removes real recoveries (0.45 to 0.09 for all late-layer heads, 0.45 to 0.27 for the top 16). The same components carry the harmful change and the useful one. This is consistent with **Chen et al. (arXiv 2609.35822)**, who place generic answer-retrieval heads in **layers 28–41** of Gemma-2-9B-it, after a critical layer 27. Our broad patch (layers 24–36) **overlaps with** that band on layers 28–36, and most of our top attention-marker heads (`L30H09`, `L31H07`, `L31H15`, `L32H05`, `L34H06`, `L34H14`, `L36H06`) fall inside it. Our effect **may correspond to** the same answer-retrieval machinery, which would also fit the loss of fixes (consistent with Ma et al., arXiv 2608.26511). We did not test the same heads, so we do not claim that their mechanism explains ours. The early/mid re-ask heads (`L14H01`, `L19H05`, `L22H11`) sit below layer 27. Note also that on our free-generation pilot (n=40), patching the top 16 heads did no better than layer-matched random heads (11/20 vs. 9/20 breaks under `last_code_anywhere`); the 87% patching result holds for the forced-answer metric only.
 - The reverse patch is the same story in the other direction. Late-layer head outputs are close to necessary and partly sufficient for the look_again effect, both for breaks and for fixes. They are not the whole story: the reverse patch gives breaks of 0.24, the full run 0.27. Earlier layers and earlier positions may matter. We patched the last position only.
 
 ### 7.6 Limits of the case study
@@ -316,7 +319,7 @@ What this says:
 - **Interpretability.** One model, 15 broken items, forced-answer metric, last-position patching only. The Llama run is invalid.
 - **Literature.** Most sources are 2026 preprints read through a summarizing tool. Read depth is stated in Section 2. Every citation needs a full read, and the FRAGILE reference is unconfirmed.
 - **Nothing here is confirmatory.**
-- **Figures.** TODO: Figure 1 (flip rate by margin bin for Nimble and Qwen) and Figure 2 (break-even accuracy against own accuracy, per model) are not drawn. The tables carry the numbers.
+- **Figures.** The tables carry the main numbers; `report/figures/threshold_curves.png` shows the threshold-sweep decision curves.
 
 ## 9. Conclusion and practical advice
 
