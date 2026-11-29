@@ -241,3 +241,38 @@ Reason: load test check (f) and check (c) only. No re-ask was run. No outcome me
 - p5 minus p1 uses separate a1 samples. Its 95% CI half-width is about 0.08. Thus D1 can find a fall of about 0.08 or more.
 - D2 (CI inside ±0.05) is not reachable at N = 300 unless both break rates are near 0. We expect "inconclusive" when there is no large change. We say this here, before the data.
 - mix35 minus p3 uses the same a1. Its CI half-width is about 0.05. This is the most sensitive pass test in the design.
+
+## 13. Amendment A3 (2026-11-29, before any output of `aysure_loop_gpu.py run` exists)
+
+Reason: the first throughput probe only. It measured format and speed on 48 turn-1 replies and 48 re-asks. No re-ask outcome was analyzed.
+
+**Probe facts (forced_text, maximum 160 new tokens, batch 48)**
+
+| Passes | Turn-1/min | Re-ask/min | Turn-1 parsed | Re-ask parsed | Turn-1 hit the cap |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 61.2 | 57.3 | 0.54 | 0.67 | 16/48 |
+| 3 | 30.2 | 28.7 | 0.71 | 0.875 | 10/48 |
+| 5 | out of memory at batch 48 | | | | |
+
+- Most parse failures come from the cap. The failure rate changes with the pass count. This is a confound for the pass comparison. Thus we fix it before the run.
+
+**Changes**
+
+- Continuation. A reply that hits the 160-token cap gets one more round of up to 192 tokens. The round starts from the exact text so far, with the same sampler. This is equal in distribution to a cap of 352 tokens. It costs less, because only the capped replies continue.
+- Batch size by pass count: 48 at 1 pass, 40 at 3, 24 at 5. A batch that runs out of memory is split in half and tried again. The allocator uses expandable segments.
+- Format reminder (rule set now, before the second probe). The probe also runs 1 pass with one system message: "End your reply with one final line that contains only the code, for example: choice_a".
+  - Use the reminder only if two conditions hold. First, some pass count has a turn-1 or re-ask parse rate below 0.90 without it. Second, the reminder raises the 1-pass turn-1 parse rate by 0.05 or more.
+  - If we use it, we use it in every prompt of every arm and both models. It is then a change from the Gemma and Qwen prompts. We report it as a limit.
+- The probe saves each finished step at once. A rerun skips the saved steps.
+- Budget: about 2.5 hours in total, varloop first.
+  - N rule: N for varloop = 110 generation minutes / minutes per item. Round down to a multiple of 50. Clip to 200–1,200.
+  - If N is below 200 with mix35, drop mix35 and compute N again. The floor stays 200.
+  - Mini: 20 generation minutes, at most 150 items.
+  - Arm p3cot is dropped.
+  - Attention: 150 items for each arm, or 100 if N is below 300.
+- The script reports, for each arm, the share of replies that needed a continuation and the share still at the cap.
+
+**Power at N = 200**
+
+- About 130 items have a right a1 in each arm. A break rate of 0.20 then has a 95% CI of about ±0.07. The E0-style rule still separates 0.10 from 0.35.
+- mix35 minus p3 (same a1) has a CI half-width of about 0.06. p5 minus p1 has a CI half-width of about 0.10.
