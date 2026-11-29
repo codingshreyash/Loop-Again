@@ -1,4 +1,4 @@
-# Loop Again: 'Look Again' Re-asks Expose a Trained Cue, Not a Compute Limit
+# Loop Again
 
 Shreyash Ranjan, Insiah Kizilbash, Haiden Hunter, Greg Betron
 University of Pittsburgh, CS 1684

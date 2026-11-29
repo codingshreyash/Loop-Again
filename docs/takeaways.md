@@ -2,7 +2,7 @@
 
 Date: 2026-11-29. This page is the short version. Each line points to the full results.
 
-**One-line summary:** "look again" acts as a cue from training, not a request to re-check; Gemma 2 9B breaks 59% of right answers vs 7% when asked to re-derive; Qwen and looped models barely move; one mechanism drives both fixes and breaks.
+**One-line summary:** in Gemma 2 9B, "look again" acts as a cue to switch answers, not a request to re-check: it breaks 59% of right answers vs 7% when asked to re-derive; Qwen and looped models barely move; the interventions we tested remove fixes along with breaks.
 
 ## The question
 
