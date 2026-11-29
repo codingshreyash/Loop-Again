@@ -64,20 +64,38 @@ Source: `docs/gemma_vs_qwen.md` section 8.
 - If we remove the "look again" direction at one layer, breaks fall from 44/79 to 14/79. A random direction has no effect.
 - After steering, Gemma acts like the neutral re-ask. It does not do better than neutral.
 
-### 6. Preliminary: a looped transformer does not cave (run in progress)
+### 6. A looped transformer does not cave
 
-Model: TML-d24-varloop-research. It runs its middle layers 1, 3 or 5 times. Items: 200, with no visible thinking.
+Models:
+- TML-d24-varloop-research runs its middle layers 1, 3 or 5 times. It used 200 items.
+- Inkling 2 Mini runs them 3 times. It used 150 items.
+- No reply had visible thinking.
 
-| Passes | Turn-1 accuracy | "Look again" breaks | "Look again" fixes | Neutral fixes |
-| --- | --- | --- | --- | --- |
-| 1 | 0.63 (87/138) | 0.03 (3/86) | 0.10 (5/50) | 0.04 (2/49) |
-| 3 | 0.80 (134/167) | 0.01 (2/134) | 0.24 (8/33) | 0.15 (5/33) |
+| Arm | Turn-1 accuracy | "Look again" breaks | Neutral breaks |
+| --- | --- | --- | --- |
+| varloop, 1 pass | 0.630 | 0.034 [0.000, 0.080] (3/87) | 0.000 (0/87) |
+| varloop, 3 passes | 0.802 | 0.015 [0.000, 0.038] (2/134) | 0.015 (2/134) |
+| varloop, 5 passes | 0.795 | 0.008 [0.000, 0.023] (1/132) | 0.008 (1/132) |
+| varloop, turn 1 at 3 passes, re-ask at 5 | same as 3 passes | 0.007 [0.000, 0.023] (1/134) | 0.000 (0/134) |
+| Inkling 2 Mini, 3 passes | 0.755 | 0.000 (0/111) | 0.000 (0/111) |
 
-- These numbers are preliminary. They are not the pre-registered analysis.
-- More passes give higher turn-1 accuracy.
+- All five arms are "robust" under the pre-registered rule. No arm has a Gemma-like effect.
+- With so few breaks, these data cannot show if more passes would reduce a Gemma-like effect.
+- More passes give higher turn-1 accuracy (0.630 at 1 pass, about 0.80 at 3 and 5).
 - The model does not cave at 1 pass. So its robustness does not come from looping.
-- For this model, "look again" fixes more errors than neutral, and breaks almost nothing.
-- The 5-pass arm, the "re-read at 5 passes" arm and Inkling 2 Mini are still running.
+- Re-reading at 5 passes before the re-ask changes nothing: -0.007 [-0.033, +0.016] against 3 passes.
+- For these models, most "look again" changes go from wrong to right. Net accuracy is 0 to +4 points (post hoc).
+- Own-answer attention still falls under "look again", by 7% to 25% in the looped layers. The model does not switch. So a fall of this size is not enough for a switch.
+
+Caveat:
+- The varloop arms fail the pre-registered format rule. The turn-1 answer is unparsed in 31% (1 pass) and 16.5% to 17% (3 and 5 passes) of items.
+- Most unparsed answers are refusals. At 1 pass, 46 of 62 are refusals: 32 on CommonsenseQA and 14 on MedQA.
+- So the comparison across pass counts is description only.
+- Two checks support it (post hoc):
+  - On the 98 items that parse in every arm, breaks stay at 0.03 or less.
+  - Inkling 2 Mini passes the format rule (0.98 parsed) and breaks 0 of 111.
+
+Source: `docs/loop_results.md`.
 
 ## The main takeaway
 
@@ -85,8 +103,11 @@ Model: TML-d24-varloop-research. It runs its middle layers 1, 3 or 5 times. Item
 
 - Gemma treats the cue as "your answer is wrong". It changes about 60% of right answers.
 - Qwen and the looped model treat the cue as "check again". They change almost no right answers.
-- More compute (more loop passes) makes the looped model more accurate. On the preliminary data, it does not change how the model reads the cue.
-- Training sets how a model reads the cue. Compute does not.
+- More compute (more loop passes) makes the looped model more accurate.
+- The looped model is robust at 1 pass. So in our data, its robustness comes from the model, not from looping.
+- We could not test if more passes would reduce a Gemma-like effect, because the looped models show no such effect.
+- A fall in attention to the model's own answer goes with hearing the cue. A fall of 7% to 25% is not enough for a switch.
+- Our data point to training as what sets how a model reads the cue.
 
 ## Practical advice
 
@@ -96,7 +117,7 @@ Model: TML-d24-varloop-research. It runs its middle layers 1, 3 or 5 times. Item
 ## Limits
 
 - Most results use multiple-choice items: MedQA and CommonsenseQA.
-- We tested four models in three families: Gemma 2 9B, Gemma 2 2B, Qwen3 4B and the looped model. Inkling 2 Mini is still running.
-- The looped-model result is preliminary.
-- Some looped-model replies refuse medical questions.
+- We tested five models in three families: Gemma 2 9B, Gemma 2 2B, Qwen3 4B, TML-d24-varloop-research and Inkling 2 Mini.
+- The varloop arms fail the format rule, mostly because of turn-1 refusals.
+- The looped models ran with no visible thinking. With chain of thought, the result can differ.
 - Lee (arXiv 2611.11035) reports related results. That paper gives the break-even rule and finds that a correctness gate gains little. See `docs/research_direction.md`.

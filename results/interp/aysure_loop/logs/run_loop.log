@@ -1,0 +1,18 @@
+STAGE varloop try1 18:32:01
+== probs_p3  45.0 min left
+== probs_p1  44.5 min left
+== probs_p5  44.3 min left
+== reask_mix35  43.6 min left
+== feat_p3  23.4 min left
+== feat_p1  22.0 min left
+== feat_p5  21.4 min left
+== feat_mix35  19.3 min left
+COMPLETE varloop
+STAGE mini try1 20:04:57
+== turn1_p3  25.0 min left
+== reask_p3  20.7 min left
+== probs_p3  12.9 min left
+== feat_p3  12.5 min left
+COMPLETE mini
+STAGE analyze 20:18:57
+ALL_DONE 20:19:04

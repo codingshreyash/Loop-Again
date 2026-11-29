@@ -2,6 +2,8 @@
 
 Date: 2026-11-29. Status: written before any run of `scripts/interp/aysure_loop_gpu.py`. Only the load test (`scripts/interp/loop_load_test.py`) can run before this file is frozen. The load test does not show re-ask outcomes. Mark each later change to this file as "changed after data".
 
+Results and grades: [loop_results.md](loop_results.md) (2026-11-29).
+
 ## 1. Question
 
 - Gemma 2 9B IT changes right and wrong answers at almost the same rate after "look again" (0.61 and 0.70, `docs/gemma_vs_qwen.md`).

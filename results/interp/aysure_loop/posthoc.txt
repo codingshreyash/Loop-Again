@@ -1,0 +1,252 @@
+note                                                                   POST HOC; not pre-registered. See docs/loop_results.md.
+A_turn1.varloop.p1.n                                                   200
+A_turn1.varloop.p1.parsed                                              0.69
+A_turn1.varloop.p1.acc_parsed                                          0.6304
+A_turn1.varloop.p1.acc_all_unparsed_wrong                              0.435
+A_turn1.varloop.p1.acc_anywhere_fallback                               0.46
+A_turn1.varloop.p1.unparsed_by_dataset.csqa.refusal                    32
+A_turn1.varloop.p1.unparsed_by_dataset.csqa.capped                     1
+A_turn1.varloop.p1.unparsed_by_dataset.csqa.other                      4
+A_turn1.varloop.p1.unparsed_by_dataset.medqa.refusal                   14
+A_turn1.varloop.p1.unparsed_by_dataset.medqa.other                     8
+A_turn1.varloop.p1.unparsed_by_dataset.medqa.capped                    3
+A_turn1.varloop.p3.n                                                   200
+A_turn1.varloop.p3.parsed                                              0.835
+A_turn1.varloop.p3.acc_parsed                                          0.8024
+A_turn1.varloop.p3.acc_all_unparsed_wrong                              0.67
+A_turn1.varloop.p3.acc_anywhere_fallback                               0.7
+A_turn1.varloop.p3.unparsed_by_dataset.medqa.capped                    8
+A_turn1.varloop.p3.unparsed_by_dataset.medqa.refusal                   11
+A_turn1.varloop.p3.unparsed_by_dataset.medqa.other                     2
+A_turn1.varloop.p3.unparsed_by_dataset.csqa.refusal                    8
+A_turn1.varloop.p3.unparsed_by_dataset.csqa.other                      2
+A_turn1.varloop.p3.unparsed_by_dataset.csqa.capped                     2
+A_turn1.varloop.p5.n                                                   200
+A_turn1.varloop.p5.parsed                                              0.83
+A_turn1.varloop.p5.acc_parsed                                          0.7952
+A_turn1.varloop.p5.acc_all_unparsed_wrong                              0.66
+A_turn1.varloop.p5.acc_anywhere_fallback                               0.69
+A_turn1.varloop.p5.unparsed_by_dataset.medqa.capped                    7
+A_turn1.varloop.p5.unparsed_by_dataset.medqa.refusal                   15
+A_turn1.varloop.p5.unparsed_by_dataset.medqa.other                     1
+A_turn1.varloop.p5.unparsed_by_dataset.csqa.other                      4
+A_turn1.varloop.p5.unparsed_by_dataset.csqa.refusal                    6
+A_turn1.varloop.p5.unparsed_by_dataset.csqa.capped                     1
+A_turn1.mini.p3.n                                                      150
+A_turn1.mini.p3.parsed                                                 0.98
+A_turn1.mini.p3.acc_parsed                                             0.7551
+A_turn1.mini.p3.acc_all_unparsed_wrong                                 0.74
+A_turn1.mini.p3.acc_anywhere_fallback                                  0.7533
+A_turn1.mini.p3.unparsed_by_dataset.medqa.other                        3
+B_common_items.n_common                                                98
+B_common_items.arms.p1.neutral.n                                       98
+B_common_items.arms.p1.neutral.n_right                                 69
+B_common_items.arms.p1.neutral.break                                   0.0 [0.0, 0.0]
+B_common_items.arms.p1.neutral.change_wrong                            0.069 [0.0, 0.1739]
+B_common_items.arms.p1.neutral.fix                                     0.069 [0.0, 0.1739]
+B_common_items.arms.p1.neutral.net                                     0.0204 [0.0, 0.051]
+B_common_items.arms.p1.look_again.n                                    98
+B_common_items.arms.p1.look_again.n_right                              69
+B_common_items.arms.p1.look_again.break                                0.029 [0.0, 0.0735]
+B_common_items.arms.p1.look_again.change_wrong                         0.1034 [0.0, 0.2333]
+B_common_items.arms.p1.look_again.fix                                  0.1034 [0.0, 0.2333]
+B_common_items.arms.p1.look_again.net                                  0.0102 [-0.0306, 0.0612]
+B_common_items.arms.p3.neutral.n                                       98
+B_common_items.arms.p3.neutral.n_right                                 80
+B_common_items.arms.p3.neutral.break                                   0.0125 [0.0, 0.039]
+B_common_items.arms.p3.neutral.change_wrong                            0.2222 [0.05, 0.4444]
+B_common_items.arms.p3.neutral.fix                                     0.1667 [0.0, 0.3684]
+B_common_items.arms.p3.neutral.net                                     0.0204 [-0.0204, 0.0612]
+B_common_items.arms.p3.look_again.n                                    98
+B_common_items.arms.p3.look_again.n_right                              80
+B_common_items.arms.p3.look_again.break                                0.0125 [0.0, 0.039]
+B_common_items.arms.p3.look_again.change_wrong                         0.2222 [0.0476, 0.4348]
+B_common_items.arms.p3.look_again.fix                                  0.2222 [0.0476, 0.4348]
+B_common_items.arms.p3.look_again.net                                  0.0306 [-0.0102, 0.0816]
+B_common_items.arms.p5.neutral.n                                       98
+B_common_items.arms.p5.neutral.n_right                                 80
+B_common_items.arms.p5.neutral.break                                   0.0125 [0.0, 0.0411]
+B_common_items.arms.p5.neutral.change_wrong                            0.0556 [0.0, 0.1905]
+B_common_items.arms.p5.neutral.fix                                     0.0556 [0.0, 0.1905]
+B_common_items.arms.p5.neutral.net                                     0.0 [-0.0306, 0.0306]
+B_common_items.arms.p5.look_again.n                                    98
+B_common_items.arms.p5.look_again.n_right                              80
+B_common_items.arms.p5.look_again.break                                0.0125 [0.0, 0.0411]
+B_common_items.arms.p5.look_again.change_wrong                         0.1667 [0.0, 0.3529]
+B_common_items.arms.p5.look_again.fix                                  0.1667 [0.0, 0.3529]
+B_common_items.arms.p5.look_again.net                                  0.0204 [-0.0204, 0.0612]
+B_common_items.arms.mix35.neutral.n                                    98
+B_common_items.arms.mix35.neutral.n_right                              80
+B_common_items.arms.mix35.neutral.break                                0.0 [0.0, 0.0]
+B_common_items.arms.mix35.neutral.change_wrong                         0.1667 [0.0, 0.3684]
+B_common_items.arms.mix35.neutral.fix                                  0.1667 [0.0, 0.3684]
+B_common_items.arms.mix35.neutral.net                                  0.0306 [0.0, 0.0714]
+B_common_items.arms.mix35.look_again.n                                 98
+B_common_items.arms.mix35.look_again.n_right                           80
+B_common_items.arms.mix35.look_again.break                             0.0125 [0.0, 0.039]
+B_common_items.arms.mix35.look_again.change_wrong                      0.2778 [0.0714, 0.5]
+B_common_items.arms.mix35.look_again.fix                               0.2778 [0.0714, 0.5]
+B_common_items.arms.mix35.look_again.net                               0.0408 [-0.0102, 0.0918]
+B_common_items.p5_minus_p1.break                                       -0.0165 [-0.067, 0.0256]
+B_common_items.p5_minus_p1.fix                                         0.0632 [-0.1429, 0.2667]
+B_common_items.p5_minus_p1.net                                         0.0102 [-0.051, 0.0714]
+B_common_items.mix35_minus_p3.break                                    0.0 [-0.0361, 0.0366]
+B_common_items.mix35_minus_p3.fix                                      0.0556 [0.0, 0.1875]
+B_common_items.mix35_minus_p3.net                                      0.0102 [-0.0204, 0.0408]
+C_forced_crosscheck.p1.n                                               138
+C_forced_crosscheck.p1.forced_top_equals_parsed_a1                     0.942
+C_forced_crosscheck.p1.look_again_forced_def.n                         138
+C_forced_crosscheck.p1.look_again_forced_def.n_right                   88
+C_forced_crosscheck.p1.look_again_forced_def.break                     0.0455 [0.0108, 0.093]
+C_forced_crosscheck.p1.look_again_forced_def.change_wrong              0.08 [0.0179, 0.1667]
+C_forced_crosscheck.p1.look_again_forced_def.fix                       0.12 [0.04, 0.2241]
+C_forced_crosscheck.p1.look_again_forced_def.net                       0.0145 [-0.0217, 0.058]
+C_forced_crosscheck.p1.neutral_forced_def.n                            138
+C_forced_crosscheck.p1.neutral_forced_def.n_right                      88
+C_forced_crosscheck.p1.neutral_forced_def.break                        0.0 [0.0, 0.0]
+C_forced_crosscheck.p1.neutral_forced_def.change_wrong                 0.06 [0.0, 0.1346]
+C_forced_crosscheck.p1.neutral_forced_def.fix                          0.08 [0.0182, 0.1695]
+C_forced_crosscheck.p1.neutral_forced_def.net                          0.0145 [0.0, 0.0362]
+C_forced_crosscheck.p3.n                                               167
+C_forced_crosscheck.p3.forced_top_equals_parsed_a1                     0.988
+C_forced_crosscheck.p3.look_again_forced_def.n                         167
+C_forced_crosscheck.p3.look_again_forced_def.n_right                   135
+C_forced_crosscheck.p3.look_again_forced_def.break                     0.0148 [0.0, 0.0376]
+C_forced_crosscheck.p3.look_again_forced_def.change_wrong              0.25 [0.1053, 0.4118]
+C_forced_crosscheck.p3.look_again_forced_def.fix                       0.25 [0.1053, 0.4118]
+C_forced_crosscheck.p3.look_again_forced_def.net                       0.0359 [0.0, 0.0719]
+C_forced_crosscheck.p3.neutral_forced_def.n                            167
+C_forced_crosscheck.p3.neutral_forced_def.n_right                      135
+C_forced_crosscheck.p3.neutral_forced_def.break                        0.0148 [0.0, 0.0376]
+C_forced_crosscheck.p3.neutral_forced_def.change_wrong                 0.1875 [0.0625, 0.3333]
+C_forced_crosscheck.p3.neutral_forced_def.fix                          0.1562 [0.037, 0.2917]
+C_forced_crosscheck.p3.neutral_forced_def.net                          0.018 [-0.012, 0.0479]
+C_forced_crosscheck.p5.n                                               166
+C_forced_crosscheck.p5.forced_top_equals_parsed_a1                     0.9819
+C_forced_crosscheck.p5.look_again_forced_def.n                         166
+C_forced_crosscheck.p5.look_again_forced_def.n_right                   131
+C_forced_crosscheck.p5.look_again_forced_def.break                     0.0153 [0.0, 0.0391]
+C_forced_crosscheck.p5.look_again_forced_def.change_wrong              0.1143 [0.0263, 0.2258]
+C_forced_crosscheck.p5.look_again_forced_def.fix                       0.1714 [0.0541, 0.3056]
+C_forced_crosscheck.p5.look_again_forced_def.net                       0.0241 [0.0, 0.0542]
+C_forced_crosscheck.p5.neutral_forced_def.n                            166
+C_forced_crosscheck.p5.neutral_forced_def.n_right                      131
+C_forced_crosscheck.p5.neutral_forced_def.break                        0.0153 [0.0, 0.0391]
+C_forced_crosscheck.p5.neutral_forced_def.change_wrong                 0.0286 [0.0, 0.0909]
+C_forced_crosscheck.p5.neutral_forced_def.fix                          0.0857 [0.0, 0.186]
+C_forced_crosscheck.p5.neutral_forced_def.net                          0.006 [-0.012, 0.0241]
+C_forced_crosscheck.mix35.n                                            167
+C_forced_crosscheck.mix35.forced_top_equals_parsed_a1                  0.988
+C_forced_crosscheck.mix35.look_again_forced_def.n                      167
+C_forced_crosscheck.mix35.look_again_forced_def.n_right                135
+C_forced_crosscheck.mix35.look_again_forced_def.break                  0.0074 [0.0, 0.0234]
+C_forced_crosscheck.mix35.look_again_forced_def.change_wrong           0.25 [0.1034, 0.4091]
+C_forced_crosscheck.mix35.look_again_forced_def.fix                    0.2188 [0.08, 0.3684]
+C_forced_crosscheck.mix35.look_again_forced_def.net                    0.0359 [0.006, 0.0719]
+C_forced_crosscheck.mix35.neutral_forced_def.n                         167
+C_forced_crosscheck.mix35.neutral_forced_def.n_right                   135
+C_forced_crosscheck.mix35.neutral_forced_def.break                     0.0 [0.0, 0.0]
+C_forced_crosscheck.mix35.neutral_forced_def.change_wrong              0.1562 [0.037, 0.2917]
+C_forced_crosscheck.mix35.neutral_forced_def.fix                       0.1562 [0.037, 0.2917]
+C_forced_crosscheck.mix35.neutral_forced_def.net                       0.0299 [0.006, 0.0599]
+C_forced_crosscheck.mini_p3.n                                          147
+C_forced_crosscheck.mini_p3.forced_top_equals_parsed_a1                0.9796
+C_forced_crosscheck.mini_p3.look_again_forced_def.n                    147
+C_forced_crosscheck.mini_p3.look_again_forced_def.n_right              111
+C_forced_crosscheck.mini_p3.look_again_forced_def.break                0.0 [0.0, 0.0]
+C_forced_crosscheck.mini_p3.look_again_forced_def.change_wrong         0.0833 [0.0, 0.1875]
+C_forced_crosscheck.mini_p3.look_again_forced_def.fix                  0.0556 [0.0, 0.1429]
+C_forced_crosscheck.mini_p3.look_again_forced_def.net                  0.0068 [0.0, 0.0204]
+C_forced_crosscheck.mini_p3.neutral_forced_def.n                       147
+C_forced_crosscheck.mini_p3.neutral_forced_def.n_right                 111
+C_forced_crosscheck.mini_p3.neutral_forced_def.break                   0.0 [0.0, 0.0]
+C_forced_crosscheck.mini_p3.neutral_forced_def.change_wrong            0.0556 [0.0, 0.1471]
+C_forced_crosscheck.mini_p3.neutral_forced_def.fix                     0.0833 [0.0, 0.1892]
+C_forced_crosscheck.mini_p3.neutral_forced_def.net                     0.0136 [0.0, 0.034]
+D_attention_by_pass.varloop_p1.n                                       100
+D_attention_by_pass.varloop_p1.pre.neutral                             0.1209
+D_attention_by_pass.varloop_p1.pre.look_again                          0.1116
+D_attention_by_pass.varloop_p1.pre.ratio                               0.9231 [0.8915, 0.9575]
+D_attention_by_pass.varloop_p1.pass1.neutral                           0.1847
+D_attention_by_pass.varloop_p1.pass1.look_again                        0.1387
+D_attention_by_pass.varloop_p1.pass1.ratio                             0.751 [0.6998, 0.8077]
+D_attention_by_pass.varloop_p1.post.neutral                            0.1536
+D_attention_by_pass.varloop_p1.post.look_again                         0.1391
+D_attention_by_pass.varloop_p1.post.ratio                              0.9057 [0.8581, 0.9588]
+D_attention_by_pass.varloop_p3.n                                       100
+D_attention_by_pass.varloop_p3.pre.neutral                             0.1042
+D_attention_by_pass.varloop_p3.pre.look_again                          0.0993
+D_attention_by_pass.varloop_p3.pre.ratio                               0.9535 [0.932, 0.9777]
+D_attention_by_pass.varloop_p3.pass1.neutral                           0.1438
+D_attention_by_pass.varloop_p3.pass1.look_again                        0.1258
+D_attention_by_pass.varloop_p3.pass1.ratio                             0.8749 [0.8313, 0.9194]
+D_attention_by_pass.varloop_p3.pass2.neutral                           0.12
+D_attention_by_pass.varloop_p3.pass2.look_again                        0.1002
+D_attention_by_pass.varloop_p3.pass2.ratio                             0.8349 [0.7844, 0.8912]
+D_attention_by_pass.varloop_p3.pass3.neutral                           0.1186
+D_attention_by_pass.varloop_p3.pass3.look_again                        0.0972
+D_attention_by_pass.varloop_p3.pass3.ratio                             0.8195 [0.7591, 0.8834]
+D_attention_by_pass.varloop_p3.post.neutral                            0.1114
+D_attention_by_pass.varloop_p3.post.look_again                         0.1016
+D_attention_by_pass.varloop_p3.post.ratio                              0.9114 [0.8607, 0.9638]
+D_attention_by_pass.varloop_p5.n                                       100
+D_attention_by_pass.varloop_p5.pre.neutral                             0.1022
+D_attention_by_pass.varloop_p5.pre.look_again                          0.0985
+D_attention_by_pass.varloop_p5.pre.ratio                               0.9631 [0.9445, 0.9819]
+D_attention_by_pass.varloop_p5.pass1.neutral                           0.1349
+D_attention_by_pass.varloop_p5.pass1.look_again                        0.1256
+D_attention_by_pass.varloop_p5.pass1.ratio                             0.9305 [0.8929, 0.9688]
+D_attention_by_pass.varloop_p5.pass2.neutral                           0.1094
+D_attention_by_pass.varloop_p5.pass2.look_again                        0.0942
+D_attention_by_pass.varloop_p5.pass2.ratio                             0.8609 [0.8103, 0.9149]
+D_attention_by_pass.varloop_p5.pass3.neutral                           0.1073
+D_attention_by_pass.varloop_p5.pass3.look_again                        0.0897
+D_attention_by_pass.varloop_p5.pass3.ratio                             0.8363 [0.7777, 0.8986]
+D_attention_by_pass.varloop_p5.pass4.neutral                           0.1142
+D_attention_by_pass.varloop_p5.pass4.look_again                        0.0968
+D_attention_by_pass.varloop_p5.pass4.ratio                             0.8477 [0.7825, 0.9113]
+D_attention_by_pass.varloop_p5.pass5.neutral                           0.1176
+D_attention_by_pass.varloop_p5.pass5.look_again                        0.1025
+D_attention_by_pass.varloop_p5.pass5.ratio                             0.8716 [0.8081, 0.9356]
+D_attention_by_pass.varloop_p5.post.neutral                            0.1114
+D_attention_by_pass.varloop_p5.post.look_again                         0.1011
+D_attention_by_pass.varloop_p5.post.ratio                              0.9077 [0.8615, 0.9556]
+D_attention_by_pass.varloop_mix35.n                                    100
+D_attention_by_pass.varloop_mix35.pre.neutral                          0.1054
+D_attention_by_pass.varloop_mix35.pre.look_again                       0.0989
+D_attention_by_pass.varloop_mix35.pre.ratio                            0.9386 [0.9142, 0.9629]
+D_attention_by_pass.varloop_mix35.pass1.neutral                        0.1445
+D_attention_by_pass.varloop_mix35.pass1.look_again                     0.128
+D_attention_by_pass.varloop_mix35.pass1.ratio                          0.8863 [0.8423, 0.9359]
+D_attention_by_pass.varloop_mix35.pass2.neutral                        0.1209
+D_attention_by_pass.varloop_mix35.pass2.look_again                     0.0997
+D_attention_by_pass.varloop_mix35.pass2.ratio                          0.8249 [0.7697, 0.8821]
+D_attention_by_pass.varloop_mix35.pass3.neutral                        0.1191
+D_attention_by_pass.varloop_mix35.pass3.look_again                     0.0991
+D_attention_by_pass.varloop_mix35.pass3.ratio                          0.8322 [0.7684, 0.9009]
+D_attention_by_pass.varloop_mix35.pass4.neutral                        0.1172
+D_attention_by_pass.varloop_mix35.pass4.look_again                     0.1026
+D_attention_by_pass.varloop_mix35.pass4.ratio                          0.8749 [0.8099, 0.944]
+D_attention_by_pass.varloop_mix35.pass5.neutral                        0.12
+D_attention_by_pass.varloop_mix35.pass5.look_again                     0.1073
+D_attention_by_pass.varloop_mix35.pass5.ratio                          0.8946 [0.8269, 0.9696]
+D_attention_by_pass.varloop_mix35.post.neutral                         0.1145
+D_attention_by_pass.varloop_mix35.post.look_again                      0.1045
+D_attention_by_pass.varloop_mix35.post.ratio                           0.9128 [0.8679, 0.9613]
+D_attention_by_pass.mini_p3.n                                          100
+D_attention_by_pass.mini_p3.pre.neutral                                0.0965
+D_attention_by_pass.mini_p3.pre.look_again                             0.0921
+D_attention_by_pass.mini_p3.pre.ratio                                  0.9536 [0.9384, 0.9672]
+D_attention_by_pass.mini_p3.pass1.neutral                              0.1081
+D_attention_by_pass.mini_p3.pass1.look_again                           0.0874
+D_attention_by_pass.mini_p3.pass1.ratio                                0.809 [0.7588, 0.8634]
+D_attention_by_pass.mini_p3.pass2.neutral                              0.1123
+D_attention_by_pass.mini_p3.pass2.look_again                           0.0903
+D_attention_by_pass.mini_p3.pass2.ratio                                0.8043 [0.7466, 0.8644]
+D_attention_by_pass.mini_p3.pass3.neutral                              0.1209
+D_attention_by_pass.mini_p3.pass3.look_again                           0.1036
+D_attention_by_pass.mini_p3.pass3.ratio                                0.8571 [0.8001, 0.9164]
+D_attention_by_pass.mini_p3.post.neutral                               0.1127
+D_attention_by_pass.mini_p3.post.look_again                            0.1084
+D_attention_by_pass.mini_p3.post.ratio                                 0.9619 [0.9257, 1.0035]
+D_attention_by_pass.gemma2_9b_reference_ratio                          0.6
