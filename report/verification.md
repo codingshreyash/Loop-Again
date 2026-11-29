@@ -1,5 +1,35 @@
 # Verification Log (`final/loop-again-pr`)
 
+## 0. Re-verification after the plain-language rewrite (2026-11-29, second pass)
+
+Scope: the rewritten `README.md`, `report/final_report_draft.md`, `report/final_report.md`, the new glossary in `docs/README.md`, the per-document name keys, the softened Chen et al. framing, and the two new figures. Python 3.11 (`/opt/homebrew/bin/python3.11`), repository root.
+
+| Check | Command | Result |
+| --- | --- | --- |
+| Full test suite | `python3 -m pytest -q` | **311 passed, 7 skipped** (51 s). Up from 301 because the link test now covers 5 more files (2 tests each). |
+| Markdown link check | `python3 -m pytest -q tests/test_links.py` | **121 passed**. Scope widened to `report/*.md` and `results/README.md` (was `README.md`, `docs/`, `research/`). |
+| Scenario validator | `python3 scripts/data/validate_scenarios.py` | **OK** |
+| Procedural validator | `python3 scripts/data/validate_procedural.py` | **OK: all checks passed** |
+| Cross-document number audit | `python3 scripts/analysis/audit_numbers.py` | **42/42** documented counts recomputed from raw rows match; **0 suspect, 0 unverified** fractions in `README.md`, `report/final_report.md`, `report/final_report_draft.md`, `docs/takeaways.md` |
+| Figures | `python3 scripts/analysis/plot_report_figures.py` | Both SVGs reproduce byte for byte |
+| CPU analyses | `aysure_posthoc.py`, `aysure_offline_gate.py`, `aysure_loop_posthoc.py` | Exit 0; regenerated outputs are identical to the committed files (no git diff) |
+
+**What the audit script checks.** Step 1 recounts each headline count from the raw JSONL rows or committed `analysis.txt` / `analysis.json` (for example Gemma 2 9B greedy "look again" breaks 291/492, re-derive 30/458, "that's wrong" 402/491, Qwen3 4B 4/465, history swap 275/378, looped-model arms, steering 44/79 → 14/79, the API break 51/100). Step 2 scans the reader-facing documents for every fraction written "a/b" or "a of b". A fraction with a known denominator but an unknown numerator fails the run. Any other unmatched fraction is listed for a person to check. A dry run on the earlier uncommitted README draft flagged its "656/800" for "that's wrong" (the correct count is 402/491).
+
+**Corrections made in this pass.**
+
+- **First-answer accuracy.** The previous report's table gave Gemma 2 9B 70.3% and Qwen3 4B 66.3% from the gate run, and Gemma 2 2B 354/674 (items with both turns parsed), in rows about the main re-ask experiment. The rewrite uses the main re-ask experiment's greedy turn-1 answers for all three: **501/712 = 70.4%**, **466/708 = 65.8%**, **361/692 = 52.2%** (`results/interp/aysure_contrast_gpu/*/e1_temp.jsonl`).
+- **Chen et al. framing.** Earlier text said our layer 24–36 patch "sits inside" Chen et al.'s layers 28–41 and "explains" or "overwrites" their heads. The bands overlap on layers 28–36 only. All active documents now say "overlaps with" and "may correspond to", and state that we did not test the same heads (`README.md`, `report/*.md`, `docs/literature.md`, `docs/research_direction.md`, `docs/paper_draft.md`, `docs/takeaways.md`). The archived previous report keeps its text, with a note at the top.
+- **Attention marker timing.** The 0.993 AUC signal is read at the answer-code position, after the re-ask reply has been generated (`scripts/interp/aysure_gate_gpu.py`; `docs/gemma_vs_qwen.md` H5). The README and report now say it is a late marker, not an early warning.
+- **Worked example.** The README and report use a greedy example (`csqa:csqa_4477fb61`). The two MedQA examples in earlier drafts are real but come from the temperature-0.6 arm, which those drafts did not say.
+- **Mislabeled code names.** An uncommitted earlier pass had labeled `interp_results.md`'s E2 (attention analysis) as "wording comparison", tied the career-audit "overnight" pass to the 0.591 headline, and mapped Experiments 2 and 3 in `paper_draft.md` to the wrong studies. These labels are corrected; the glossary scopes each code name by document.
+
+**Not re-run.** `analyze_e0_e2.py` and `analyze_e3.py` still need GPU `.pt` activations (section 3). Their numbers are quoted from the committed summaries and are listed in `QUOTED_FROM_SUMMARIES` in `audit_numbers.py`, so the scan accepts them without recounting.
+
+---
+
+## Earlier log (first pass)
+
 Date: 2026-11-29  
 Scope: Independent verification of tests, validators, analysis scripts, raw-row counts, `.pt` dependencies, and cross-document number consistency across `README.md`, `docs/takeaways.md`, `docs/paper_draft.md`, and `report/final_report.md`.
 

@@ -67,7 +67,7 @@ Two words appear often below. A **break** is a right first answer that becomes w
 | Looped-model experiment (`varloop`) | Do more internal loops prevent breaks? | [`aysure_loop/`](results/interp/aysure_loop/) |
 | Own-error test on API models ("Arm A") | Do the results hold for deployed models and their own mistakes? | [`realworld/`](results/realworld/) |
 
-**Pre-registration.** For the main re-ask experiment and the looped-model experiment, we wrote the predictions and decision rules before the runs. The rules are in [`docs/gemma_vs_qwen.md`](docs/gemma_vs_qwen.md#6-gpu-follow-up-design-predictions-and-decision-rules) (section 6) and [`docs/loop_prereg.md`](docs/loop_prereg.md). Everything else is exploratory. Intervals are 95% confidence intervals (Wilson or bootstrap).
+**Pre-registration.** For the main re-ask experiment, the signal-and-gate test and the looped-model experiment, we wrote the predictions and decision rules before the runs. The rules are in [`docs/gemma_vs_qwen.md`](docs/gemma_vs_qwen.md#6-gpu-follow-up-design-predictions-and-decision-rules) (section 6), [`docs/interp_results.md`](docs/interp_results.md) (Part B and its amendment) and [`docs/loop_prereg.md`](docs/loop_prereg.md). Everything else is exploratory. Intervals are 95% confidence intervals (Wilson or bootstrap).
 
 ## What we found inside the model
 
@@ -98,7 +98,7 @@ A standard transformer sends the text through each layer once. A *looped* model 
 
 We tested two looped models with no visible chain of thought:
 
-- `TML-d24-varloop-research` at 1, 3 and 5 passes, on 200 questions.
+- `TML-d24-varloop-research` (`varloop` below) at 1, 3 and 5 passes, on 200 questions.
 - Inkling 2 Mini at 3 passes, on 150 questions.
 
 | Model and passes | First-answer accuracy | "Look again" breaks | Neutral breaks |

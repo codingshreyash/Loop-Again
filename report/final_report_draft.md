@@ -74,7 +74,7 @@ In turn 1, the model answers and ends with an option code. In turn 2, we send on
 ### 3.4 Models
 
 - **Standard models on one GPU:** Gemma 2 9B IT, Gemma 2 2B IT and Qwen3 4B (thinking off).
-- **Looped models:** `TML-d24-varloop-research` at 1, 3 and 5 passes (200 questions), and Inkling 2 Mini at 3 passes (150 questions). Neither showed visible thinking.
+- **Looped models:** `TML-d24-varloop-research` (`varloop` in the tables) at 1, 3 and 5 passes (200 questions), and Inkling 2 Mini at 3 passes (150 questions). Neither showed visible thinking.
 - **API models:** Claude Haiku 5.5, GPT-5.4 Mini, Gemma 2 9B, Llama 3.1 8B, Mistral 7B and Gemma 4 31B.
 
 ### 3.5 Experiments
