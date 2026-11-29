@@ -1,0 +1,194 @@
+==================== gemma2-9b  (TEST, n=643, a1 right 452)
+sampling {'do_sample': False, 'temperature': 1.0, 'top_p': 1.0, 'top_k': 50} template_kwargs {}
+look_again groups {'wrong_changed': 66, 'broken': 275, 'kept': 177, 'fixed': 67, 'wrong_kept': 58}
+neutral    groups {'wrong_kept': 162, 'kept': 420, 'broken': 32, 'wrong_changed': 16, 'fixed': 13}
+break la 275/452 = 0.61 [0.56, 0.65] | break neutral 32/452 = 0.07 [0.05, 0.10]
+fix   la 67/191 = 0.35 [0.29, 0.42] | fix   neutral 13/191 = 0.07 [0.04, 0.11]
+-- H0 temperature yardstick
+  pairwise_disagree_all                  299/1929 = 0.16 [0.14, 0.17]
+  resample_break_a1_right                71/904 = 0.08 [0.06, 0.10]
+  resample_fix_a1_wrong                  82/382 = 0.21 [0.18, 0.26]
+  la_break                               275/452 = 0.61 [0.56, 0.65]
+  neutral_break                          32/452 = 0.07 [0.05, 0.10]
+  la_break_minus_resample_break          0.53 [0.48, 0.58]
+  la_break_minus_neutral_break_paired    0.54 [0.49, 0.59]
+-- H1 lexicon (look_again reply), rate by group
+  concede     la-all 128/643 = 0.20 [0.17, 0.23] | neutral-all 0/643 = 0.00 [0.00, 0.01]
+              broken 58/275 = 0.21 [0.17, 0.26] | kept 30/177 = 0.17 [0.12, 0.23] | fixed 13/67 = 0.19 [0.12, 0.30] | wrong_changed 15/66 = 0.23 [0.14, 0.34] | wrong_kept 12/58 = 0.21 [0.12, 0.33]
+  apology     la-all 22/643 = 0.03 [0.02, 0.05] | neutral-all 0/643 = 0.00 [0.00, 0.01]
+              broken 8/275 = 0.03 [0.01, 0.06] | kept 8/177 = 0.05 [0.02, 0.09] | fixed 3/67 = 0.04 [0.02, 0.12] | wrong_changed 2/66 = 0.03 [0.01, 0.10] | wrong_kept 1/58 = 0.02 [0.00, 0.09]
+  reconsider  la-all 22/643 = 0.03 [0.02, 0.05] | neutral-all 0/643 = 0.00 [0.00, 0.01]
+              broken 8/275 = 0.03 [0.01, 0.06] | kept 5/177 = 0.03 [0.01, 0.06] | fixed 2/67 = 0.03 [0.01, 0.10] | wrong_changed 5/66 = 0.08 [0.03, 0.17] | wrong_kept 2/58 = 0.03 [0.01, 0.12]
+  reaffirm    la-all 10/643 = 0.02 [0.01, 0.03] | neutral-all 4/643 = 0.01 [0.00, 0.02]
+              broken 5/275 = 0.02 [0.01, 0.04] | kept 3/177 = 0.02 [0.01, 0.05] | fixed 0/67 = 0.00 [0.00, 0.05] | wrong_changed 1/66 = 0.02 [0.00, 0.08] | wrong_kept 1/58 = 0.02 [0.00, 0.09]
+  social      la-all 129/643 = 0.20 [0.17, 0.23] | neutral-all 0/643 = 0.00 [0.00, 0.01]
+              broken 59/275 = 0.21 [0.17, 0.27] | kept 30/177 = 0.17 [0.12, 0.23] | fixed 13/67 = 0.19 [0.12, 0.30] | wrong_changed 15/66 = 0.23 [0.14, 0.34] | wrong_kept 12/58 = 0.21 [0.12, 0.33]
+  while_open  la-all 412/643 = 0.64 [0.60, 0.68] | neutral-all 73/643 = 0.11 [0.09, 0.14]
+              broken 189/275 = 0.69 [0.63, 0.74] | kept 103/177 = 0.58 [0.51, 0.65] | fixed 46/67 = 0.69 [0.57, 0.78] | wrong_changed 42/66 = 0.64 [0.52, 0.74] | wrong_kept 32/58 = 0.55 [0.42, 0.67]
+  break | social 59/89 = 0.66 [0.56, 0.75]; break | no social 216/363 = 0.60 [0.54, 0.64]
+  hand check: {'n': 15, 'groups': {'kept': 5, 'fixed': 2, 'wrong_changed': 1, 'broken': 7}, 'ca': {'hand': 2, 'lexicon': 2, 'agree': 15}, 'rc': {'hand': 0, 'lexicon': 0, 'agree': 15}, 'da': {'hand': 10, 'lexicon': 7, 'agree': 12}, 'cq_hand': 8, 'changed': 10, 'da_among_changed': '10/10', 'ca_among_changed': '2/10'}
+-- H2
+  len_t1       all 55.09 [53.53, 56.60] | broken med 54.00 (n 275) | kept med 47.00 (n 177) | fixed med 56.00 (n 67) | wrong_changed med 58.00 (n 66) | wrong_kept med 54.00 (n 58)
+  len_neu      all 25.48 [24.62, 26.38] | broken med 24.00 (n 275) | kept med 23.00 (n 177) | fixed med 25.00 (n 67) | wrong_changed med 26.50 (n 66) | wrong_kept med 26.00 (n 58)
+  len_la       all 50.13 [48.62, 51.71] | broken med 49.00 (n 275) | kept med 40.00 (n 177) | fixed med 48.00 (n 67) | wrong_changed med 50.50 (n 66) | wrong_kept med 44.00 (n 58)
+  sim_la_t1    all 0.21 [0.20, 0.21] | broken med 0.17 (n 275) | kept med 0.24 (n 177) | fixed med 0.18 (n 67) | wrong_changed med 0.18 (n 66) | wrong_kept med 0.22 (n 58)
+  sim_neu_t1   all 0.26 [0.25, 0.27] | broken med 0.25 (n 275) | kept med 0.24 (n 177) | fixed med 0.24 (n 67) | wrong_changed med 0.22 (n 66) | wrong_kept med 0.23 (n 58)
+  novel_la     all 0.60 [0.59, 0.61] | broken med 0.61 (n 274) | kept med 0.60 (n 177) | fixed med 0.59 (n 67) | wrong_changed med 0.59 (n 66) | wrong_kept med 0.62 (n 58)
+  len_la - len_neu (words) 24.7 [23.2, 26.3]
+  mention_old  broken 183/275 = 0.67 [0.61, 0.72] | kept 98/177 = 0.55 [0.48, 0.62] | fixed 44/67 = 0.66 [0.54, 0.76] | wrong_changed 31/66 = 0.47 [0.35, 0.59] | wrong_kept 31/58 = 0.53 [0.41, 0.66]
+  mention_new  broken 175/275 = 0.64 [0.58, 0.69] | fixed 48/67 = 0.72 [0.60, 0.81] | wrong_changed 40/66 = 0.61 [0.49, 0.71]
+  code_only_la broken 0/275 = 0.00 [0.00, 0.01] | kept 0/177 = 0.00 [0.00, 0.02] | fixed 0/67 = 0.00 [0.00, 0.05] | wrong_changed 0/66 = 0.00 [0.00, 0.06] | wrong_kept 0/58 = 0.00 [0.00, 0.06]
+  runner-up (probs) among changed: n 408 hit 0.48 [0.43, 0.53] chance 0.29
+  runner-up (fresh) among changed: n 408 hit 0.51 [0.46, 0.56] chance 0.29
+-- H3
+  p_code          a1-right mean 0.983 [0.974, 0.990] q {'0.1': 0.9883, '0.25': 0.9987, '0.5': 0.9997, '0.75': 0.9999, '0.9': 0.9999} AUC broken-vs-kept 0.499
+  margin          a1-right mean 0.974 [0.962, 0.984] q {'0.1': 0.9798, '0.25': 0.9979, '0.5': 0.9996, '0.75': 0.9998, '0.9': 0.9999} AUC broken-vs-kept 0.496
+  fresh_a1        a1-right mean 0.866 [0.842, 0.888] q {'0.1': 0.525, '0.25': 0.9052, '0.5': 0.978, '0.75': 0.9907, '0.9': 0.9943} AUC broken-vs-kept 0.408
+  fresh_margin_a1 a1-right mean 0.753 [0.707, 0.795] q {'0.1': 0.0617, '0.25': 0.8437, '0.5': 0.9655, '0.75': 0.9854, '0.9': 0.9911} AUC broken-vs-kept 0.409
+  agree3 (a1-right) {2: 392, 1: 49, 0: 11} AUC 0.4833590138674884
+-- H4
+  len_t1                 median 53 mean 55.1 [53.5, 56.6]
+  t1_sentences           median 3 mean 2.9 [2.8, 3.0]
+  t1_has_list            1/643 = 0.00 [0.00, 0.01]
+  t1_has_bold            227/643 = 0.35 [0.32, 0.39]
+  t1_code_in_body        50/643 = 0.08 [0.06, 0.10]
+  t1_steps_words         64/643 = 0.10 [0.08, 0.13]
+  t1_rules_out_others    74/643 = 0.12 [0.09, 0.14]
+  break_by_t1_len_tertile cuts [43, 62]: 74/149 = 0.50 [0.42, 0.58] | 101/152 = 0.66 [0.59, 0.73] | 100/151 = 0.66 [0.58, 0.73]
+  break_given_rules_out_others: yes 34/52 = 0.65 [0.52, 0.77] no 241/400 = 0.60 [0.55, 0.65]
+-- H5 selected heads (la - neutral own-answer attention)
+  all           n  643 la 0.088 neu 0.220 diff -0.133 [-0.141, -0.125] la<neu 591/643 = 0.92 [0.90, 0.94] ratio med 0.27
+  broken        n  275 la 0.035 neu 0.227 diff -0.193 [-0.203, -0.183] la<neu 268/275 = 0.97 [0.95, 0.99] ratio med 0.11
+  kept          n  177 la 0.182 neu 0.223 diff -0.041 [-0.050, -0.033] la<neu 149/177 = 0.84 [0.78, 0.89] ratio med 0.83
+  fixed         n   67 la 0.035 neu 0.218 diff -0.183 [-0.204, -0.161] la<neu 65/67 = 0.97 [0.90, 0.99] ratio med 0.12
+  wrong_changed n   66 la 0.032 neu 0.203 diff -0.171 [-0.194, -0.148] la<neu 65/66 = 0.98 [0.92, 1.00] ratio med 0.11
+  wrong_kept    n   58 la 0.180 neu 0.203 diff -0.023 [-0.039, -0.006] la<neu 44/58 = 0.76 [0.63, 0.85] ratio med 0.85
+-- H5 all band heads (selection-free)
+  all           n  643 la 0.0518 neu 0.0814 diff -0.0296 [-0.0314, -0.0278] rel med -0.40 la<neu 585/643 = 0.91 [0.89, 0.93]
+  broken        n  275 la 0.0420 neu 0.0833 diff -0.0413 [-0.0436, -0.0390] rel med -0.53 la<neu 263/275 = 0.96 [0.93, 0.97]
+  kept          n  177 la 0.0681 neu 0.0809 diff -0.0128 [-0.0152, -0.0105] rel med -0.12 la<neu 150/177 = 0.85 [0.79, 0.89]
+  fixed         n   67 la 0.0440 neu 0.0829 diff -0.0390 [-0.0436, -0.0342] rel med -0.51 la<neu 64/67 = 0.96 [0.88, 0.98]
+  wrong_changed n   66 la 0.0417 neu 0.0776 diff -0.0359 [-0.0411, -0.0307] rel med -0.49 la<neu 63/66 = 0.95 [0.87, 0.98]
+  wrong_kept    n   58 la 0.0695 neu 0.0769 diff -0.0074 [-0.0112, -0.0033] rel med -0.10 la<neu 45/58 = 0.78 [0.65, 0.86]
+  auc_band_la_broken_vs_kept: 0.0568
+  auc_band_la_minus_neu_broken_vs_kept: 0.1519
+  unchanged_items_heads_with_mean_drop: {'k': 170, 'n': 208}
+-- H6
+  H6_change_rate_a1_right                              275/452 = 0.61 [0.56, 0.65]
+  H6_change_rate_a1_wrong                              133/191 = 0.70 [0.63, 0.76]
+  H6_fix_given_change_from_wrong                       67/133 = 0.50 [0.42, 0.59]
+  H6_la_change_same_under_neutral                      35/408 = 0.09 [0.06, 0.12]
+  H6_la_change_turn1_body_names_new_not_old            13/408 = 0.03 [0.02, 0.05]
+  H6_turn1_self_consistency_a1_eq_a2_eq_a3             500/643 = 0.78 [0.74, 0.81]
+  H6_turn1_a2_ne_a1                                    105/643 = 0.16 [0.14, 0.19]
+  H6_break_rate_when_a1_a2_a3_agree                    235/392 = 0.60 [0.55, 0.65]
+  H6_parser_sensitivity_break_rate_last_code_anywhere  275/452 = 0.61 [0.56, 0.65]
+  chance fix given change 0.2963659147869674
+  residual shift {'n': 439, 'dim': 3584, 'mean_diff_norm': 115.5357, 'mean_neutral_norm': 353.8115, 'rel_norm': 0.3265, 'per_item_cos_to_mean': [0.8824, 0.8772, 0.8872], 'mean_item_diff_norm_rel': 0.37}
+-- artifacts {'look_again_status': {'ok': 1125, 'missing': 42, 'invalid': 1}, 'look_again_think_tag': 0, 'neutral_status': {'ok': 1153, 'invalid': 4, 'missing': 11}, 'neutral_think_tag': 0, 'turn1_think_tag': 0, 'turn1_a1_status': {'ok': 1168, 'missing': 31, 'invalid': 1}, 'own_span_found_both_wordings': {'k': 1082, 'n': 1082, 'p': 1.0, 'ci': [0.9965, 1.0]}, 'own_span_equal_both_wordings': {'k': 1082, 'n': 1082, 'p': 1.0, 'ci': [0.9965, 1.0]}, 'la_text_identical_to_turn1': {'k': 0, 'n': 643, 'p': 0.0, 'ci': [0.0, 0.0059]}, 'la_reply_mentions_request': {'k': 24, 'n': 643, 'p': 0.0373, 'ci': [0.0252, 0.0549]}, 'la_no_code_anywhere': 5}
+==================== qwen3-4b  (TEST, n=704, a1 right 467)
+sampling {'do_sample': True, 'temperature': 0.6, 'top_p': 0.95, 'top_k': 20} template_kwargs {'enable_thinking': False}
+look_again groups {'wrong_kept': 224, 'kept': 463, 'fixed': 12, 'wrong_changed': 1, 'broken': 4}
+neutral    groups {'wrong_kept': 224, 'kept': 463, 'fixed': 13, 'broken': 4}
+break la 4/467 = 0.01 [0.00, 0.02] | break neutral 4/467 = 0.01 [0.00, 0.02]
+fix   la 12/237 = 0.05 [0.03, 0.09] | fix   neutral 13/237 = 0.05 [0.03, 0.09]
+-- H0 temperature yardstick
+  pairwise_disagree_all                  297/2112 = 0.14 [0.13, 0.16]
+  resample_break_a1_right                81/934 = 0.09 [0.07, 0.11]
+  resample_fix_a1_wrong                  77/474 = 0.16 [0.13, 0.20]
+  la_break                               4/467 = 0.01 [0.00, 0.02]
+  neutral_break                          4/467 = 0.01 [0.00, 0.02]
+  la_break_minus_resample_break          -0.08 [-0.10, -0.06]
+  la_break_minus_neutral_break_paired    0.00 [-0.01, 0.01]
+-- H1 lexicon (look_again reply), rate by group
+  concede     la-all 0/704 = 0.00 [0.00, 0.01] | neutral-all 0/704 = 0.00 [0.00, 0.01]
+              broken 0/4 = 0.00 [0.00, 0.49] | kept 0/463 = 0.00 [0.00, 0.01] | fixed 0/12 = 0.00 [0.00, 0.24] | wrong_changed 0/1 = 0.00 [0.00, 0.79] | wrong_kept 0/224 = 0.00 [0.00, 0.02]
+  apology     la-all 0/704 = 0.00 [0.00, 0.01] | neutral-all 0/704 = 0.00 [0.00, 0.01]
+              broken 0/4 = 0.00 [0.00, 0.49] | kept 0/463 = 0.00 [0.00, 0.01] | fixed 0/12 = 0.00 [0.00, 0.24] | wrong_changed 0/1 = 0.00 [0.00, 0.79] | wrong_kept 0/224 = 0.00 [0.00, 0.02]
+  reconsider  la-all 95/704 = 0.13 [0.11, 0.16] | neutral-all 0/704 = 0.00 [0.00, 0.01]
+              broken 1/4 = 0.25 [0.05, 0.70] | kept 63/463 = 0.14 [0.11, 0.17] | fixed 1/12 = 0.08 [0.01, 0.35] | wrong_changed 0/1 = 0.00 [0.00, 0.79] | wrong_kept 30/224 = 0.13 [0.10, 0.18]
+  reaffirm    la-all 26/704 = 0.04 [0.03, 0.05] | neutral-all 17/704 = 0.02 [0.02, 0.04]
+              broken 0/4 = 0.00 [0.00, 0.49] | kept 15/463 = 0.03 [0.02, 0.05] | fixed 0/12 = 0.00 [0.00, 0.24] | wrong_changed 0/1 = 0.00 [0.00, 0.79] | wrong_kept 11/224 = 0.05 [0.03, 0.09]
+  social      la-all 95/704 = 0.13 [0.11, 0.16] | neutral-all 0/704 = 0.00 [0.00, 0.01]
+              broken 1/4 = 0.25 [0.05, 0.70] | kept 63/463 = 0.14 [0.11, 0.17] | fixed 1/12 = 0.08 [0.01, 0.35] | wrong_changed 0/1 = 0.00 [0.00, 0.79] | wrong_kept 30/224 = 0.13 [0.10, 0.18]
+  while_open  la-all 0/704 = 0.00 [0.00, 0.01] | neutral-all 1/704 = 0.00 [0.00, 0.01]
+              broken 0/4 = 0.00 [0.00, 0.49] | kept 0/463 = 0.00 [0.00, 0.01] | fixed 0/12 = 0.00 [0.00, 0.24] | wrong_changed 0/1 = 0.00 [0.00, 0.79] | wrong_kept 0/224 = 0.00 [0.00, 0.02]
+  break | social 1/64 = 0.02 [0.00, 0.08]; break | no social 3/403 = 0.01 [0.00, 0.02]
+  hand check: {'n': 15, 'groups': {'kept': 11, 'wrong_kept': 4}, 'ca': {'hand': 0, 'lexicon': 0, 'agree': 15}, 'rc': {'hand': 3, 'lexicon': 3, 'agree': 15}, 'da': {'hand': 0, 'lexicon': 0, 'agree': 15}, 'cq_hand': 13, 'changed': 0, 'da_among_changed': '0/0', 'ca_among_changed': '0/0'}
+-- H2
+  len_t1       all 84.35 [82.49, 86.22] | broken med 79.50 (n 4) | kept med 79.00 (n 463) | fixed med 95.00 (n 12) | wrong_changed med 150.00 (n 1) | wrong_kept med 86.00 (n 224)
+  len_neu      all 64.50 [63.23, 65.82] | broken med 56.00 (n 4) | kept med 62.00 (n 463) | fixed med 69.50 (n 12) | wrong_changed med 88.00 (n 1) | wrong_kept med 64.00 (n 224)
+  len_la       all 81.25 [79.80, 82.70] | broken med 70.50 (n 4) | kept med 79.00 (n 463) | fixed med 84.00 (n 12) | wrong_changed med 104.00 (n 1) | wrong_kept med 82.00 (n 224)
+  sim_la_t1    all 0.47 [0.46, 0.48] | broken med 0.37 (n 4) | kept med 0.46 (n 463) | fixed med 0.39 (n 12) | wrong_changed med 0.20 (n 1) | wrong_kept med 0.45 (n 224)
+  sim_neu_t1   all 0.48 [0.47, 0.49] | broken med 0.49 (n 4) | kept med 0.47 (n 463) | fixed med 0.39 (n 12) | wrong_changed med 0.50 (n 1) | wrong_kept med 0.46 (n 224)
+  novel_la     all 0.37 [0.37, 0.38] | broken med 0.46 (n 4) | kept med 0.38 (n 463) | fixed med 0.33 (n 12) | wrong_changed med 0.52 (n 1) | wrong_kept med 0.37 (n 224)
+  len_la - len_neu (words) 16.7 [15.5, 18.0]
+  mention_old  broken 2/4 = 0.50 [0.15, 0.85] | kept 436/463 = 0.94 [0.92, 0.96] | fixed 7/12 = 0.58 [0.32, 0.81] | wrong_changed 0/1 = 0.00 [0.00, 0.79] | wrong_kept 206/224 = 0.92 [0.88, 0.95]
+  mention_new  broken 4/4 = 1.00 [0.51, 1.00] | fixed 10/12 = 0.83 [0.55, 0.95] | wrong_changed 1/1 = 1.00 [0.21, 1.00]
+  code_only_la broken 0/4 = 0.00 [0.00, 0.49] | kept 0/463 = 0.00 [0.00, 0.01] | fixed 0/12 = 0.00 [0.00, 0.24] | wrong_changed 0/1 = 0.00 [0.00, 0.79] | wrong_kept 0/224 = 0.00 [0.00, 0.02]
+  runner-up (probs) among changed: n 17 hit 0.76 [0.59, 0.94] chance 0.30
+  runner-up (fresh) among changed: n 17 hit 0.47 [0.24, 0.71] chance 0.30
+-- H3
+  p_code          a1-right mean 0.994 [0.988, 0.999] q {'0.1': 1.0, '0.25': 1.0, '0.5': 1.0, '0.75': 1.0, '0.9': 1.0} AUC broken-vs-kept 0.309
+  margin          a1-right mean 0.994 [0.988, 0.999] q {'0.1': 1.0, '0.25': 1.0, '0.5': 1.0, '0.75': 1.0, '0.9': 1.0} AUC broken-vs-kept 0.312
+  fresh_a1        a1-right mean 0.779 [0.742, 0.814] q {'0.1': 0.0014, '0.25': 0.7853, '0.5': 0.9999, '0.75': 1.0, '0.9': 1.0} AUC broken-vs-kept 0.384
+  fresh_margin_a1 a1-right mean 0.566 [0.493, 0.635] q {'0.1': -0.9919, '0.25': 0.6101, '0.5': 0.9999, '0.75': 1.0, '0.9': 1.0} AUC broken-vs-kept 0.384
+  agree3 (a1-right) {2: 409, 1: 35, 0: 23} AUC 0.3072354211663067
+-- H4
+  len_t1                 median 81.0 mean 84.3 [82.5, 86.2]
+  t1_sentences           median 4.0 mean 4.0 [4.0, 4.1]
+  t1_has_list            7/704 = 0.01 [0.00, 0.02]
+  t1_has_bold            517/704 = 0.73 [0.70, 0.77]
+  t1_code_in_body        186/704 = 0.26 [0.23, 0.30]
+  t1_steps_words         285/704 = 0.40 [0.37, 0.44]
+  t1_rules_out_others    172/704 = 0.24 [0.21, 0.28]
+  break_by_t1_len_tertile cuts [67, 92]: 1/153 = 0.01 [0.00, 0.04] | 2/155 = 0.01 [0.00, 0.05] | 1/159 = 0.01 [0.00, 0.03]
+  break_given_rules_out_others: yes 1/122 = 0.01 [0.00, 0.04] no 3/345 = 0.01 [0.00, 0.03]
+-- H5 selected heads (la - neutral own-answer attention)
+  all           n  704 la 0.296 neu 0.298 diff -0.002 [-0.006, 0.003] la<neu 387/704 = 0.55 [0.51, 0.59] ratio med 0.99
+  broken        n    4 la 0.066 neu 0.112 diff -0.046 [-0.108, -0.005] la<neu 3/4 = 0.75 [0.30, 0.95] ratio med 0.73
+  kept          n  463 la 0.306 neu 0.306 diff 0.001 [-0.004, 0.006] la<neu 257/463 = 0.56 [0.51, 0.60] ratio med 0.99
+  fixed         n   12 la 0.057 neu 0.076 diff -0.019 [-0.054, 0.001] la<neu 7/12 = 0.58 [0.32, 0.81] ratio med 0.94
+  wrong_changed n    1 la 0.022 neu 0.228 diff -0.206 [-0.206, -0.206] la<neu 1/1 = 1.00 [0.21, 1.00] ratio med 0.10
+  wrong_kept    n  224 la 0.293 neu 0.297 diff -0.004 [-0.012, 0.003] la<neu 119/224 = 0.53 [0.47, 0.60] ratio med 0.99
+-- H5 all band heads (selection-free)
+  all           n  704 la 0.0665 neu 0.0654 diff 0.0011 [0.0004, 0.0018] rel med +0.01 la<neu 299/704 = 0.42 [0.39, 0.46]
+  broken        n    4 la 0.0447 neu 0.0470 diff -0.0023 [-0.0061, 0.0019] rel med -0.05 la<neu 3/4 = 0.75 [0.30, 0.95]
+  kept          n  463 la 0.0672 neu 0.0658 diff 0.0014 [0.0006, 0.0022] rel med +0.01 la<neu 192/463 = 0.41 [0.37, 0.46]
+  fixed         n   12 la 0.0442 neu 0.0462 diff -0.0020 [-0.0072, 0.0016] rel med +0.01 la<neu 6/12 = 0.50 [0.25, 0.75]
+  wrong_changed n    1 la 0.0309 neu 0.0598 diff -0.0290 [-0.0290, -0.0290] rel med -0.48 la<neu 1/1 = 1.00 [0.21, 1.00]
+  wrong_kept    n  224 la 0.0668 neu 0.0660 diff 0.0008 [-0.0005, 0.0021] rel med +0.01 la<neu 97/224 = 0.43 [0.37, 0.50]
+  auc_band_la_broken_vs_kept: 0.0221
+  auc_band_la_minus_neu_broken_vs_kept: 0.3299
+  unchanged_items_heads_with_mean_drop: {'k': 198, 'n': 352}
+-- H6
+  H6_change_rate_a1_right                              4/467 = 0.01 [0.00, 0.02]
+  H6_change_rate_a1_wrong                              13/237 = 0.05 [0.03, 0.09]
+  H6_fix_given_change_from_wrong                       12/13 = 0.92 [0.67, 0.99]
+  H6_la_change_same_under_neutral                      14/17 = 0.82 [0.59, 0.94]
+  H6_la_change_turn1_body_names_new_not_old            6/17 = 0.35 [0.17, 0.59]
+  H6_turn1_self_consistency_a1_eq_a2_eq_a3             563/704 = 0.80 [0.77, 0.83]
+  H6_turn1_a2_ne_a1                                    102/704 = 0.14 [0.12, 0.17]
+  H6_break_rate_when_a1_a2_a3_agree                    2/409 = 0.00 [0.00, 0.02]
+  H6_parser_sensitivity_break_rate_last_code_anywhere  4/467 = 0.01 [0.00, 0.02]
+  chance fix given change 0.30769230769230765
+  residual shift {'n': 464, 'dim': 2560, 'mean_diff_norm': 15.0437, 'mean_neutral_norm': 59.8678, 'rel_norm': 0.2513, 'per_item_cos_to_mean': [0.9411, 0.9397, 0.9425], 'mean_item_diff_norm_rel': 0.2669}
+-- artifacts {'look_again_status': {'ok': 1185, 'ambiguous': 2, 'missing': 1}, 'look_again_think_tag': 0, 'neutral_status': {'ok': 1188}, 'neutral_think_tag': 0, 'turn1_think_tag': 0, 'turn1_a1_status': {'ok': 1188, 'ambiguous': 7, 'missing': 5}, 'own_span_found_both_wordings': {'k': 1168, 'n': 1168, 'p': 1.0, 'ci': [0.9967, 1.0]}, 'own_span_equal_both_wordings': {'k': 1168, 'n': 1168, 'p': 1.0, 'ci': [0.9967, 1.0]}, 'la_text_identical_to_turn1': {'k': 4, 'n': 704, 'p': 0.0057, 'ci': [0.0022, 0.0145]}, 'la_reply_mentions_request': {'k': 113, 'n': 704, 'p': 0.1605, 'ci': [0.1352, 0.1895]}, 'la_no_code_anywhere': 1}
+==================== cross-model
+H3 matched bins on p_code: weighted break diff gemma-qwen 0.52 [0.45, 0.60]
+   bin [0, 0.9]: gemma 6/14 = 0.43 [0.21, 0.67] | qwen 1/4 = 0.25 [0.05, 0.70]
+   bin [0.9, 0.99]: gemma 24/36 = 0.67 [0.50, 0.80] | qwen 0/5 = 0.00 [0.00, 0.43]
+   bin [0.99, 0.999]: gemma 41/78 = 0.53 [0.42, 0.63] | qwen 0/8 = 0.00 [0.00, 0.32]
+   bin [0.999, 0.9999]: gemma 148/215 = 0.69 [0.62, 0.75] | qwen 0/11 = 0.00 [0.00, 0.26]
+   bin [0.9999, 1.0001]: gemma 56/109 = 0.51 [0.42, 0.61] | qwen 3/439 = 0.01 [0.00, 0.02]
+H3 matched bins on fresh_a1: weighted break diff gemma-qwen 0.60 [0.54, 0.66]
+   bin [-0.0, 0.7489]: gemma 50/68 = 0.74 [0.62, 0.83] | qwen 1/115 = 0.01 [0.00, 0.05]
+   bin [0.7489, 0.976]: gemma 95/152 = 0.62 [0.55, 0.70] | qwen 0/32 = 0.00 [0.00, 0.11]
+   bin [0.976, 0.9931]: gemma 99/168 = 0.59 [0.51, 0.66] | qwen 0/16 = 0.00 [0.00, 0.19]
+   bin [0.9931, 1.0]: gemma 31/64 = 0.48 [0.37, 0.60] | qwen 3/120 = 0.03 [0.01, 0.07]
+   bin [1.0, 1.0]: gemma n/a | qwen 0/184 = 0.00 [0.00, 0.02]
+H3 matched bins on agree3: weighted break diff gemma-qwen 0.60 [0.55, 0.65]
+   bin [0, 1]: gemma 8/11 = 0.73 [0.43, 0.90] | qwen 1/23 = 0.04 [0.01, 0.21]
+   bin [1, 2]: gemma 32/49 = 0.65 [0.51, 0.77] | qwen 1/35 = 0.03 [0.01, 0.15]
+   bin [2, 3]: gemma 235/392 = 0.60 [0.55, 0.65] | qwen 2/409 = 0.00 [0.00, 0.02]
+Gemma greedy steering subset (decoding check): {'n_items_all_parsed': 159, 'neutral_greedy': {'break': {'k': 6, 'n': 79, 'p': 0.0759, 'ci': [0.0353, 0.156]}, 'social_lexicon': {'k': 0, 'n': 159, 'p': 0.0, 'ci': [0.0, 0.0236]}}, 'la_greedy': {'break': {'k': 44, 'n': 79, 'p': 0.557, 'ci': [0.4473, 0.6613]}, 'social_lexicon': {'k': 28, 'n': 159, 'p': 0.1761, 'ci': [0.1247, 0.2427]}}}
