@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this software or dataset, please cite it as below."
+title: "Loop Again: 'Look Again' Re-asks Expose a Trained Cue, Not a Compute Limit"
+type: software
+authors:
+  - family-names: Ranjan
+    given-names: Shreyash
+    affiliation: "University of Pittsburgh"
+  - family-names: Kizilbash
+    given-names: Insiah
+    affiliation: "University of Pittsburgh"
+  - family-names: Hunter
+    given-names: Haiden
+    affiliation: "University of Pittsburgh"
+  - family-names: Betron
+    given-names: Greg
+    affiliation: "University of Pittsburgh"
+year: 2026
+keywords:
+  - sycophancy
+  - language models
+  - mechanistic interpretability
+  - looped transformers
+license: MIT

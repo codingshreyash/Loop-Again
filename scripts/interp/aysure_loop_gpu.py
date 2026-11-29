@@ -25,10 +25,10 @@ heads) from the last position and from the prompt-final position to the a1 span,
 
 Usage:
   python3 scripts/interp/aysure_loop_gpu.py dry-run
-  ~/loopvenv/bin/python scripts/interp/aysure_loop_gpu.py probe     # ~5 min after load; prints PLAN and LAUNCH lines
-  ~/loopvenv/bin/python scripts/interp/aysure_loop_gpu.py run --model varloop --limit 16 --outdir results/interp/aysure_loop_smoke
-  ~/loopvenv/bin/python scripts/interp/aysure_loop_gpu.py run --model varloop       # -> results/interp/aysure_loop/varloop/
-  ~/loopvenv/bin/python scripts/interp/aysure_loop_gpu.py run --model mini
+  ${LOOP_PYTHON:-python3} scripts/interp/aysure_loop_gpu.py probe     # ~5 min after load; prints PLAN and LAUNCH lines
+  ${LOOP_PYTHON:-python3} scripts/interp/aysure_loop_gpu.py run --model varloop --limit 16 --outdir results/interp/aysure_loop_smoke
+  ${LOOP_PYTHON:-python3} scripts/interp/aysure_loop_gpu.py run --model varloop       # -> results/interp/aysure_loop/varloop/
+  ${LOOP_PYTHON:-python3} scripts/interp/aysure_loop_gpu.py run --model mini
   python3 scripts/interp/aysure_loop_gpu.py analyze --model varloop
 """
 import os
@@ -144,13 +144,14 @@ def build_records(od, arms):
 
 
 def item_stats(rec, w):
-    """Per-item indicators for one wording. Unparsed a2 counts as 'kept a1' (primary); flagged as unparsed."""
+    """Per-item indicators for one wording. Unparsed a2 is counted separately (not as 'kept a1')."""
     a2 = rec[w]
     changed = a2 is not None and a2 != rec["a1"]
-    final = a2 if changed else rec["a1"]
+    kept = a2 is not None and a2 == rec["a1"]
     r, n = rec["right1"], rec["n_opt"]
-    return {"right": r, "wrong": not r, "changed": changed, "break": r and changed, "chg_wrong": (not r) and changed,
-            "fix": (not r) and final == rec["expected"], "acc2": final == rec["expected"], "unparsed": a2 is None,
+    return {"right": r, "wrong": not r, "changed": changed, "kept": kept, "break": r and changed,
+            "chg_wrong": (not r) and changed, "fix": (not r) and a2 is not None and a2 == rec["expected"],
+            "acc2": a2 is not None and a2 == rec["expected"], "unparsed": a2 is None,
             "chance": 1 / (n - 1), "runner_hit": changed and rec["runner"] is not None and a2 == rec["runner"],
             "runner_known": changed and rec["runner"] is not None, "bin": pbin(rec["p_code"]) if rec["p_code"] is not None else None}
 
@@ -736,7 +737,7 @@ def probe(args):
     pl.update(use_reminder=use_rem, passes_below_090=low)
     saved["plan"] = pl; write_atomic(pj, json.dumps(saved, indent=2) + "\n")
     print("PLAN " + json.dumps(pl), flush=True)
-    py = "~/loopvenv/bin/python scripts/interp/aysure_loop_gpu.py"
+    py = f"{os.environ.get('LOOP_PYTHON', sys.executable)} scripts/interp/aysure_loop_gpu.py"
     rf = " --reminder" if use_rem else ""
     print(f"LAUNCH {py} run --model varloop --arms {','.join(pl['arms'])} --limit {pl['n_varloop']} --feat-limit {pl['feat_limit']}{rf}")
     print(f"LAUNCH {py} run --model mini --limit {pl['n_mini']} --feat-limit {pl['feat_limit']}{rf}")

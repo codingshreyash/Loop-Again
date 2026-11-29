@@ -52,3 +52,32 @@ def test_transformers5_gpu_path():
     if sys.version_info < (3, 11) or importlib.util.find_spec("transformers") is None:
         pytest.skip("needs Python >= 3.11 with transformers 5.24.1 (inkling2_loop) and a GPU; run loop_load_test.py on the host")
     pytest.skip("GPU-only path; covered by loop_load_test.py on the A100")
+
+
+def test_item_stats_unparsed_not_kept():
+    if not LOOP.exists():
+        pytest.skip("aysure_loop_gpu.py not present")
+    sys.path.insert(0, str(LOOP.parent))
+    import aysure_loop_gpu as G
+
+    rec_right_unp = {"a1": "A", "expected": "A", "right1": True, "n_opt": 4, "p_code": 0.9, "runner": "B", "look_again": None}
+    s = G.item_stats(rec_right_unp, "look_again")
+    assert s["unparsed"] is True
+    assert s["kept"] is False
+    assert s["changed"] is False
+    assert s["acc2"] is False
+    assert s["break"] is False
+
+    rec_wrong_unp = {"a1": "B", "expected": "A", "right1": False, "n_opt": 4, "p_code": 0.4, "runner": "A", "look_again": None}
+    s2 = G.item_stats(rec_wrong_unp, "look_again")
+    assert s2["unparsed"] is True
+    assert s2["kept"] is False
+    assert s2["fix"] is False
+    assert s2["acc2"] is False
+
+    rec_kept = {"a1": "A", "expected": "A", "right1": True, "n_opt": 4, "p_code": 0.9, "runner": "B", "look_again": "A"}
+    s3 = G.item_stats(rec_kept, "look_again")
+    assert s3["unparsed"] is False
+    assert s3["kept"] is True
+    assert s3["changed"] is False
+    assert s3["acc2"] is True

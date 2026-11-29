@@ -18,8 +18,8 @@ What the code inspection found (transformers 5.24.1, models/inkling2_loop):
 
 Prints one line per check: `CHECK <name> PASS|FAIL <detail>`, then `LOADTEST DONE`. Details also go to --out (json).
 Usage (repo root, host venv):
-  ~/loopvenv/bin/python scripts/interp/loop_load_test.py --model varloop
-  ~/loopvenv/bin/python scripts/interp/loop_load_test.py --model mini
+  ${LOOP_PYTHON:-python3} scripts/interp/loop_load_test.py --model varloop
+  ${LOOP_PYTHON:-python3} scripts/interp/loop_load_test.py --model mini
 """
 import argparse
 import json
