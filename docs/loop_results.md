@@ -2,6 +2,8 @@
 
 Pre-registration: [loop_prereg.md](loop_prereg.md), with Amendments A1 to A3. This file grades it.
 
+**Names in this document** (full list in the [glossary](README.md#glossary-of-code-names)). This is the **looped-model experiment**. `varloop` = the looped model `TML-d24-varloop-research`; `mini` = Inkling 2 Mini. p1, p3, p5 = 1, 3 and 5 passes; mix35 = turn 1 at 3 passes and the re-ask at 5. A1 to A3 = amendments to the pre-registration. D1 to D6 = its decision rules (D1 breaks fall with passes, D2 breaks persist, D3 re-ask passes matter, D4 re-reading pattern, D5 Gemma-like attention drop, D6 production check). "E0-style rule" = the effect-present rule.
+
 ## 1. What this means
 
 - Without chain of thought, the looped model rarely leaves a right answer after "look again" (0.0–3.4% at 1–5 passes; Gemma 61%).
@@ -31,7 +33,7 @@ Pre-registration: [loop_prereg.md](loop_prereg.md), with Amendments A1 to A3. Th
 | mini p3 | 0.980 | Passes |
 
 - All re-ask parse rates are 0.97 or more. Thus only turn 1 fails.
-- As written, no varloop arm enters a pass comparison. D1 to D4 do not apply to varloop. Section 5 gives the varloop numbers only as description.
+- As written, no varloop arm enters a pass comparison. D1 (breaks fall with passes) to D4 (re-reading pattern) do not apply to varloop. Section 5 gives the varloop numbers only as description.
 - Post hoc: most unparsed a1 are refusals, not cut-off replies (section 6.A).
 
 **Inclusion rule (section 6, E0 style).** An arm shows the effect if the look_again break rate is 0.20 or more and 2 times neutral or more.

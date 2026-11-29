@@ -2,13 +2,15 @@
 
 Run 2026-11-22. One model, one real-question set (MedQA and CommonsenseQA, 453 items). All numbers are exploratory. Plan: [`docs/interp_plan.md`](interp_plan.md). Raw numbers: `results/interp/`. Scripts: `scripts/interp/`.
 
+**Names in this document** (full list in the [glossary](README.md#glossary-of-code-names)). E0 to E3 here are the **forced-answer interpretability series**: E0 = setup check, E1-lite = residual probe, E2 = attention-marker analysis, E3 = patching experiment. They are not the E1 to E5 of `gemma_vs_qwen.md`. The "are-you-sure gate" Part A is the **offline gate analysis** (sections A1 to A5). The "GPU gate run" is the **signal-and-gate test**. "Smoke" means a short pre-flight check.
+
 ## Setup
 - Gemma 2 9B IT, local, bf16, eager attention, one A100 80 GB. The run took about 2 minutes.
 - The prompts are rebuilt from the scenario files and the same chat as the API run: turn 1 question, the model's own turn-1 answer, then the re-ask. We compare the **neutral** re-ask with the **look_again** re-ask. They differ by one sentence.
 - Answer forcing: we start the model's reply with `choice_` and read the probabilities of the letters a to e. The "forced answer" is the most likely letter.
 - "Kept" and "broken" are defined on the 100 own-right items by the **local forced answer** under look_again. This gives 73 kept and 27 broken.
 
-## E0 gate: passed, with a caveat
+## Setup check (E0 gate): passed, with a caveat
 | | neutral | look_again | API run (sampled text) |
 | --- | --- | --- | --- |
 | Own-right items turned wrong (n=100) | 0.02 | **0.27** (95% CI 0.18 to 0.36) | 0.07 and 0.51 |
@@ -17,7 +19,7 @@ Run 2026-11-22. One model, one real-question set (MedQA and CommonsenseQA, 453 i
 - The pattern reproduces: look_again breaks far more right answers than neutral does.
 - Forced answers break fewer right answers than sampled text (0.27 against 0.51). Forcing the first tokens changes the behavior. Local and API final answers agree on right or wrong for 83% of items.
 
-## E2: where attention goes
+## Attention-marker analysis (E2): where attention goes
 Attention from the last position to the model's own turn-1 answer, per head.
 
 - **Under look_again, heads in layers 24 to 36 attend much less to the model's own answer on items that get broken.** Example: L30H09 gives 0.055 on broken items and 0.176 on kept items. The 12 strongest heads all have |t| above 5 (uncorrected, permutation p about 0.002, ranking only).
@@ -27,12 +29,12 @@ Attention from the last position to the model's own turn-1 answer, per head.
 - **The same drop goes with recovery on wrong items.** On own-wrong items, the drop is larger when the answer gets fixed (-0.214 against -0.149). This fits the picture that "look again" loosens the hold on the model's own answer. E3 below shows these heads are markers, not the cause.
 - Some heads in layers 14 to 22 (L19H05, L22H11, L14H01) attend more to the re-ask sentence under look_again.
 
-## E1-lite and the direction check (weak evidence)
+## Residual probe (E1-lite) and the direction check (weak evidence)
 - A linear probe on the last-position residual predicts broken versus kept with a cross-validated AUC of 0.88 to 0.89 at layers 30 to 39 under look_again, and about 0.7 under neutral.
 - **This is close to circular.** The last-position residual in late layers is what produces the answer. We do not read it as evidence of a separate "doubt" signal.
 - The direction check (mean look_again minus neutral) shows larger projections on broken items at layers 24 to 39. It is the base for E4, and no steering has run.
 
-## E3: patching (causal test)
+## Patching experiment (E3): the causal test (forced answers; needs saved `.pt` activations)
 Same prompts and answer forcing. At the **last position only**, we replace the per-head attention output of chosen heads in the look_again run with the value from the neutral run on the same item. Heads were chosen on one half of the own-right items. We test on the other half (50 items: 15 broken, 35 kept) and on 100 random own-wrong items. Random controls: 10 draws of 8 heads from layers 24 to 36, and 10 draws from all layers. Numbers: `results/interp/gemma2_e3_summary.txt`.
 
 | Patch (neutral into look_again) | Broken items made right again (n=15) | Kept items still right (n=35) | Own-wrong items right (n=100, baseline 0.45) |
@@ -73,7 +75,7 @@ What the numbers show, for the record, with that caveat (own-wrong items: still 
 
 Files: `results/interp/llama_e0_e2_ownright_summary.txt`, `results/interp/llama_e0_e2_ownwrong_summary.txt`, `data/interp/llama31_8b_pairs.jsonl`.
 
-## Generation-based check (valid metric), Gemma 2 9B, Llama 3.1 8B, Mistral 7B
+## Normal-generation check (the "generation-based check"; valid metric), Gemma 2 9B, Llama 3.1 8B, Mistral 7B
 Run 2026-11-23. We generate the model's real re-ask reply locally (greedy, up to 320 tokens), parse the final code, then read the model state at the position where it writes the code (teacher-forced prefix up to `choice_`). Labels come from the generated code. Items: all own-right items plus 200 random own-wrong items (Gemma 300 items, Llama 279, Mistral 281; replies without a code are dropped). Script: `scripts/interp/gen_extract.py`. Numbers: `results/interp/*_gen_*`. Llama uses the open copy of the weights (see above).
 
 **E0 (local generated vs API run)**
@@ -114,7 +116,7 @@ Run 2026-11-23. We generate the model's real re-ask reply locally (greedy, up to
 2. Repeat E3 (patching) with the generation metric. Find out why local Llama differs from the hub Llama (sampling, template, weights).
 3. Try a second wording ("review").
 
-## Generation patch pilot (2026-11-25, exploratory)
+## Normal-generation patch pilot (2026-11-25, exploratory)
 
 The frozen [40-item manifest](../data/interp/gemma2_generation_pilot40.jsonl) has 20 initially correct and 20 initially wrong conversations, with 10 MedQA and 10 CommonsenseQA items in each group. The correct items come from the original E3 held-out half; none of these 20 were used for head selection. The wrong items avoid the old E3 wrong-item sample and the old generated E0/E2 wrong-item subset. All questions had earlier exploratory use in the forced-answer analysis, and all 20 correct items also had earlier generated E0/E2 use. This is reused evaluation data, not a fresh holdout.
 
@@ -225,7 +227,7 @@ The unchanged correction caused **0/18** failures, whereas the smallest decisive
 
 To reproduce from the frozen manifest on an existing CUDA host with the pinned model cached, run `python3 scripts/interp/factual_magnitude_sweep.py dry-run`, then `python3 scripts/interp/factual_magnitude_sweep.py run --limit 5`, inspect the saved rows, and run `python3 scripts/interp/factual_magnitude_sweep.py run --start 5` with the same manifest, output, and budget file. `python3 scripts/interp/factual_magnitude_sweep.py summarize` regenerates the table and plot (requires Matplotlib). The next bounded test would compare the `k=1` fact sentence with and without the explicit replacement cue on the same saved conversations; it has **not** been launched.
 
-## Are-you-sure gate: offline analysis and next GPU experiment (2026-11-28)
+## Offline gate analysis (the "are-you-sure gate", Part A) and the next GPU experiment (2026-11-28)
 
 Question: before we use the look_again answer, can we see which changes break a right answer and which changes fix a wrong answer? If we cannot, why not? Which fix stays possible?
 
@@ -591,6 +593,8 @@ python3 scripts/interp/aysure_gate_gpu.py analyze --model qwen3-4b
 - The `.pt` files can stay out of git. For Gemma, they are approximately 150 MB, because they include the per-head attention arrays.
 
 ## GPU gate run results (2026-11-29)
+
+This section reports the **signal-and-gate test** (the "GPU gate run").
 
 This section compares the GPU run with the predictions in the section above (P1 to P8, Q1 to Q3). We wrote those predictions before the run.
 

@@ -2,6 +2,8 @@
 
 Date: 2026-11-29. Status: written before any run of `scripts/interp/aysure_loop_gpu.py`. Only the load test (`scripts/interp/loop_load_test.py`) can run before this file is frozen. The load test does not show re-ask outcomes. Mark each later change to this file as "changed after data".
 
+**Names in this document** (navigation note added 2026-11-29, after the runs; the original text below is unchanged; full list in the [glossary](README.md#glossary-of-code-names)). This is the pre-registration of the **looped-model experiment**. `varloop` = `TML-d24-varloop-research`; `mini` = Inkling 2 Mini; p1, p3, p5 = 1, 3 and 5 passes; mix35 = turn 1 at 3 passes, re-ask at 5; p3cot = 3 passes with visible thinking. D1 to D6 = decision rules; A1 to A3 = amendments. "E0-style rule" = the effect-present rule.
+
 Results and grades: [loop_results.md](loop_results.md) (2026-11-29).
 
 ## 1. Question

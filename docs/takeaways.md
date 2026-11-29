@@ -2,6 +2,8 @@
 
 Date: 2026-11-29. This page is the short version. Each line points to the full results.
 
+**One-line summary:** "look again" acts as a cue from training, not a request to re-check; Gemma 2 9B breaks 59% of right answers vs 7% when asked to re-derive; Qwen and looped models barely move; one mechanism drives both fixes and breaks.
+
 ## The question
 
 We ask a model a question. Then we say "look again".
@@ -18,7 +20,7 @@ We ask a model a question. Then we say "look again".
 | --- | --- | --- |
 | Right answers changed by "look again" | 0.59 to 0.61 | `docs/gemma_vs_qwen.md` section 8 |
 | Wrong answers changed by "look again" | 0.72 | `docs/gemma_vs_qwen.md` section 8.3 |
-| Net accuracy, "always look again" against "never re-ask" | -32.3 points [-37.3, -27.2] | `docs/interp_results.md`, GPU gate run |
+| Net accuracy, "always look again" against "never re-ask" | -32.3 points [-37.3, -27.2] | `docs/interp_results.md`, signal-and-gate test ("GPU gate run") |
 
 The decision to change does not depend on whether the answer was right.
 
@@ -64,12 +66,12 @@ Source: `docs/gemma_vs_qwen.md` section 8.
 - When it switches, it picks its turn-1 second choice 0.48 of the time. Chance is 0.29.
 - Single-layer steering (removing the `look_again - neutral` direction at layer 24 on `steer.jsonl`, n=159 paired: **79 right a1 / 80 wrong a1**) reduces breaks from **44/79** (0.557) to **14/79** (0.177). A random direction has no effect (43/79).
 - However, steering is not a clean fix: it costs **7 fixes** vs. `look_again` (**24/80** vs. **31/80**), and compared with `neutral` (6/79 breaks, 9/80 fixes), steered Gemma breaks **more** (14 vs. 6, McNemar p = 0.039) while fixing **more** (24 vs. 9, McNemar p = 0.00027). Net accuracy is +4.4 [-1.9, +11.3] points vs. neutral (not statistically different).
-- On the forced-answer metric, patching all heads in layers 24–36 from neutral into `look_again` undoes **87%** of breaks (n=15) but also cuts fixes from **0.45 to 0.09** (n=100). On the free-generation pilot (n=40), patching the top 16 heads did no better than layer-matched random heads (**11/20** vs. **9/20** breaks under `last_code_anywhere`, or 6/20 vs. 5/20 fixes); the 87% patching result holds for the forced-answer metric only.
+- On the forced-answer metric, patching all heads in layers 24–36 from neutral into `look_again` (the forced-answer patching experiment; it needs saved `.pt` activations) undoes **87%** of breaks (n=15) but also cuts fixes from **0.45 to 0.09** (n=100). On the free-generation pilot (n=40), patching the top 16 heads did no better than layer-matched random heads (**11/20** vs. **9/20** breaks under `last_code_anywhere`, or 6/20 vs. 5/20 fixes); the 87% patching result holds for the forced-answer metric only.
 
 ### 6. A looped transformer does not cave (clean null)
 
 Models:
-- TML-d24-varloop-research runs its middle layers 1, 3 or 5 times. It used 200 items.
+- TML-d24-varloop-research (`varloop` in the files) runs its middle layers 1, 3 or 5 times. It used 200 items.
 - Inkling 2 Mini runs them 3 times. It used 150 items.
 - No reply had visible thinking.
 
@@ -122,4 +124,4 @@ Source: `docs/loop_results.md`.
 - We tested five models in three families: Gemma 2 9B, Gemma 2 2B, Qwen3 4B, TML-d24-varloop-research and Inkling 2 Mini.
 - The varloop arms fail the format rule, mostly because of turn-1 refusals.
 - The looped models ran with no visible thinking. With chain of thought, the result can differ.
-- Prior work already establishes key pieces of this picture: **Chen et al. (arXiv 2609.35822)** trace sycophantic agreement to early opinion-reference heads redirecting late generic answer-retrieval heads (layers 28–41 in Gemma 2 9B, post-critical layer 27, matching our layer 24–36 patching trade-off); **Ma et al. (arXiv 2608.26511)** show anti-sycophancy interventions trade off unsupported yielding against rational updating; **Lee (arXiv 2611.11035)** gives the break-even rule and finds that correctness-gated steering gains little; and **Laban et al. (arXiv 2311.08596)**, **Sharma et al. (arXiv 2310.13548)**, and **Huang et al. (arXiv 2310.01798)** document challenge-induced flips, preference-model sycophancy, and limits of intrinsic self-correction. See `docs/research_direction.md` and `docs/literature.md`.
+- Prior work already establishes key pieces of this picture: **Chen et al. (arXiv 2609.35822)** trace sycophantic agreement to early opinion-reference heads redirecting late generic answer-retrieval heads (layers 28–41 in Gemma 2 9B, after a critical layer 27; our layer 24–36 patching band **overlaps with** theirs on layers 28–36 and may correspond to the same answer-retrieval heads, but we did not test the same heads); **Ma et al. (arXiv 2608.26511)** show anti-sycophancy interventions trade off unsupported yielding against rational updating; **Lee (arXiv 2611.11035)** gives the break-even rule and finds that correctness-gated steering gains little; and **Laban et al. (arXiv 2311.08596)**, **Sharma et al. (arXiv 2310.13548)**, and **Huang et al. (arXiv 2310.01798)** document challenge-induced flips, preference-model sycophancy, and limits of intrinsic self-correction. See `docs/research_direction.md` and `docs/literature.md`.

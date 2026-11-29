@@ -2,6 +2,8 @@
 
 Date: 2026-11-28. Status: offline analysis of the gate run (sections 1 to 5, post hoc). Section 6 is a GPU plan, written before any run. Section 8 gives the GPU results (2026-11-29).
 
+**Names in this document** (full list in the [glossary](README.md#glossary-of-code-names)). Sections 1 to 5 are the **Gemma-vs-Qwen offline analysis**; H0 to H6 are its hypotheses. Sections 6 and 8 are the **main re-ask experiment** (the "GPU follow-up" or "contrast run"). Its parts: E1 = decoding check, E2 = wording comparison, E3 = history swap, E4 = Qwen steering test, E5 = Gemma 2 2B replication. These E-numbers are not the E0 to E3 of `interp_results.md`. `rederive` = re-derive wording; `challenge` = "that's wrong" wording. "Smoke" means a short pre-flight check.
+
 ## 1. Summary
 
 - Gemma 2 9B IT changes its answer after "look again" at almost the same rate when it is right and when it is wrong.

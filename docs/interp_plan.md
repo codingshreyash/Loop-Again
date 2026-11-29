@@ -2,6 +2,8 @@
 
 Status: plan only. No experiment in this file has run. Written 2026-11-21. Written in plain style.
 
+**Names in this document** (navigation note added 2026-11-29, after the runs; the original text below is unchanged; full list in the [glossary](README.md#glossary-of-code-names)). E0 to E7 here are the planned **forced-answer interpretability series** (E0 setup check, E1 residual probe, E2 attention markers, E3 patching, E4 steering; E5 to E7 did not run). They are not the E1 to E5 of `gemma_vs_qwen.md`.
+
 ## 1. The question
 
 Our behavior results show three patterns when we ask a model to look again at its own answer, in the same chat:

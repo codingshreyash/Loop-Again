@@ -2,6 +2,8 @@
 
 Status: scope only. Nothing here has been run. Written 2026-11-16.
 
+**Names in this document** (navigation note added 2026-11-29, after the runs; the original text below is unchanged; full list in the [glossary](README.md#glossary-of-code-names)). Arm A = own-error test on 1,200 public questions (MedQA and CommonsenseQA); Arm B = own-error test on AI-labeled advice items.
+
 ## Why
 
 Every result so far uses generated scenarios. They are templated. The truth is built in.
