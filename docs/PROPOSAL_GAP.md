@@ -14,7 +14,7 @@ Please check them against the proposal itself.
 **Where the cited records are.** Paths under `research/warranted_revision/` and `results/warranted_revision/` (the old project name, kept so the paths stay exact) refer to branch `research/warranted-revision-v1` of this repository, which holds the full research record and is not merged into `main`.
 
 **What is closed and what is not.** The premise-search and goal-autonomy work
-(`research/negative_methods/`) is closed by its negative methods report. That report does
+(`research/negative_methods/` and `research/warranted_revision/`) is closed by its negative methods report. That report does
 not close the questions below.
 
 ## Status by research question
