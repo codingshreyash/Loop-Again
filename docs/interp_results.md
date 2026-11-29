@@ -578,9 +578,9 @@ Definitions for step 6:
 
 ```sh
 python3 scripts/interp/aysure_gate_gpu.py dry-run --model gemma2-9b && python3 scripts/interp/aysure_gate_gpu.py dry-run --model qwen3-4b
-python3 scripts/interp/aysure_gate_gpu.py run --model qwen3-4b  --limit 8 --outdir results/interp/aysure_smoke --cap-minutes 10
-python3 scripts/interp/aysure_gate_gpu.py run --model gemma2-9b --limit 8 --outdir results/interp/aysure_smoke --cap-minutes 10 --no-steer
-# Examine results/interp/aysure_smoke/*/turn1.jsonl and reask.jsonl: replies parse (a1_status "ok"); Qwen has no think text.
+python3 scripts/interp/aysure_gate_gpu.py run --model qwen3-4b  --limit 8 --outdir results/smoke/aysure_smoke --cap-minutes 10
+python3 scripts/interp/aysure_gate_gpu.py run --model gemma2-9b --limit 8 --outdir results/smoke/aysure_smoke --cap-minutes 10 --no-steer
+# Examine results/smoke/aysure_smoke/*/turn1.jsonl and reask.jsonl: replies parse (a1_status "ok"); Qwen has no think text.
 python3 scripts/interp/aysure_gate_gpu.py run --model gemma2-9b
 python3 scripts/interp/aysure_gate_gpu.py run --model qwen3-4b
 python3 scripts/interp/aysure_gate_gpu.py analyze --model gemma2-9b
@@ -596,7 +596,7 @@ This section compares the GPU run with the predictions in the section above (P1 
 
 **Run facts**
 - One A100 80 GB. Both models finished below their caps. Gemma used approximately 38 of its 75 minutes after the model loaded.
-- Script: `scripts/interp/aysure_gate_gpu.py`, as reviewed on 2026-11-28. The smoke tests (8 items for each model) ran first: `results/interp/aysure_smoke/`.
+- Script: `scripts/interp/aysure_gate_gpu.py`, as reviewed on 2026-11-28. The smoke tests (8 items for each model) ran first: `results/smoke/aysure_smoke/`.
 - Outputs: `results/interp/aysure_gate/<model>/` (`analysis.json`, JSONL rows, `steer.jsonl`). Full log: `results/interp/aysure_gate/logs/run_all.log`.
 - The `.pt` files (residuals and attention arrays) stay on the local disk only. They are approximately 81 MB for Gemma and 61 MB for Qwen. `.gitignore` excludes `results/interp/aysure_*/**/*.pt`.
 - transformers 4.57.1, torch 2.8.0. Pinned revisions resolved as requested.
@@ -728,7 +728,7 @@ This section compares the GPU run with the predictions in the section above (P1 
 - **The harm is larger in the local run.** "Always minus never" is −32.3 points here, against −24.5 offline. The break rate is 0.61 against 0.52.
 - **One offline conclusion holds:** no signal before the re-ask separates harmful from useful changes.
 - **One offline conclusion is now stronger:** signals after the cue also cannot give a net gain, because breaks are 4 times more frequent than fixes.
-- **New:** steering along d is the first effect at generation level. The earlier prompt-final patch pilot found no effect beyond its control.
+- **New:** steering along d is the first effect at generation level in this project. The earlier prompt-final patch pilot found no effect beyond its control.
 
 ### What this means
 - **The attention marker is a "changed" detector, not a fix-vs-break signal.** It finds nearly every changed answer (0.99), but among changed answers it is at chance (0.525). Earlier AUCs of 0.92 to 0.99 for broken vs kept measured mostly "the answer changed".

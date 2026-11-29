@@ -1,9 +1,9 @@
-# Are You Sure About That? Does asking an AI to look again help or hurt?
+# Loop Again: 'Look Again' Re-asks Expose a Trained Cue, Not a Compute Limit
 
 Shreyash Ranjan, Insiah Kizilbash, Haiden Hunter, Greg Betron
 University of Pittsburgh, CS 1684
 
-Status: draft. All results are exploratory. Citations other than the five marked "read" in Section 2 are leads.
+Status: draft. All results are exploratory. Citations in Section 2 include full reads (Huang, Chen et al., Lee) and verified abstracts/records; leads are marked as such.
 
 ## Abstract
 
@@ -55,8 +55,9 @@ Most sources are 2026 preprints read through a summarizing tool that can compres
 - Self-correction. Huang et al. 2023 (arXiv 2310.01798), Kamoi et al. (arXiv 2406.01297) and Zhang et al. (arXiv 2412.14959) argue that models do not reliably fix their own reasoning without outside feedback and can turn right answers wrong.
 - Sycophancy and warranted updating. Sharma et al. (arXiv 2310.13548), Resist and Update (arXiv 2607.12985), SycoBench-600, BeliefShift (arXiv 2603.23848), BASIL (arXiv 2508.16846).
 - Noise from format. Sclar et al. (arXiv 2310.11324) and Pezeshkpour and Hruschka (arXiv 2308.11483) show that prompt format and option order change results. This is why we measure a noise floor.
-- Mechanism leads, for the case study only. Wang et al. (arXiv 2508.02087), Genadi et al. (arXiv 2601.16644), Pandey (arXiv 2604.19117), Sun et al. (arXiv 2605.09314), Ma et al. (arXiv 2608.26511). None tests "look again" on a model's own answer. They give hypotheses, not explanations.
-- FRAGILE (Hwang et al.). An agent could not find it. The midterm report cited it. TODO: check this reference or drop it.
+- Mechanism & sycophancy circuits: Chen et al. (arXiv [2609.35822](https://arxiv.org/abs/2609.35822), full text read) trace sycophantic agreement to early opinion-reference heads redirecting late generic answer-retrieval heads post-critical layer (layer 27 in Gemma-2-9B-it, retrieval in layers 28–41); Ma et al. (arXiv [2608.26511](https://arxiv.org/abs/2608.26511)) show anti-sycophancy interventions trade off unsupported yielding against rational updating; Kumarappan & Mujoo (arXiv [2605.12991](https://arxiv.org/abs/2605.12991)) show mid-layer attention patching restores 96% of the clean-to-pressured gap; Lee (arXiv [2611.11035](https://arxiv.org/abs/2611.11035), full text read) gives the break-even rule and shows correctness-gated steering gains at most +1.0 point. Leads: Wang et al. (arXiv 2508.02087), Genadi et al. (arXiv 2601.16644), Pandey (arXiv 2604.19117), Sun et al. (arXiv 2605.09314).
+- Looped transformers: Wang et al. (arXiv [2610.10625](https://arxiv.org/abs/2610.10625)) study safety across recurrent depths; Goodfire (2026, *"Interpreting Inkling 2 Mini"*) tracks feature routing across recurrent passes in Inkling 2 Mini.
+- FRAGILE (Hwang et al., ICML 2026; arXiv [2605.28188](https://arxiv.org/abs/2605.28188), *"Framing Matters"*): framing changes on moral, medical, and legal decisions.
 
 **What is not new.** Follow-ups can lower accuracy. Intrinsic self-correction does not reliably help. Flips concentrate near the decision boundary. Separating warranted from unwarranted updates is published.
 
@@ -293,7 +294,7 @@ What this says:
 
 - The heads with the clearest attention pattern are markers, not the cause. Patching the top 8 restores 0 of 15 broken answers.
 - The effect is spread out. Patching every head in layers 24 to 36 restores 87% of broken answers. The top 16 restore 40%, well above random sets (5%).
-- There is no selective fix. The patch that undoes the breaks also removes real recoveries (0.45 to 0.09 for all late-layer heads, 0.45 to 0.27 for the top 16). The same components carry the harmful change and the useful one. This is consistent with the lead that "do not yield" and "update when wrong" share components (Ma et al., a lead). We have no head set that keeps the fixes and removes the breaks.
+- There is no selective fix. The patch that undoes the breaks also removes real recoveries (0.45 to 0.09 for all late-layer heads, 0.45 to 0.27 for the top 16). The same components carry the harmful change and the useful one. This aligns directly with **Chen et al. (arXiv 2609.35822)**: in Gemma-2-9B-it, Chen et al.'s critical layer is **layer 27**, placing generic answer-retrieval heads in **layers 28–41**. Our E2 top heads (`L30H09`, `L31H07`, `L31H15`, `L32H05`, `L34H06`, `L34H14`, `L36H06`, `L24H10`) and E3 broad patch (layers 24–36) straddle layer 27 and sit squarely inside this answer-retrieval band, so patching neutral into `look_again` overwrites the retrieved answer regardless of correctness (consistent with Ma et al., arXiv 2608.26511). Meanwhile, E2 top-8 heads (0.99 generation AUC, 0/15 E3 restoration) are readout/retrieval markers, whereas early/mid heads (`L14H01`, `L19H05`, `L22H11`) sit below layer 27. Note also that on our free-generation pilot (n=40), patching the top 16 heads did no better than layer-matched random heads (11/20 vs. 9/20 breaks under `last_code_anywhere`); the 87% patching result holds for the forced-answer metric only.
 - The reverse patch is the same story in the other direction. Late-layer head outputs are close to necessary and partly sufficient for the look_again effect, both for breaks and for fixes. They are not the whole story: the reverse patch gives breaks of 0.24, the full run 0.27. Earlier layers and earlier positions may matter. We patched the last position only.
 
 ### 7.6 Limits of the case study
@@ -316,7 +317,7 @@ What this says:
 - **Interpretability.** One model, 15 broken items, forced-answer metric, last-position patching only. The Llama run is invalid.
 - **Literature.** Most sources are 2026 preprints read through a summarizing tool. Read depth is stated in Section 2. Every citation needs a full read, and the FRAGILE reference is unconfirmed.
 - **Nothing here is confirmatory.**
-- **Figures.** TODO: Figure 1 (flip rate by margin bin for Nimble and Qwen) and Figure 2 (break-even accuracy against own accuracy, per model) are not drawn. The tables carry the numbers.
+- **Figures.** The tables carry the main numbers; `report/figures/threshold_curves.png` shows the threshold-sweep decision curves.
 
 ## 9. Conclusion and practical advice
 

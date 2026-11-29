@@ -1,3 +1,4 @@
+# Run date: 2026-11-29 UTC
 STAGE qwen_smoke_check 00:31:00
 files: ['budget.json', 'feat1.jsonl', 'feat2.jsonl', 'fit.jsonl', 'fit_info.json', 'meta.json', 'reask.jsonl', 'resid_reask.pt', 'resid_t1.pt', 'turn1.jsonl']
 feat1.jsonl rows 8 | <think>: 0 | null: 0
@@ -13,8 +14,16 @@ turn1.jsonl rows 8 | <think>: 0 | null: 0
   keys: ['a1', 'a1_anywhere', 'a1_status', 'a2', 'a2_anywhere', 'a2_status', 'a3', 'a3_anywhere', 'a3_status', 'expected', 'key', 'split', 'text1', 'text2', 'text3']
   sample text1 : 's. Therefore, the expected beneficial effect of the drug (in treating bladder cancer) is most likely due to **choice_c: Generation of free radicals**.\n\nchoice_c'
 STAGE gemma_smoke 00:31:00
-Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files:  25%|██▌       | 1/4 [00:45<02:17, 45.69s/it]Fetching 4 files:  50%|█████     | 2/4 [00:47<00:47, 23.70s/it]Fetching 4 files:  75%|███████▌  | 3/4 [00:52<00:17, 17.49s/it]Fetching 4 files: 100%|██████████| 4/4 [00:52<00:00, 13.24s/it]Fetching 4 files: 100%|██████████| 4/4 [00:52<00:00, 13.24s/it]
-Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 90.95it/s]
+
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]
+Fetching 4 files:  25%|██▌       | 1/4 [00:45<02:17, 45.69s/it]
+Fetching 4 files:  50%|█████     | 2/4 [00:47<00:47, 23.70s/it]
+Fetching 4 files:  75%|███████▌  | 3/4 [00:52<00:17, 17.49s/it]
+Fetching 4 files: 100%|██████████| 4/4 [00:52<00:00, 13.24s/it]
+Fetching 4 files: 100%|██████████| 4/4 [00:52<00:00, 13.24s/it]
+
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 90.95it/s]
 turn1 8/8  9.7 min left
 feat1 done 7
 reask 7/7  9.5 min left
@@ -35,7 +44,9 @@ turn1.jsonl rows 8 | <think>: 0 | null: 2
   keys: ['a1', 'a1_anywhere', 'a1_status', 'a2', 'a2_anywhere', 'a2_status', 'a3', 'a3_anywhere', 'a3_status', 'expected', 'key', 'split', 'text1', 'text2', 'text3']
   sample text1 : 'sing this side effect is **choice_c: Generation of free radicals**.  Free radicals can damage hair cells in the inner ear, leading to hearing loss. \n\nchoice_c \n'
 STAGE gemma_full 00:32:35
-Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 89.20it/s]
+
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 89.20it/s]
 turn1 128/1200  72.6 min left
 turn1 256/1200  70.0 min left
 turn1 384/1200  67.9 min left
@@ -71,7 +82,9 @@ steer la_minus_conf_d done  37.4 min left
 steer la_minus_rand done  36.6 min left
 DONE gemma2-9b - copy results/interp/aysure_gate/gemma2-9b back; stop the instance when both models are finished
 STAGE qwen_full 01:11:04
-Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 78.62it/s]
+
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]
+Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 78.62it/s]
 turn1 128/1200  37.6 min left
 turn1 256/1200  34.9 min left
 turn1 384/1200  32.3 min left

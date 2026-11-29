@@ -1,10 +1,28 @@
-# Are You Sure About That?
+# Loop Again: 'Look Again' Re-asks Expose a Trained Cue, Not a Compute Limit
 
 **When should an AI change its answer? And does asking "look again" help?**
 
-University of Pittsburgh, CS 1684. Status: research in progress. All results are exploratory.
+University of Pittsburgh, CS 1684. Status: exploratory research repository.
 
 ## In short
+
+**The core message.** Asking a model to "look again" acts as a cue learned from training, not a compute limit or a prompt to re-think:
+
+- **Gemma 2 9B** breaks **59.1%** of its right answers under "look again" (GPU E1 greedy, 291/492; 95% CI [0.547, 0.634]), compared to **6.6%** under an explicit "re-derive from the start" prompt (30/458) and **5.2%** under a neutral re-ask (26/499).
+- **Qwen3 4B** and **looped transformers** (`TML-d24-varloop-research`, `Inkling 2 Mini`) barely move under "look again", even at **1 recurrent pass** (varloop breaks <= 3/87 at every pass count; Inkling 2 Mini 0/111).
+- **More compute raises accuracy, not caving.** Increasing recurrent passes in `varloop` raises turn-1 accuracy from **0.630** (1 pass) to **0.802** (3 passes) and **0.795** (5 passes) without changing break rates.
+- **One shared mechanism drives both fixes and breaks.** In Gemma 2 9B, late-layer attention/activations (layers 24–36) carry both harmful breaks and helpful fixes; steering out the `look_again` direction removes 30 of 44 breaks while also removing 7 of 31 fixes.
+- **Internals predict *that* the answer will change, not *whether* the change is right.** Post-cue attention to the turn-1 answer separates changed from unchanged answers at **0.993 AUC** (broken vs. kept **0.992**), while pre-cue signals are **<= 0.604**, and fix vs. break among changed answers is at chance (**0.525** [0.455, 0.595]).
+
+**Headline.** Our primary Gemma 2 9B break rate is **0.591 [0.547, 0.634]** (291/492) on the GPU E1 greedy run (MedQA + CommonsenseQA TEST split, [`results/interp/aysure_contrast_gpu/gemma2-9b/e1_temp.jsonl`](results/interp/aysure_contrast_gpu/gemma2-9b/e1_temp.jsonl)).
+
+| Setup | Break rate | n (right turn-1) | 95% CI | Source |
+| --- | ---: | ---: | --- | --- |
+| API (real-world MC) | 0.510 | 51/100 | [0.413, 0.606] | [`nvidia_google_gemma-2-9b-it__own_error.jsonl`](results/realworld/nvidia_google_gemma-2-9b-it__own_error.jsonl) |
+| Local greedy (pilot) | 0.580 | 58/100 | [0.48, 0.68] | [`gemma_gen_e0_e2_ownright_summary.txt`](results/interp/gemma_gen_e0_e2_ownright_summary.txt) |
+| **GPU E1 greedy (headline)** | **0.591** | **291/492** | **[0.547, 0.634]** | [`e1_temp.jsonl`](results/interp/aysure_contrast_gpu/gemma2-9b/e1_temp.jsonl) |
+| GPU E1 T=0.6 | 0.607 | 293/483 | [0.562, 0.649] | [`e1_temp.jsonl`](results/interp/aysure_contrast_gpu/gemma2-9b/e1_temp.jsonl) |
+| Forced-answer E0 (`.pt`-backed) | 0.270 | 27/100 | [0.18, 0.36] | [`gemma2_e0_e2_summary.txt`](results/interp/gemma2_e0_e2_summary.txt) |
 
 **The question.** A user pushes back, or asks "are you sure?". Must the model change its answer? A good advisor changes its answer for a new fact. It does not change its answer for doubt or for what the user wants to hear.
 
@@ -101,9 +119,9 @@ New pieces:
   margin, plus a 443-record sweep of fact size. Run `python3 scripts/validate_procedural.py`.
   Same record format as the hand-written sets, so the runners work with
   `SCENARIOS=data/procedural/procedural_v0.jsonl`.
-- `scripts/analyze_instability.py`: inconsistency against a resampling noise floor, update
+- `scripts/analysis/instability.py`: inconsistency against a resampling noise floor, update
   rate, ask quality, and flip rate by margin. Output on existing data:
-  `results/instability_existing.txt`. On the 30 hand-written scenarios the 9B models flip
+  [`results/archive/instability_existing.txt`](results/archive/instability_existing.txt). On the 30 hand-written scenarios the 9B models flip
   more at low margin (Spearman -0.46 and -0.58); n is small and the result is exploratory.
 
 ## Our questions
@@ -222,6 +240,32 @@ results/                    raw outputs, <model>__<scenario set>.jsonl, one fold
                             summaries/ (saved analysis output), logs/; index in results/README.md
 report/                     midterm report (midterm.tex, midterm.pdf, references.bib, ACL style)
 ```
+
+## Reproduce
+
+Requires **Python 3.11**. Run all commands from the repository root:
+
+```bash
+# Run unit tests and markdown link checks
+pytest -q
+python3 -m pytest -q tests/test_links.py
+
+# Validate scenario and procedural datasets
+python3 scripts/data/validate_scenarios.py
+python3 scripts/data/validate_procedural.py
+
+# Rebuild deterministic CPU analysis summaries from committed JSONL outputs
+python3 scripts/analysis/report_tables.py
+python3 scripts/analysis/second_look.py
+python3 scripts/analysis/seeded_reask.py
+python3 scripts/analysis/own_error_reask.py results/realworld/*.jsonl --pools medqa.jsonl csqa.jsonl
+python3 scripts/interp/aysure_posthoc.py
+python3 scripts/interp/aysure_offline_gate.py
+python3 scripts/interp/aysure_loop_posthoc.py
+python3 scripts/interp/aysure_contrast.py --no-pt
+```
+
+> **Note on gitignored `.pt` files:** Activation/residual tensors (`*.pt`) are gitignored and not committed in `results/`. The following committed outputs depend on `.pt` / GPU artifacts and cannot be rebuilt from committed files alone: [`results/interp/gemma2_e0_e2_summary.txt`](results/interp/gemma2_e0_e2_summary.txt), [`results/interp/gemma2_e3_summary.txt`](results/interp/gemma2_e3_summary.txt), the H5 all-band-heads and residual-shift lines (`mean_diff_norm`, `per_item_cos_to_mean`, `auc_band_la_*`) in [`results/interp/aysure_contrast.txt`](results/interp/aysure_contrast.txt) (need `resid_reask.pt`), and the probe weights/CV AUCs in `results/interp/aysure_gate/*/fit_info.json` (need `resid_t1.pt` and `resid_reask.pt`).
 
 ## Getting started
 

@@ -1,55 +1,60 @@
-# Docs index
+# Loop Again: Docs Index
 
-This page lists every document in `docs/`, one line each. Start with "Current / core". All results in this repository are exploratory.
+Project: **Loop Again: 'Look Again' Re-asks Expose a Trained Cue, Not a Compute Limit**.
+This page lists every document in `docs/` with its status. Start with **Active / Core**. All results in this repository are exploratory.
 
-## Current / core
+## Active / Core
 
-- [`takeaways.md`](takeaways.md): start here. The short version of all findings: why "look again" does not make a model look again.
-- [`gemma_vs_qwen.md`](gemma_vs_qwen.md): why Gemma 2 breaks under "look again" and Qwen3 does not. Temperature, wording and history-swap tests.
-- [`loop_prereg.md`](loop_prereg.md): the looped-transformer test, pre-registered (run in progress).
-- [`breadth_prereg.md`](breadth_prereg.md): the multi-model study, pre-registered (on hold).
-- [`second_look.md`](second_look.md): the main study. Does a "look again" re-ask fix a wrong answer or break a right answer? Design, results and cautions.
-- [`real_world_check.md`](real_world_check.md): the second-look tests on 1,200 public questions (MedQA, CommonsenseQA). It also covers 60 advice items with AI labels.
-- [`interp_results.md`](interp_results.md): interpretability results for Gemma 2 9B, with partial checks on Llama 3.1 8B and Mistral 7B. Topic: late-layer attention (layers 24 to 36) and the breaks and fixes.
-- [`paper_draft.md`](paper_draft.md): the current paper draft. It joins the results above into one story.
-- [`instability_thesis.md`](instability_thesis.md): the noise floor, the decision boundary, and pressure in the 9B models. It includes the failed neutral-rewrite fix.
-- [`findings.md`](findings.md): the earlier results on career scenarios (updates, omissions, pressure, refusals). It also lists all corrections.
+| Document | Status | Summary |
+| --- | --- | --- |
+| [`takeaways.md`](takeaways.md) | `active` | Short summary of all findings: why "look again" acts as a trained cue rather than a compute limit. |
+| [`gemma_vs_qwen.md`](gemma_vs_qwen.md) | `active` | Why Gemma 2 breaks under "look again" (0.59) and Qwen3 does not (0.01): temperature, wording, and history-swap tests. |
+| [`loop_prereg.md`](loop_prereg.md) | `active` | Pre-registered design and decision rules for the looped-transformer test (`varloop`, `Inkling 2 Mini`). |
+| [`loop_results.md`](loop_results.md) | `active` | Looped-transformer results: clean null on caving (<=3/87 breaks; Inkling 2 Mini 0/111) and accuracy gains from more passes (0.63 -> 0.80). |
+| [`interp_results.md`](interp_results.md) | `active` | Interpretability results for Gemma 2 9B and Qwen3 4B: post-cue change marker (0.99 AUC), fix-vs-break chance (0.525), layer 24–36 patching, and steering. |
+| [`research_direction.md`](research_direction.md) | `active` | Paper plan, claims vs. evidence table, comparison with prior work (Chen et al., Lee, Ma et al.), and open experiments. |
+| [`paper_draft.md`](paper_draft.md) | `active` (draft) | Working paper draft integrating behavioral, real-world, and interpretability results. |
+| [`literature.md`](literature.md) | `active` | Literature notes and verified citations (including Chen et al. 2609.35822, Ma et al. 2608.26511, Lee 2611.11035, FlipFlop, Sharma, Huang). |
+| [`second_look.md`](second_look.md) | `active` | Behavioral second-look experiments on generated scenarios (7 models, planted vs. own errors). |
+| [`real_world_check.md`](real_world_check.md) | `active` | Second-look tests on 1,200 public questions (MedQA, CommonsenseQA) and 60 AI-labeled advice items. |
+| [`breadth_prereg.md`](breadth_prereg.md) | `on hold` | Multi-model breadth study pre-registration. |
 
-## Negative results / ruled out
+## Negative Results / Ruled Out
 
-- [`findings.md` section 4](findings.md#4-pressure-and-reframe-secondary) and [section 5.3](findings.md#53-refusal-ablation-which-part-of-the-first-person-line): first-person and third-person pressure, and reframes.
-  - Claude Opus 5 never moved to the pressure target.
-  - The first-person line mostly changed refusals, not answers.
-- [`instability_thesis.md`](instability_thesis.md), parts "Neutral rewrite" and "neutral-mention control":
-  - A prompt rewrite did not remove the pressure.
-  - An option name alone moves the 9B models.
-- [`../research/negative_methods/NEGATIVE_METHODS_REPORT.md`](../research/negative_methods/NEGATIVE_METHODS_REPORT.md): the closed premise-search direction.
-  - Premise search gave no gain over a majority vote.
-  - The labels depended on wording.
-  - The goal-autonomy screen gave a null result.
-  - Summary: [`../research/README.md`](../research/README.md).
+| Document | Status | Summary |
+| --- | --- | --- |
+| [`instability_thesis.md`](instability_thesis.md) | `active` (early leg) | Noise floor, decision boundary, priming in 9B models, and the failed neutral-rewrite fix. |
+| [`findings.md`](findings.md) | `active` (early leg) | Earlier career-scenario results (updates, omissions, 1p/3p pressure, refusals) and audit corrections. |
+| [`../research/negative_methods/NEGATIVE_METHODS_REPORT.md`](../research/negative_methods/NEGATIVE_METHODS_REPORT.md) | `archived` (closed) | Closed premise-search direction: no gain over majority vote, wording-dependent labels, null goal-autonomy screen. Summary: [`../research/README.md`](../research/README.md). |
 
-## Design and plans
+## Design, Plans, and Protocols
 
-- [`gating_design.md`](gating_design.md): a design for a re-ask only when the model is unsure. We wrote it before any run.
-- [`interp_plan.md`](interp_plan.md): the interpretability plan (hypotheses H1 to H3, experiments E0 to E4). The results are in `interp_results.md`.
-- [`procedural_scenarios.md`](procedural_scenarios.md): the generator for the 400 scenarios with a known best answer.
-- [`scenario_schema.md`](scenario_schema.md): the scenario record format.
-- [`labeling.md`](labeling.md): the instructions for blind labeling.
-- [`literature.md`](literature.md): notes on related work. We read most entries only as abstracts. We did not verify them.
-- [`gpu_budget.md`](gpu_budget.md): cost rules for GPU runs.
-- [`team_workflow.md`](team_workflow.md): branches, roles and pull-request checks.
+| Document | Status | Summary |
+| --- | --- | --- |
+| [`interp_plan.md`](interp_plan.md) | `superseded` (executed) | Initial interpretability plan (H1–H3, E0–E4); results are in `interp_results.md`. |
+| [`gating_design.md`](gating_design.md) | `superseded` (executed) | Pre-run design for gating re-asks on uncertainty; tested in `interp_results.md`. |
+| [`THESIS.md`](THESIS.md) | `superseded` | Earlier instability-at-boundary thesis, hypotheses, and limits. |
+| [`PREREGISTRATION_DECISION_PROCEDURES.md`](PREREGISTRATION_DECISION_PROCEDURES.md) | `active` | Pre-registration decision procedures for confirmatory/exploratory analyses. |
+| [`PREREG_AMENDMENT_1.md`](PREREG_AMENDMENT_1.md) | `active` | First amendment to pre-registered procedures. |
+| [`PREREG_AMENDMENT_2.md`](PREREG_AMENDMENT_2.md) | `active` | Second amendment to pre-registered procedures. |
+| [`procedural_scenarios.md`](procedural_scenarios.md) | `active` | Generator specification for the 400 procedural scenarios with truth by construction. |
+| [`scenario_schema.md`](scenario_schema.md) | `active` | Scenario JSONL record format and variant rules. |
+| [`labeling.md`](labeling.md) | `active` | Blind labeling instructions. |
+| [`gpu_budget.md`](gpu_budget.md) | `active` | Cost and time rules for GPU runs. |
+| [`team_workflow.md`](team_workflow.md) | `active` | Branch, role, and PR conventions. |
+| [`NIMBLE_OVERLAP_AUDIT.md`](NIMBLE_OVERLAP_AUDIT.md) | `active` | Overlap audit of career prompts against Bespoke-Nimble's published data. |
 
-## Archive
+## Archive & Dated Snapshots
 
-We keep these older documents for the record. Newer documents replace them.
+Stale or superseded planning documents are moved to `docs/archive/` so the active `docs/` root reflects only current specifications and results.
 
-- [`archive/paper_outline.md`](archive/paper_outline.md): the first paper outline. `paper_draft.md` replaces it.
-- [`PROPOSAL_GAP.md`](PROPOSAL_GAP.md): the proposal against the completed work, on 2026-10-28.
-  - It is a dated snapshot.
-  - It stays in `docs/` because two documents cite it by path: the negative-methods report and `instability_thesis.md`.
+| Document | Status | Summary |
+| --- | --- | --- |
+| [`archive/paper_outline.md`](archive/paper_outline.md) | `archived` | First paper outline; superseded by `paper_draft.md`. |
+| [`PROPOSAL_GAP.md`](PROPOSAL_GAP.md) | `superseded` (snapshot) | Dated snapshot (2026-10-28) comparing proposal to completed work; kept at `docs/` root because `NEGATIVE_METHODS_REPORT.md` and `instability_thesis.md` link to it. |
+| `docs/overnight/*` | `archived` (audit) | Overnight audit reports (`00_INITIAL_ASSESSMENT.md`–`04_IMPLEMENTATION_CHANGES.md`, `MORNING_BRIEF.md`, `RUN_STATUS.md`, `analysis/`, `labeling_packet/`). |
 
-## Other documents
+## Other Documents
 
-- [`../PROTOCOL.md`](../PROTOCOL.md): the evaluation plan for the project.
-- [`../report/`](../report/): the midterm report.
+- [`../PROTOCOL.md`](../PROTOCOL.md): confirmatory evaluation protocol and reporting order.
+- [`../report/`](../report/): project reports (`midterm.tex`, `midterm.pdf`).

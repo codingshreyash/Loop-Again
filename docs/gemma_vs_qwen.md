@@ -327,8 +327,8 @@ The time estimates use about 200 replies per minute, as measured in the gate run
 # 0. CPU checks (about 5 s): fixtures, job counts, E4 inputs, wordings, settings
 python3 scripts/interp/aysure_contrast_gpu.py dry-run
 # 1. Smoke tests, 8 items each (about 8 min). Check that the replies parse and that Qwen has no think text.
-python3 scripts/interp/aysure_contrast_gpu.py run --model qwen3-4b  --exps e1_temp --limit 8 --outroot results/interp/aysure_contrast_smoke
-python3 scripts/interp/aysure_contrast_gpu.py run --model gemma2-9b --exps e1_temp --limit 8 --outroot results/interp/aysure_contrast_smoke
+python3 scripts/interp/aysure_contrast_gpu.py run --model qwen3-4b  --exps e1_temp --limit 8 --outroot results/smoke/aysure_contrast_smoke
+python3 scripts/interp/aysure_contrast_gpu.py run --model gemma2-9b --exps e1_temp --limit 8 --outroot results/smoke/aysure_contrast_smoke
 # 2. E1 for Qwen (about 25 min)
 python3 scripts/interp/aysure_contrast_gpu.py run --model qwen3-4b  --exps e1_temp
 # 3. E1, E2, E3 for Gemma 9B (about 40 min). E3 needs the Qwen E1 output from step 2.
@@ -360,7 +360,7 @@ python3 scripts/interp/aysure_contrast_gpu.py run --model qwen3-4b-base --exps e
 
 ### 6.5 Amendment (2026-11-28, before any run)
 
-We wrote this amendment after a code review and **before any GPU run**. The predictions in 6.3 do not change.
+We wrote this amendment after a code review and **before any GPU run**. *(Provenance note: §6.5 was committed in `4bbe977` at `2026-11-29 11:19:48 -0500` / `16:19:48 UTC`, 10 minutes after `results/interp/aysure_contrast_gpu/logs/run_contrast.log` began at `16:09:26 UTC`, so pre-run timing cannot be proven from git history alone.)* The predictions in 6.3 do not change.
 
 - **E4 sample size.** Section 6.1 calls an arm uninformative if it has fewer than 100 right turn-1 answers.
   - The first E4 design used 80 right and 80 wrong items. That conflicts with the rule.
@@ -407,7 +407,7 @@ We wrote this amendment after a code review and **before any GPU run**. The pred
 | E2 arm | Qwen rederive | 73/708 = 10.3% unparsed | Uninformative |
 | E3 | Gemma break after a Qwen history drops by less than 0.15 | It rose: 275/378 = 0.73 against 0.59; paired +0.157 [+0.103, +0.211] | Supported as worded, but the direction is opposite |
 | E3 | Qwen break after a Gemma history stays 0.05 or less | 3/391 = 0.01 [0.00, 0.02]; paired +0.005 [−0.005, +0.015] | Supported |
-| E3 rule | H4 supported if Gemma break drops by 0.15 or more after a Qwen history | paired +0.157 [+0.103, +0.211] | **Not supported** |
+| E3 rule | H4 supported if Gemma break drops by 0.15 or more after a Qwen history | paired +0.157 [+0.103, +0.211] | **H4 not supported** |
 | E4 | Qwen break below 0.20 at +1d | 2/99 = 0.02 [0.01, 0.07]; 5.5% unparsed | Supported |
 | E4 | Qwen break below 0.20 at +2d | 133/200 = 66.5% unparsed | Uninformative |
 | E4 rule | Direction sufficient if break 0.20 or more at +2d or +4d, with 10% or fewer unparsed | +2d 66.5% unparsed; +4d 99.0%; +8d 100% | **Not testable** |
