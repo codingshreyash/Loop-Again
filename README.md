@@ -283,4 +283,4 @@ Sources: [`seeded_reask.txt`](results/summaries/seeded_reask.txt) and [`realworl
 
 ## License
 
-The repository includes an MIT [`LICENSE`](LICENSE). The team has not yet approved it.
+This repository is released under the MIT [`LICENSE`](LICENSE).
