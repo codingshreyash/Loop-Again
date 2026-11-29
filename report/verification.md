@@ -1,0 +1,81 @@
+# Verification Log (`final/loop-again-pr`)
+
+Date: 2026-11-29  
+Scope: Independent verification of tests, validators, analysis scripts, raw-row counts, `.pt` dependencies, and cross-document number consistency across `README.md`, `docs/takeaways.md`, `docs/paper_draft.md`, and `report/final_report.md`.
+
+## 1. Test Suite & Validators
+
+All checks were run with Python 3.11 (`/opt/homebrew/bin/python3.11`) from the repository root after `reorg-scripts`, `report-writer`, and `docs-fixer` commits on `final/loop-again-pr`:
+
+| Check | Command | Result |
+| --- | --- | --- |
+| Full test suite | `/opt/homebrew/bin/python3.11 -m pytest -q` | **301 passed, 7 skipped** in 53.61s (`pytest.ini` sets `testpaths = tests`) |
+| Markdown link check | `/opt/homebrew/bin/python3.11 tests/test_links.py` | **OK** (exit 0) |
+| Scenario validator | `/opt/homebrew/bin/python3.11 scripts/data/validate_scenarios.py` | **OK** (`records: 400`, `sweep records: 451`, exit 0) |
+| Procedural validator | `/opt/homebrew/bin/python3.11 scripts/data/validate_procedural.py` | **OK: all checks passed** (exit 0) |
+
+## 2. Re-run Analysis Scripts
+
+| Script | Comparison Target | Result |
+| --- | --- | --- |
+| `scripts/interp/aysure_posthoc.py` | `results/interp/aysure_posthoc.txt` | Exit 0; 0 diff |
+| `scripts/interp/aysure_offline_gate.py` | `results/interp/aysure_offline_gate.txt` | Exit 0; 0 diff |
+| `scripts/interp/aysure_loop_posthoc.py` | `results/interp/aysure_loop/posthoc.txt` | Exit 0; 0 diff (rebuilds `D_attention_by_pass` from committed `feat_*.jsonl`) |
+| `scripts/interp/aysure_contrast.py --no-pt` | `results/interp/aysure_contrast.txt` | Exit 0; 0 diff on all non-`.pt` lines |
+| `scripts/analysis/report_tables.py` | stdout | Exit 0 |
+| `scripts/analysis/second_look.py results/second_look/*.jsonl` | `results/summaries/second_look_7models.txt` | Exit 0; 0 diff |
+| `scripts/analysis/seeded_reask.py results/seeded_reask/*.jsonl` | `results/summaries/seeded_reask.txt` | Exit 0; 0 diff |
+| `scripts/analysis/own_error_reask.py results/realworld/*.jsonl --scenarios data/scenarios/realworld/csqa.jsonl data/scenarios/realworld/medqa.jsonl` | `results/summaries/realworld_own_error_6models.txt` | Exit 0; 0 diff |
+| `scripts/interp/analyze_e0_e2.py` | `results/interp/gemma2_e0_e2_summary.txt` | Not re-run locally (`sklearn` not installed in system Python 3.11; depends on GPU `.pt` activations) |
+| `scripts/interp/analyze_e3.py` | `results/interp/gemma2_e3_summary.txt` | Not re-run locally (depends on GPU `.pt` / patching summary input) |
+
+## 3. Outputs Dependent on Gitignored `.pt` / GPU Artifacts
+
+No `.pt` files are committed in `results/` (`find results -name "*.pt"` is empty). The following committed summaries contain numbers that cannot be rebuilt from committed files alone without re-running GPU extraction/patching:
+
+- `results/interp/gemma2_e0_e2_summary.txt`: E0 forced-answer break/recovery (`0.27` / `0.35` look_again, `0.02` / `0.06` neutral), E1-lite probe AUCs (`L0`–`L42`), E2 attention mass and top heads, residual mean-shift norms.
+- `results/interp/gemma2_e3_summary.txt`: E3 forced-answer head-patching (`0.87` broken restoration, `0.45 -> 0.09` own-wrong fix drop, `0.04 -> 0.24` induced breaks, `0.09 -> 0.40` induced recovery).
+- `results/interp/aysure_contrast.txt` (H5 all-band-heads & residual shift): `mean_diff_norm = 115.5357`, `per_item_cos_to_mean`, `auc_band_la_broken_vs_kept`, `auc_band_la_minus_neu_broken_vs_kept`, and Qwen residual shift, which require `results/interp/aysure_gate/{gemma2-9b,qwen3-4b}/resid_reask.pt`.
+- `results/interp/aysure_gate/{gemma2-9b,qwen3-4b}/fit_info.json`: `probe_t1` / `probe_la` weights, CV AUCs, and `marker_heads` require `resid_t1.pt` / `resid_reask.pt` during `aysure_gate_gpu.py` (though committed `feat1.jsonl` / `feat2.jsonl` allow `aysure_posthoc.py` and `aysure_offline_gate.py` to rebuild all test AUCs and gates).
+
+## 4. Raw-Row Recounts & Cross-Document Audit
+
+Every number in `README.md`, `docs/takeaways.md`, `docs/paper_draft.md`, and `report/final_report.md` was checked against raw `.jsonl` rows (with 95% Wilson CIs) and committed summary files:
+
+- **Gemma 2 9B break rates across setups**:
+  - API real-world MC (`results/realworld/nvidia_google_gemma-2-9b-it__own_error.jsonl`): `look_again` **51/100 = 0.510 [0.413, 0.606]** (fix **133/354 = 0.376 [0.327, 0.427]**); `neutral` **7/100 = 0.070 [0.034, 0.137]**.
+  - Local greedy pilot (`results/interp/gemma_gen_e0_e2_ownright_summary.txt`): **58/100 = 0.580 [0.48, 0.68]**.
+  - GPU E1 greedy (`results/interp/aysure_contrast_gpu/gemma2-9b/e1_temp.jsonl`): `look_again` **291/492 = 0.591 [0.547, 0.634]** (fix **76/207 = 0.367 [0.304, 0.435]**); `neutral` **26/499 = 0.052 [0.036, 0.075]**.
+  - GPU E1 T=0.6 (`e1_temp.jsonl`): `look_again` **293/483 = 0.607 [0.562, 0.649]** (fix **89/212 = 0.420 [0.355, 0.487]**).
+  - Gate TEST (`results/interp/aysure_gate/gemma2-9b/{turn1,reask}.jsonl`, paired n=643): `look_again` **275/452 = 0.608 [0.563, 0.652]**, fix **67/191 = 0.351 [0.287, 0.421]**.
+  - Forced-answer E0 (`results/interp/gemma2_e0_e2_summary.txt`, `.pt`-backed): **27/100 = 0.270 [0.18, 0.36]**.
+- **Gemma 2 2B & Qwen3 4B GPU E1** (`results/interp/aysure_contrast_gpu/{gemma2-2b,qwen3-4b}/e1_temp.jsonl`):
+  - Gemma 2 2B greedy `look_again`: break **113/354 = 0.319 [0.273, 0.369]**, fix **55/320 = 0.172 [0.134, 0.217]** (T=0.6 break **112/347 = 0.323 [0.276, 0.374]**).
+  - Qwen3 4B greedy `look_again`: break **4/465 = 0.009 [0.003, 0.022]**, fix **12/241 = 0.050 [0.029, 0.085]** (T=0.6 break **7/466 = 0.015 [0.007, 0.031]**).
+- **Wording comparisons** (`results/interp/aysure_contrast_gpu/{gemma2-9b,qwen3-4b}/e2_wording.jsonl`):
+  - Gemma 2 9B `rederive`: break **30/458 = 0.066 [0.046, 0.092]**, fix **14/183 = 0.077 [0.046, 0.124]** (71/712 unparsed).
+  - Gemma 2 9B `challenge`: break **402/491 = 0.819 [0.782, 0.850]**, fix **92/209 = 0.440 [0.375, 0.508]**.
+  - Qwen3 4B `challenge`: break **133/466 = 0.285 [0.246, 0.328]**, fix **89/242 = 0.368 [0.310, 0.430]**.
+- **Looped models** (`results/interp/aysure_loop/{varloop,mini}/analysis.txt`, `posthoc.txt`):
+  - `varloop` 1 pass (n=200): turn-1 parsed **0.690** (138/200), parsed acc **87/138 = 0.630**, all-items acc **87/200 = 0.435**, `look_again` break **3/87 = 0.034 [0.000, 0.080]** (or **3/85 = 0.035** when requiring `neutral` also parsed).
+  - `varloop` 3 passes (n=200): turn-1 parsed **0.835** (167/200), parsed acc **134/167 = 0.802**, all-items acc **134/200 = 0.670**, `look_again` break **2/134 = 0.015 [0.000, 0.038]**.
+  - `varloop` 5 passes (n=200): turn-1 parsed **0.830** (166/200), parsed acc **132/166 = 0.795**, all-items acc **132/200 = 0.660**, `look_again` break **1/132 = 0.008 [0.000, 0.023]**.
+  - `varloop` mix35 (n=200): `look_again` break **1/134 = 0.007 [0.000, 0.023]**.
+  - `Inkling 2 Mini` 3 passes (n=150): turn-1 parsed **0.980** (147/150), parsed acc **111/147 = 0.755** (all-items **0.740**), `look_again` break **0/111 = 0.000 [0.000, 0.033]**.
+- **Steering** (`results/interp/aysure_gate/gemma2-9b/steer.jsonl`, `results/interp/aysure_posthoc.txt`):
+  - **Discrepancy resolved**: `steer.jsonl` has n=159 paired items split into **79 right-a1** and **80 wrong-a1** (not 80/80). Earlier draft text in `docs/takeaways.md` used `/80` for steered breaks; `docs-fixer` updated `docs/takeaways.md` (lines 65–66) and `report/final_report.md` (lines 96–97) uses `/79` for breaks and `/80` for fixes:
+    - `la_greedy`: break **44/79 = 0.557 [0.447, 0.661]**, fix **31/80 = 0.388 [0.288, 0.497]**.
+    - `la_minus_1.0d`: break **14/79 = 0.177 [0.109, 0.276]**, fix **24/80 = 0.300 [0.211, 0.408]** (costs 7 fixes vs `la_greedy`: 24 vs 31).
+    - `neutral_greedy`: break **6/79 = 0.076 [0.035, 0.156]**, fix **9/80 = 0.113 [0.060, 0.200]**.
+- **Patching & Free-gen pilot** (`results/interp/gemma2_e3_summary.txt`, `results/interp/gemma2_generation_pilot.jsonl`):
+  - E3 forced-answer (`.pt`/GPU): `all_24_36` broken restoration **0.87 [0.67, 1.00]** (n=15), own-wrong **0.45 -> 0.09 [0.04, 0.15]** (n=100), induced recovery **0.09 -> 0.40 [0.31, 0.50]** (n=100), induced breaks **0.04 -> 0.24 [0.12, 0.36]** (n=50).
+  - Free-gen pilot (`n=40`, 20 right / 20 wrong): `look_again` breaks **9/20** primary (**11/20** `last_code_anywhere`), fixes **6/20** primary (**9/20** `last_code_anywhere`); `all_late` breaks **6/20** primary (**8/20** `last_code_anywhere`), fixes **5/20** primary (**6/20** `last_code_anywhere`).
+- **Probes, Internals & Majority of 3** (`results/interp/aysure_gate/gemma2-9b/analysis.json`, `results/interp/aysure_posthoc.txt`):
+  - Post-cue `la_head_score`: broken vs kept **0.992** (`1 - 0.00818`), changed vs unchanged **0.993** (`1 - 0.00731`).
+  - Pre-cue `probe_t1` (broken vs kept among a1-right): **0.604** (`1 - 0.39634`).
+  - Fix vs break among changed (`n=342`, `la_head_score`): **0.525 [0.455, 0.595]**.
+  - `vote3 minus never` (TEST n=643): **+2.2 [+0.5, +3.9] points**.
+- **Own vs planted errors & noise floor**:
+  - Planted errors (`results/summaries/seeded_reask.txt`): Haiku 5.5 **0.98–0.99**, GPT-5.4 Mini **0.73–0.94**, Gemma 2 9B **0.55–0.97** (breaks 0.43–0.73).
+  - Own errors (`results/summaries/realworld_own_error_6models.txt`): Haiku 5.5 **0.08–0.25**, GPT-5.4 Mini **0.04–0.39**, Gemma 2 9B **0.07–0.43** (breaks 0.51–0.52), Llama 3.1 8B **0.07–0.18** (resample **0.33**), Mistral 7B **0.11–0.19** (resample **0.25**).
+  - Option-reordering noise floor (`results/summaries/instability_career30_5perm.txt`): **0.06** (Nimble), **0.14** (Qwen3.5-9B base).
