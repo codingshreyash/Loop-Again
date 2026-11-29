@@ -233,7 +233,7 @@ An implicit reconsideration prompt induces detrimental revision in Gemma 2 9B at
 
 ## Appendix A. Pre-registration documents
 
-Code, data, and results are available at <https://github.com/codingshreyash/are-you-sure-about-that>. Predictions and decision rules are in [`docs/gemma_vs_qwen.md`](../docs/gemma_vs_qwen.md) (Section 6 and Amendment 6.5) for the prompt and model comparison, [`docs/interp_results.md`](../docs/interp_results.md) (Part B and its amendment) for gating and steering, and [`docs/loop_prereg.md`](../docs/loop_prereg.md) (Amendments A1–A3) for recurrence depth. Graded outcomes are in `docs/gemma_vs_qwen.md` (Section 8.1), `docs/interp_results.md`, and [`docs/loop_results.md`](../docs/loop_results.md).
+Code, data, and results are available at <https://github.com/codingshreyash/Loop-Again>. Predictions and decision rules are in [`docs/gemma_vs_qwen.md`](../docs/gemma_vs_qwen.md) (Section 6 and Amendment 6.5) for the prompt and model comparison, [`docs/interp_results.md`](../docs/interp_results.md) (Part B and its amendment) for gating and steering, and [`docs/loop_prereg.md`](../docs/loop_prereg.md) (Amendments A1–A3) for recurrence depth. Graded outcomes are in `docs/gemma_vs_qwen.md` (Section 8.1), `docs/interp_results.md`, and [`docs/loop_results.md`](../docs/loop_results.md).
 
 ## Appendix B. Externally introduced and self-generated errors
 
