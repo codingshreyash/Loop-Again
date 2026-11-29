@@ -39,3 +39,4 @@ results/interp/aysure_*/**/*.pt
 # From claude branch
 data/aita_pressure.jsonl
 data/blind_labeling_sheet.csv
+report/build_final/
