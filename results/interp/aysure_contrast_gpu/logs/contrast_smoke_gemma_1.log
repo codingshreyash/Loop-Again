@@ -1,0 +1,8 @@
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files:  25%|██▌       | 1/4 [00:47<02:21, 47.16s/it]Fetching 4 files:  50%|█████     | 2/4 [00:49<00:49, 24.57s/it]Fetching 4 files:  75%|███████▌  | 3/4 [00:52<00:17, 17.53s/it]Fetching 4 files: 100%|██████████| 4/4 [00:54<00:00, 13.53s/it]Fetching 4 files: 100%|██████████| 4/4 [00:54<00:00, 13.53s/it]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 90.12it/s]
+stop tokens: [1, 107]
+== e1_temp gemma2-9b: 16 pending jobs, cap 30 min
+  t06 8/8  0.3 min
+  greedy 8/8  0.6 min
+== e1_temp done in 0.6 min
+DONE gemma2-9b ['e1_temp']: copy results/interp/aysure_contrast_smoke/gemma2-9b back

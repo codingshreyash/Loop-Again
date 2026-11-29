@@ -233,7 +233,7 @@ def rates(pairs):
 def summarize_dir(outroot):
     out, root = {}, Path(outroot)
     unparsed = {}
-    for mdir in sorted(p for p in root.iterdir() if p.is_dir()) if root.exists() else []:
+    for mdir in sorted(p for p in root.iterdir() if p.is_dir() and p.name in MODELS) if root.exists() else []:
         m = mdir.name
         arms = collections.defaultdict(list)           # arm -> [(key, a1, new, expected)]
         e1 = G.read_jsonl(mdir / "e1_temp.jsonl")

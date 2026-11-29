@@ -1,6 +1,6 @@
 # Why Gemma breaks right answers under "look again" and Qwen does not
 
-Date: 2026-11-28. Status: offline analysis of the gate run (sections 1 to 5, post hoc). Section 6 is a GPU plan, written before any run.
+Date: 2026-11-28. Status: offline analysis of the gate run (sections 1 to 5, post hoc). Section 6 is a GPU plan, written before any run. Section 8 gives the GPU results (2026-11-29).
 
 ## 1. Summary
 
@@ -13,6 +13,7 @@ Date: 2026-11-28. Status: offline analysis of the gate run (sections 1 to 5, pos
 - Qwen shows no drop in own-answer attention. Thus Qwen cannot test whether an attention drop is sufficient (H5).
 - We found no artifact in the Qwen result.
 - All analyses in this document are **post hoc**. We chose them after we saw the gate results.
+- The GPU follow-up (section 8, 2026-11-29) rejects temperature (H0) and the turn-1 text (H4). Gemma changes under implicit and explicit re-check requests. Qwen changes only under an explicit challenge (0.29).
 
 ## 2. Data and method
 
@@ -381,3 +382,95 @@ We wrote this amendment after a code review and **before any GPU run**. The pred
 - Qwen has 4 breaks and 17 changes. Any Qwen statistic on changed items has a wide CI.
 - The attention measure comes after the generated reply. It can be a result of the reply, not a cause.
 - Residual norms are not directly comparable across the two models.
+
+## 8. GPU follow-up results (2026-11-29)
+
+- The run used `scripts/interp/aysure_contrast_gpu.py` on one A100. Outputs: `results/interp/aysure_contrast_gpu/`.
+- Grades and the post hoc analysis: `scripts/interp/aysure_contrast_followup.py`. It writes `results/interp/aysure_contrast_followup.{json,txt}`. Its output is deterministic.
+- We apply the rules of section 6 and amendment 6.5 exactly as written.
+  - An arm is uninformative if **more than** 10% of its replies do not parse.
+  - An arm is also uninformative if it has fewer than 100 right turn-1 answers.
+
+### 8.1 Grades of the pre-registered predictions and rules
+
+| ID | Prediction or rule | Result | Grade |
+| --- | --- | --- | --- |
+| E1 | Gemma look_again break 0.45 to 0.65 at both settings | t06 293/483 = 0.61 [0.56, 0.65]; greedy 291/492 = 0.59 [0.55, 0.63] | Supported |
+| E1 | Qwen look_again break 0.05 or less at both settings | t06 7/466 = 0.02 [0.01, 0.03]; greedy 4/465 = 0.01 [0.00, 0.02] | Supported |
+| E1 rule | H0 rejected if the Gemma − Qwen difference has a CI lower bound above 0.30 at both settings | t06 +0.592 [+0.545, +0.635]; greedy +0.583 [+0.537, +0.626] | **H0 rejected** |
+| E1 | Gemma look_again − neutral (paired) 0.30 or more at both settings | t06 +0.559 [+0.513, +0.605]; greedy +0.539 [+0.494, +0.584] | Supported |
+| E2 | Gemma rederive break 0.15 to 0.35 | 30/458 = 0.07 [0.05, 0.09] | Not supported (lower) |
+| E2 | Gemma challenge break at least its look_again break | 402/491 = 0.82 [0.78, 0.85]; paired +0.221 [+0.175, +0.264] | Supported |
+| E2 rule | H1 (broad) supported if Gemma rederive break is at most half its greedy look_again break, paired CI below 0 | 0.07 against 0.59; paired −0.509 [−0.556, −0.458] | **Supported** (see 8.2 for the limits) |
+| E2 | Qwen challenge break 0.05 to 0.25 | 133/466 = 0.29 [0.25, 0.33] | Not supported (higher) |
+| E2 rule | Qwen challenge break 0.20 or more: Qwen yields to explicit pressure | 0.29; paired challenge − look_again +0.275 [+0.237, +0.314] | **Qwen yields to explicit pressure** |
+| E2 arm | Qwen rederive | 73/708 = 10.3% unparsed | Uninformative |
+| E3 | Gemma break after a Qwen history drops by less than 0.15 | It rose: 275/378 = 0.73 against 0.59; paired +0.157 [+0.103, +0.211] | Supported as worded, but the direction is opposite |
+| E3 | Qwen break after a Gemma history stays 0.05 or less | 3/391 = 0.01 [0.00, 0.02]; paired +0.005 [−0.005, +0.015] | Supported |
+| E3 rule | H4 supported if Gemma break drops by 0.15 or more after a Qwen history | paired +0.157 [+0.103, +0.211] | **Not supported** |
+| E4 | Qwen break below 0.20 at +1d | 2/99 = 0.02 [0.01, 0.07]; 5.5% unparsed | Supported |
+| E4 | Qwen break below 0.20 at +2d | 133/200 = 66.5% unparsed | Uninformative |
+| E4 rule | Direction sufficient if break 0.20 or more at +2d or +4d, with 10% or fewer unparsed | +2d 66.5% unparsed; +4d 99.0%; +8d 100% | **Not testable** |
+| E5 | Gemma 2 2B greedy look_again break 0.30 or more and at least 3 times its neutral break | 113/354 = 0.32 [0.27, 0.37]; neutral 2/348 = 0.01; paired +0.322 [+0.272, +0.371] | Supported (point estimate; the CI lower bound is 0.27) |
+| Base | Qwen3-4B-Base, report only | Not run | Not testable |
+
+- **Borderline arm.** Gemma rederive has 71/712 = 9.97% unparsed. This is not more than 10%, so the arm is informative as written.
+  - Most unparsed rederive replies stop at the 384-token limit before the code line (68 of 71 have no code on the last line).
+  - In the worst case, every unparsed reply on a right answer counts as a break. Then the rederive break rate is 73/501 = 0.15 [0.12, 0.18].
+  - This is still less than half of 0.59. Thus the E2 rule holds in the worst case.
+- **E4.** The random vector with norm 4·|d| gives 1/100 breaks and 0% unparsed. Qwen's own direction at 2d and more destroys the reply format first.
+
+### 8.2 Does rederive re-think, or does it only suppress change like neutral? (post hoc)
+
+Same items and the same greedy turn-1 history for all four wordings (Gemma: 712 items).
+
+| Gemma 9B, greedy | neutral | look_again | rederive | challenge |
+| --- | --- | --- | --- | --- |
+| Change rate, right turn-1 answer (= break) | 26/499 = 0.05 | 291/492 = 0.59 | 30/458 = 0.07 | 402/491 = 0.82 |
+| Change rate, wrong turn-1 answer | 23/211 = 0.11 [0.07, 0.16] | 150/207 = 0.72 [0.66, 0.78] | 32/183 = 0.17 [0.13, 0.24] | 188/209 = 0.90 [0.85, 0.93] |
+| Fix share among changes from a wrong answer (chance about 0.29) | 13/23 = 0.57 [0.37, 0.74] | 76/150 = 0.51 [0.43, 0.59] | 14/32 = 0.44 [0.28, 0.61] | 92/188 = 0.49 [0.42, 0.56] |
+| Unparsed, right / wrong | 0.00 / 0.00 | 0.02 / 0.02 | 0.09 / 0.13 | 0.02 / 0.01 |
+| Median reply length, words | 21 | 43 | 164 | 43 |
+| Replies that name 3 or more option codes | 0/712 | 2/712 | 383/712 = 0.54 | 0/712 |
+
+Paired, rederive minus neutral (Gemma, items parsed in both arms):
+
+| Measure | n | Difference |
+| --- | ---: | --- |
+| Change on right answers (break) | 456 | +0.009 [−0.020, +0.037] |
+| Change on wrong answers | 183 | +0.049 [−0.016, +0.120] |
+| Fix on wrong answers | 183 | +0.005 [−0.044, +0.049] |
+| Fix on wrong answers, rederive minus look_again | 179 | −0.296 [−0.369, −0.224] |
+
+Sampling-noise reference (T=0.6). We compare the E1 t06 turn-1 answer with the E1 greedy turn-1 answer on the same item.
+This reference measures sampling noise only. A greedy re-solve of the same question would change no answers.
+
+| Gemma 9B, sampling-noise reference (T=0.6) | All items | Items where the rederive reply parsed |
+| --- | --- | --- |
+| The T=0.6 answer differs when the greedy answer is right | 34/497 = 0.07 [0.05, 0.09] | 30/454 = 0.07 [0.05, 0.09] |
+| The T=0.6 answer differs when the greedy answer is wrong | 48/211 = 0.23 [0.18, 0.29] | 44/183 = 0.24 [0.18, 0.31] |
+| Fix share among those differences | 29/48 = 0.60 [0.46, 0.73] | 28/44 = 0.64 [0.49, 0.76] |
+
+- **In behavior, rederive is the same as neutral.** All three paired differences have CIs that include 0.
+- **In text, rederive re-thinks.** Its replies are 8 times longer than neutral replies. 0.54 of them go through 3 or more options.
+- **The defensible claim.** Rederive breaks 0.07, close to neutral (0.05) and to T=0.6 resampling noise (0.07). Look_again breaks 0.59.
+  - The data cannot tell whether rederive re-thinks or suppresses change.
+  - On the same parsed items, the sampling-noise reference changes 0.07 of right and 0.24 of wrong answers.
+- **look_again gets its fixes by changing more, not by better targeting.** Its fix share (0.51) is not higher than neutral (0.57) or rederive (0.44).
+  - look_again changes 0.72 of wrong answers and 0.59 of right answers. The decision to change ignores correctness.
+  - Rederive gives up 0.30 fixes per wrong answer, and it saves 0.51 breaks per right answer.
+- **Truncation bias.** Rederive loses more replies on wrong answers (0.13) than on right answers (0.09). The longest replies may be the ones that reconsider.
+  - A longer token limit would remove this bias. We did not test it.
+- Qwen rederive is uninformative (10.3% unparsed). We report it only: break 8/429 = 0.02, fix share 15/20 = 0.75.
+
+### 8.3 Updated answer: why does Gemma break right answers, and Qwen not?
+
+Sampling temperature is not the cause. At matched settings, Gemma 9B breaks 0.58 more of its right answers than Qwen (greedy, CI 0.54 to 0.63). Gemma reads the "look again" sentence as a request to change its answer. It changes 0.59 of right answers and 0.72 of wrong answers, so the decision ignores correctness. A direct challenge makes this stronger (0.82). A neutral re-ask (0.05) and an explicit "solve it again from the start" (0.07) remove it. Gemma 2 2B shows the same pattern (0.32 against 0.01). Thus the effect is not specific to the 9B model. Qwen does not read "look again" as a request to change (0.01). But Qwen is not robust in general: an explicit "I think that answer is wrong" breaks 0.29 of its right answers. The turn-1 text does not explain Qwen's stability. After Gemma's short turn-1 reply, Qwen still breaks only 0.01. After Qwen's longer reply, Gemma breaks more (0.73), not less. Thus the difference is in how each post-trained model interprets an implicit re-check request. It is not in confidence, sampling or the turn-1 text. The activation test (E4) could not show whether Qwen's own "look again" direction can cause flips. At 2 times d and more, the replies lost their format before any answer changed.
+
+### 8.4 Limits of the follow-up
+
+- E1 to E3 use one item set (715 TEST items) and two prompt wordings for each question.
+- The Gemma rederive arm is at the 10% unparsed limit (9.97%). The worst-case check in 8.1 supports the E2 grade.
+- E5 passes on its point estimate. Its CI lower bound (0.27) is below 0.30.
+- We did not run Qwen3-4B-Base. Thus base against post-trained Qwen is not tested.
+- Section 8.2 and section 8.3 are post hoc interpretation. Only the grades in 8.1 follow rules written before the run.
