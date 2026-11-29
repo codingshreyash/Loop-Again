@@ -4,6 +4,10 @@ This page lists every document in `docs/`, one line each. Start with "Current / 
 
 ## Current / core
 
+- [`takeaways.md`](takeaways.md): start here. The short version of all findings: why "look again" does not make a model look again.
+- [`gemma_vs_qwen.md`](gemma_vs_qwen.md): why Gemma 2 breaks under "look again" and Qwen3 does not. Temperature, wording and history-swap tests.
+- [`loop_prereg.md`](loop_prereg.md): the looped-transformer test, pre-registered (run in progress).
+- [`breadth_prereg.md`](breadth_prereg.md): the multi-model study, pre-registered (on hold).
 - [`second_look.md`](second_look.md): the main study. Does a "look again" re-ask fix a wrong answer or break a right answer? Design, results and cautions.
 - [`real_world_check.md`](real_world_check.md): the second-look tests on 1,200 public questions (MedQA, CommonsenseQA). It also covers 60 advice items with AI labels.
 - [`interp_results.md`](interp_results.md): interpretability results for Gemma 2 9B, with partial checks on Llama 3.1 8B and Mistral 7B. Topic: late-layer attention (layers 24 to 36) and the breaks and fixes.
