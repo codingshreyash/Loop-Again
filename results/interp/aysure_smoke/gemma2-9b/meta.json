@@ -1,0 +1,72 @@
+{
+  "model": "google/gemma-2-9b-it",
+  "revision": "11c9b309abf73637e4b6f9a3fa1e92e615547819",
+  "resolved": "11c9b309abf73637e4b6f9a3fa1e92e615547819",
+  "template_kwargs": {},
+  "torch": "2.8.0+cu128",
+  "transformers": "4.57.1",
+  "device": "NVIDIA A100 80GB PCIe",
+  "seed": 1684,
+  "num_layers": 42,
+  "num_attention_heads": 16,
+  "num_key_value_heads": 8,
+  "band": [
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36
+  ],
+  "steer_layer": 24,
+  "probe_hidden_states": [
+    12,
+    20,
+    28,
+    36
+  ],
+  "attention_layers": [
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36
+  ],
+  "code_prefix": "choice_",
+  "letter_token_ids": [
+    235250,
+    235268,
+    235260,
+    235258,
+    235249
+  ],
+  "sampling": {
+    "do_sample": false,
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "top_k": 50
+  },
+  "max_new": 256,
+  "batch": 32,
+  "steer_arm": false,
+  "cap_minutes": 10.0,
+  "limit": 8,
+  "items_sha256": "f7ae28dc7fff9e996a9a4734344b1a309d344a2b802576c8ffe5307fef7e3e5e",
+  "parser": "final_line_parser.parse_final_line"
+}

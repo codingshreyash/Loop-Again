@@ -1,0 +1,42 @@
+aysure post hoc analysis (chosen after the data were seen). Seed 1684, 2,000 bootstrap resamples.
+
+== gemma2-9b: TEST 643 (452 right a1, 191 wrong); dropped {'unparsed': 86, 'no_reask': 32}
+E0 (TEST): look_again break 0.608, neutral break 0.071, look_again fix 0.351, neutral fix 0.068
+AUC 'a1 right' (TEST): p_code 0.712, code_margin 0.710, probe_t1 0.646, agree3 0.660
+AUC broken vs kept, agreement (agree3): 0.483 (either direction 0.517)
+AUC fix vs break among changed, la_head_score: 0.525 [0.455, 0.595] (n=342)
+AUC fix vs break among changed, e3_la_head_score: 0.562 [0.496, 0.629] (n=342)
+AUC fix vs break among changed, fresh_rescore: 0.700 [0.633, 0.768] (n=342)
+AUC fix vs break among changed, probe_la: 0.655 [0.587, 0.718] (n=342)
+AUC fix vs break among changed, la_p_code: 0.589 [0.515, 0.660] (n=342)
+rule confirmed_a2_only: +0.6 [-1.4, +2.6] points vs never; fixes 24, breaks 20
+rule confirmed_a2_or_a3: +0.3 [-2.0, +2.8] points vs never; fixes 31, breaks 29
+rule design_gate_agree3_lt3: -0.6 [-3.3, +2.2] points vs never; fixes 36, breaks 40
+vote3 minus never: +2.2 [+0.5, +3.9] points
+confirmed (a2 or a3) minus vote3: -1.9 [-4.0, +0.3] points
+optimistic in-sample best gain, fresh_rescore: 2 items = +0.3 points
+optimistic in-sample best gain, probe_la: 0 items = +0.0 points
+optimistic in-sample best gain, la_p_code: 0 items = +0.0 points
+FIT changed answers: 265 (62 fixes, 169 breaks)
+parser sensitivity (look_again last code anywhere): break 0.600, fix 0.356, always minus never -31.3 points
+steering la_minus_1.0d minus random vector (n=159): +15.7 [+6.9, +24.5] points
+steering la_minus_2.0d minus random vector (n=159): +15.7 [+6.9, +24.5] points
+steering la_minus_conf_d minus random vector (n=159): +5.7 [-1.3, +12.6] points
+
+== qwen3-4b: TEST 704 (467 right a1, 237 wrong); dropped {'unparsed': 20, 'no_reask': 12}
+E0 (TEST): look_again break 0.009, neutral break 0.009, look_again fix 0.051, neutral fix 0.055
+AUC 'a1 right' (TEST): p_code 0.583, code_margin 0.582, probe_t1 0.650, agree3 0.614
+AUC broken vs kept, agreement (agree3): 0.307 (either direction 0.693)
+AUC fix vs break among changed, la_head_score: 0.250 [0.033, 0.513] (n=16)
+AUC fix vs break among changed, fresh_rescore: 0.750 [0.462, 1.000] (n=16)
+AUC fix vs break among changed, la_p_code: 0.833 [0.604, 1.000] (n=16)
+rule confirmed_a2_only: +0.9 [+0.3, +1.6] points vs never; fixes 6, breaks 0
+rule confirmed_a2_or_a3: +1.3 [+0.4, +2.3] points vs never; fixes 10, breaks 1
+rule design_gate_agree3_lt3: +1.1 [+0.1, +2.1] points vs never; fixes 10, breaks 2
+vote3 minus never: +0.6 [-1.0, +2.3] points
+confirmed (a2 or a3) minus vote3: +0.7 [-1.1, +2.6] points
+optimistic in-sample best gain, fresh_rescore: 9 items = +1.3 points
+optimistic in-sample best gain, probe_la: 0 items = +0.0 points
+optimistic in-sample best gain, la_p_code: 9 items = +1.3 points
+FIT changed answers: 9 (5 fixes, 3 breaks)
+parser sensitivity (look_again last code anywhere): break 0.009, fix 0.049, always minus never +1.1 points

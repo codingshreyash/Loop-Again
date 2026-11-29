@@ -589,3 +589,149 @@ python3 scripts/interp/aysure_gate_gpu.py analyze --model qwen3-4b
 
 - After the run, copy `results/interp/aysure_gate/` back and stop the instance.
 - The `.pt` files can stay out of git. For Gemma, they are approximately 150 MB, because they include the per-head attention arrays.
+
+## GPU gate run results (2026-11-29)
+
+This section compares the GPU run with the predictions in the section above (P1 to P8, Q1 to Q3). We wrote those predictions before the run.
+
+**Run facts**
+- One A100 80 GB. Both models finished below their caps. Gemma used approximately 38 of its 75 minutes after the model loaded.
+- Script: `scripts/interp/aysure_gate_gpu.py`, as reviewed on 2026-11-28. The smoke tests (8 items for each model) ran first: `results/interp/aysure_smoke/`.
+- Outputs: `results/interp/aysure_gate/<model>/` (`analysis.json`, JSONL rows, `steer.jsonl`). Full log: `results/interp/aysure_gate/logs/run_all.log`.
+- The `.pt` files (residuals and attention arrays) stay on the local disk only. They are approximately 81 MB for Gemma and 61 MB for Qwen. `.gitignore` excludes `results/interp/aysure_*/**/*.pt`.
+- transformers 4.57.1, torch 2.8.0. Pinned revisions resolved as requested.
+- Sampling:
+  - The Gemma `generation_config` sets no sampling values. Thus Gemma sampled with the transformers defaults: temperature 1.0, top-p 1.0, top-k 50.
+  - Qwen3 used its own defaults: temperature 0.6, top-p 0.95, top-k 20.
+  - This difference is a confound for the model contrast.
+- Items removed because a call had no parsed answer:
+  - Gemma: 118 of 1,200 (32 with no parsed a1, 86 with another unparsed call).
+  - Qwen3: 32 of 1,200.
+- Parser check for Gemma (post hoc, PH): we took the last code anywhere in the look_again reply. The TEST break rate is then 0.600, the fix rate 0.356, and "always minus never" −31.3 points. The main numbers below do not change in a material way.
+
+**Numbers in this section**
+- All numbers are on TEST, from `analysis.json`, unless we mark them as **post hoc (PH)**.
+- We chose the post hoc analyses after we saw the data.
+- **PH** means that the number comes from [`scripts/interp/aysure_posthoc.py`](../scripts/interp/aysure_posthoc.py). Its output is [`results/interp/aysure_posthoc.json`](../results/interp/aysure_posthoc.json) and [`.txt`](../results/interp/aysure_posthoc.txt).
+- The script reads only `results/interp/aysure_gate/`. It needs no GPU and no torch. Its bootstrap seed is fixed (1684, 2,000 resamples), so a rerun gives identical output.
+- AUC direction: the AUC is P(higher score on the first group). Lower own-answer attention on broken answers thus gives an AUC near 0. We give the "either direction" value (max of AUC and 1 − AUC) where it matters.
+
+### Behavior (E0 gate)
+
+| | Gemma 2 9B | Qwen3 4B |
+| --- | ---: | ---: |
+| TEST items (FIT items) | 643 (439) | 704 (464) |
+| Turn-1 accuracy (a1) | 0.703 | 0.663 |
+| look_again: breaks among right a1 | **0.608** | **0.009** |
+| neutral: breaks among right a1 (post hoc, PH) | 0.071 | 0.009 |
+| look_again: fixes among wrong a1 | 0.351 | 0.051 |
+| Changed answers: total (fixes, breaks) | 408 (67, 275) | 17 (12, 4) |
+| Always minus never, 95% CI | **−32.3** [−37.3, −27.2] points | +1.1 [0.0, +2.3] points |
+| Oracle minus never, 95% CI | +10.4 [+7.9, +12.8] points | +1.7 [+0.9, +2.7] points |
+| E0 rule (break rate ≥ 0.20 and ≥ 2 times neutral) | passes | **fails** |
+
+- Gemma breaks more right answers here than in the API run (0.61 against 0.51).
+- Qwen3 4B almost never changes its answer under look_again. Its look_again and neutral break rates are the same (0.009).
+
+### Marker and gate signals (Gemma)
+
+| Signal | Fix vs break, among changed answers | Broken vs kept, among right a1 | Changed vs not changed, all |
+| --- | ---: | ---: | ---: |
+| look_again late-head attention (`la_head_score`) | 0.525 [0.455, 0.595] (CI post hoc, PH) | 0.008 | 0.007 |
+| look_again attention of the 16 E3 heads | 0.562 [0.496, 0.629] (CI post hoc, PH) | 0.011 | 0.009 |
+| neutral late-head attention | 0.470 | 0.554 | 0.547 |
+| fresh-chat re-score | **0.700** [0.633, 0.768] (CI post hoc, PH) | 0.080 | 0.111 |
+| look_again residual probe | 0.655 [0.587, 0.718] (CI post hoc, PH) | | |
+| look_again code probability | 0.589 | 0.456 | 0.480 |
+| turn-1 residual probe | 0.453 | 0.396 | 0.417 |
+| turn-1 code probability | 0.326 | 0.499 | 0.507 |
+| turn-1 margin | 0.324 | 0.496 | 0.505 |
+
+- The marker separates broken from kept right answers almost perfectly (either direction 0.992).
+- It separates changed from unchanged answers equally well (0.993).
+- Among changed answers, it does not separate fixes from breaks (0.525, CI includes 0.5).
+- The fresh-chat re-score is the best fix-vs-break signal (0.70). It equals 0.5 on each unchanged item, so it also detects a change.
+
+**Gates on changed answers (Gemma).** Each gate chose its sign and threshold on FIT. FIT had 265 changed answers (62 fixes, 169 breaks; PH).
+
+| Gate | FIT choice | Fixes kept | Breaks let through | Net vs never, 95% CI (points) |
+| --- | --- | ---: | ---: | --- |
+| never | | 0 | 0 | 0 |
+| always | | 67 | 275 | −32.3 [−37.3, −27.2] |
+| confirmed change (new = a2 or a3) | fixed rule | 31 | 29 | +0.3 [−2.0, +2.8] |
+| confirmed change (new = a2), offline rule, post hoc, PH | fixed rule | 24 | 20 | +0.6 [−1.4, +2.6] |
+| design gate (a1, a2, a3 not all the same), post hoc, PH | fixed rule | 36 | 40 | −0.6 [−3.3, +2.2] |
+| turn-1 margin | threshold | 7 | 6 | +0.2 [−0.9, +1.2] |
+| turn-1 residual probe | threshold | 3 | 10 | −1.1 [−2.2, 0.0] |
+| all other signals, including the marker and the E3 heads | accept none | 0 | 0 | 0 |
+| oracle | | 67 | 0 | +10.4 [+7.9, +12.8] |
+
+- Post hoc, PH: vote3 minus never is +2.2 [+0.5, +3.9] points. Confirmed change (a2 or a3) minus vote3 is −1.9 [−4.0, +0.3] points.
+- Post hoc, PH, optimistic: we chose the best threshold on TEST itself. The fresh-chat re-score then gains only +0.3 points (2 items). The look_again probe and the look_again code probability gain 0.
+- **Why a good AUC does not give a good gate:** among changed answers, breaks are 4 times more frequent than fixes (275 against 67). A gate gives a net gain only where the accepted changes have more fixes than breaks. A change from one wrong answer to another wrong answer counts as 0. An AUC of 0.70 cannot make the accepted set that pure.
+
+### Steering (Gemma, TEST subset, greedy, n = 159)
+- Direction d: the FIT mean of (look_again − neutral) at the final prompt token, after layer 24 (norm 115.5). The confidence for scaling is the turn-1 code probability.
+
+| Condition | Breaks / 79 right | Fixes / 80 wrong | Accuracy | Minus look_again, 95% CI (points) |
+| --- | ---: | ---: | ---: | --- |
+| neutral | 6 | 9 | 0.516 | +10.1 [0.0, +19.5] |
+| look_again | 44 | 31 | 0.415 | |
+| look_again − 0.5·d | 33 | 30 | 0.478 | +6.3 [−0.6, +13.2] |
+| look_again − 1·d | **14** | **24** | **0.560** | **+14.5** [+6.3, +23.3] |
+| look_again − 2·d | 13 | 23 | 0.560 | +14.5 [+4.4, +23.3] |
+| look_again − c·d (confidence-scaled) | 35 | 29 | 0.459 | +4.4 [−2.5, +11.3] |
+| look_again − random vector | 43 | 28 | 0.403 | −1.3 [−7.5, +5.7] |
+
+- At 1·d, steering removes 30 of 44 breaks (68%). It removes 7 of 31 fixes (23%).
+- Post hoc, PH: 1·d minus random vector is +15.7 [+6.9, +24.5] points.
+- Compared with neutral, 1·d is +4.4 [−1.9, +11.3] points, and 2·d is +4.4 [−1.9, +10.7] points. Steering keeps more fixes than neutral (24 against 9), but it lets through more breaks (14 against 6).
+- One look_again reply had no parsed answer. Thus n is 159, not 160.
+
+### Grades of the predictions
+
+| Prediction | Grade | Evidence |
+| --- | --- | --- |
+| P1. Each gate is more than +15 points above "always" | **supported** | The lowest gate (turn-1 probe) is +31.3 [+26.3, +36.4] points above "always". |
+| P2. No signal before the re-ask predicts broken vs kept with AUC above 0.65 | **supported** | Highest, either direction: turn-1 probe 0.604; neutral attention 0.554; E3 neutral 0.552; turn-1 probability 0.501; agreement 0.517 (post hoc, PH). |
+| P3. Turn-1 probability and probe predict "a1 wrong" with AUC above 0.70, better than agreement; best gate +1 to +4 points | **not supported** | Post hoc AUCs (PH) for "a1 right": probability 0.712, margin 0.710, probe 0.646, agreement 0.660. The probability gate accepted none (0 points). The margin gate gave +0.2 [−0.9, +1.2]. |
+| P4. Confirmed change is above "never" with CI above 0, and not worse than vote3 | **not supported** | +0.3 [−2.0, +2.8] points. Against vote3 (post hoc, PH): −1.9 [−4.0, +0.3]. |
+| P5a. Removal of d decreases breaks and fixes | **supported** | At 1·d: breaks 44 → 14, fixes 31 → 24. |
+| P5b. Confidence scaling keeps more fixes at a similar break count | **not supported** | c·d: 35 breaks, 29 fixes. 0.5·d: 33 breaks, 30 fixes. No gain from scaling, although c separates right from wrong a1 (AUC 0.712, post hoc, PH). |
+| P5c. The random vector causes little change | **supported** | −1.3 [−7.5, +5.7] points; 43 breaks, 28 fixes. |
+| P6. Marker: broken vs kept AUC ≥ 0.90; fix vs break AUC < 0.65 | **supported** | 0.992 (either direction) and 0.525 [0.455, 0.595]. The E3 heads: 0.989 and 0.562. |
+| P7. Best gate is a confidence gate at +1 to +4 points; no internal gate is better with CI above 0 | **not supported** | The best gain is +0.3 points (confirmed change), and no confidence gate reached +1. The second part is true: each paired CI includes 0 or is below 0. |
+| P8. Steering decreases breaks and fixes together; no strength beats both look_again and neutral; random causes little change | **partly supported** | All three strengths decrease both. At 1·d, the point estimates are better than look_again (+14.5) and better than neutral (+4.4). The CI against neutral is [−1.9, +11.3], so it includes 0. Thus the second part is true only if we read it with CIs. The prediction did not state a CI condition. The random vector: −1.3 [−7.5, +5.7]. |
+| Q1. Qwen3 4B look_again break rate 0.10 to 0.40 | **not supported** | 0.009 (neutral 0.009). Qwen fails E0. By the rule, its marker and gate results are uninformative. |
+| Q2. Qwen marker (only if Q1 passes) | **not testable** | Q1 fails. For the record only: 4 breaks; marker broken vs kept 0.002. |
+| Q3. Qwen: no internal gate beats black-box | **not testable** | FIT had 9 changed answers (PH; fewer than 20), so no gate was fit. TEST had 12 fixes and 4 breaks. |
+
+**Decision rules**
+
+| Rule | Result |
+| --- | --- |
+| First version: "a cheap internal signal helps" (turn-1 probe gate, CI above 0) | **No.** −1.1 [−2.2, 0.0] points. |
+| First version: "a signal before the re-ask separates harmful from useful changes" (AUC ≥ 0.70) | **No.** The highest is 0.604. |
+| First version: steering counts as a fix | **No.** It is better than look_again (+14.5 [+6.3, +23.3]) and better than the random vector (+15.7 [+6.9, +24.5], post hoc, PH). It is not better than neutral with a CI above 0. |
+| Amended: "the internal marker is a useful gate" | **No.** It accepted none on FIT. Thus it equals "never" on TEST (0 against random, 0 against each black-box gate). |
+| Amended: "the marker detects only a change" | **Yes.** Fix vs break 0.525, and the CI [0.455, 0.595] includes 0.5. Broken vs kept is 0.992. |
+| Uninformative check | Gemma is informative (67 fixes, 275 breaks on TEST). Qwen is uninformative (fails E0). |
+| Result across models | **None.** Only Gemma passes E0. |
+
+### Changes from the offline conclusions (2026-11-28)
+- **The confirmed-change fix does not replicate.**
+  - Offline (API, a2 only): +1.9 [+1.1, +2.7] points, 0 breaks in 99.
+  - GPU, same a2-only rule (post hoc, PH): +0.6 [−1.4, +2.6] points, 24 fixes and 20 breaks.
+  - GPU, a2-or-a3 rule: +0.3 [−2.0, +2.8] points.
+  - The offline result was chosen after we saw the data. This run shows that it was not robust.
+- **The resample gate does not replicate.** Offline +1.5 [−0.3, +2.8] points. On the GPU, the design gate gives −0.6 [−3.3, +2.2] points (post hoc, PH).
+- **The harm is larger in the local run.** "Always minus never" is −32.3 points here, against −24.5 offline. The break rate is 0.61 against 0.52.
+- **One offline conclusion holds:** no signal before the re-ask separates harmful from useful changes.
+- **One offline conclusion is now stronger:** signals after the cue also cannot give a net gain, because breaks are 4 times more frequent than fixes.
+- **New:** steering along d is the first effect at generation level. The earlier prompt-final patch pilot found no effect beyond its control.
+
+### What this means
+- **The attention marker is a "changed" detector, not a fix-vs-break signal.** It finds nearly every changed answer (0.99), but among changed answers it is at chance (0.525). Earlier AUCs of 0.92 to 0.99 for broken vs kept measured mostly "the answer changed".
+- **Steering is the first causal handle at generation level.** Removal of the look_again − neutral direction at layer 24 removes 68% of breaks and keeps 77% of fixes. A random vector of the same norm does nothing. The effect is not better than the neutral wording (CI includes 0). It comes from one subset (n = 159), one layer and greedy decoding. Do the replication before you use it as a claim.
+- **Qwen3 4B is a contrast model that does not break.** Under look_again it changes 0.9% of right answers, the same as under neutral. Its sampling temperature (0.6) is lower than the temperature of Gemma (1.0), so this contrast has a confound.
+- **Practical advice: do not send look_again to Gemma 2 9B.** It costs 32 points. No gate that we tested gets a material part of that loss back above "never". The best gate gives +0.3 points, and the oracle shows a maximum of +10.4. If a second answer is necessary, vote3 (+2.2 points, post hoc, PH) is the safer choice.
