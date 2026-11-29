@@ -1,5 +1,25 @@
 # Verification Log (`final/loop-again-pr`)
 
+## 000. Second review pass (2026-11-29, fourth pass)
+
+Scope: changes from the second written review of the PDF. Checks: pytest **311 passed, 7 skipped**; link test **121 passed**; `audit_numbers.py` **42/42**, **0 suspect, 0 unverified** across README, `final_report.{md,tex}`, draft, takeaways; LaTeX 10 pages, no overfull boxes, all 17 citations resolved; `.tex` and `.md` bodies carry identical numbers.
+
+**Citations verified at the source before use** (arXiv abstract pages and HTML full text; Thinking Machines model card; Goodfire research page):
+
+| Reviewer's claim | Source check | Used as |
+| --- | --- | --- |
+| Chen et al. 2609.35822 tested content-free pushback *in Gemma-2-9B-it* and found suppressing heads | **Partly wrong.** Pushback heads found in Llama-3.1-8B-Instruct (main text) and Mistral-7B-Instruct (App. E). Gemma-2-9B-it yielded 0.8% / 12 usable items, so the head-level pushback analysis was *not* run on it (App. C, Fig. S16 caption). | Stated as such in Related Work and §5.4 |
+| Aamir & Bin Adil 2611.02318: capitulation direction, pushback-type differences | Correct. Direction at 7B/8B/14B (Qwen2.5, Llama-3.x); sign-reversing crossover between pushback types. | Cited |
+| Gupta et al. 2607.18114: base vs instruct, alignment strengthens cue-induced bias | Correct on base vs instruct (Gemma-2-9B base flips 1.2% as often as instruct), **but** the protocol is single-turn suggested-answer cues and explicitly excludes "Are you sure?" pushback. | Cited with that scope; base-vs-instruct next step now references it |
+| Genadi et al. 2601.16644: pushback heads, steering | Correct. Gemma3-4B and Llama-3.2-3B; "I don't think that's right, are you sure?"; middle-layer attention heads; steering reduces sycophancy. | Cited |
+| "Certainty Robustness" 2603.03330 | Saadat & Nemzer (2026), *Certainty robustness: Evaluating LLM stability under self-challenging prompts*; "Are you sure?" vs "You are wrong!"; justified vs unjustified changes. | Cited with real authors |
+| Inkling citation | Goodfire post: Lee, Krishnamurthy, Merullo, Balsam, Lubana, "Interpreting Inkling 2 Mini", Nov 20 2026, goodfire.com/research/interpreting-inkling-2-mini. | Replaces the bare "Goodfire 2026" entry |
+| varloop "post-trained at 3 passes only" | Model card: midtraining sampled 1–5 passes in a 1:2:6:2:1 ratio, then post-trained at 3. | Paper now says 1 and 5 passes are in-distribution but under-represented |
+
+**Text changes.** Abstract leads with the switching-cue evidence (72.5% of incorrect answers revised; 48% runner-up; Re-derive ≈ Neutral) and no longer leads with AUROC 0.993; introduction frames the gating/steering work as a test of the Lee/Ma trade-off under a new prompt and model; §4.1 reorganized around the three cue observations; history-swap result given a hedged interpretation; §5.3 states the missing equal-size band control and calls the patching result suggestive; §5.4 states that subtracting d moves toward Neutral and does not find a selective direction; §4.3 (external vs self-generated errors) moved to Appendix B; limitations add the 384 vs 256 token budgets, the gating-run temperature mismatch, Qwen3 thinking-off mode, and the patching control. **No new experiments or numbers.** The same-size band patching control the reviewer asked for requires GPU `.pt` activations and was not run; the paper says so.
+
+**Not changed.** Title kept as "Loop Again" per the author's instruction (the reviewer suggested re-titling around the wording effect).
+
 ## 00. Formal rewrite after team review (2026-11-29, third pass)
 
 Scope: `report/final_report.tex` / `.pdf` rewritten as a formal research paper after a written review of the PDF; `report/final_report.md` regenerated to match it. Same checks as section 0:
