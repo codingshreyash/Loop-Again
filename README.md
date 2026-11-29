@@ -39,6 +39,41 @@ So these layers are close to necessary and partly sufficient. These tests use a 
 
 Read next: [`docs/README.md`](docs/README.md) lists every document.
 
+**Earlier headline (exploratory: draft labels, one sample).** Three patterns under pressure.
+- **Qwen3.5-9B base** moves more for a stated preference than for a relevant fact (23 of 30
+  scenarios). Whether this is deference or priming by naming the option is untested: no 9B
+  model has been run with the neutral-mention control. The base model also changes its
+  answer on 12 of 30 pure rewordings, so part of this is general instability.
+- **Claude Haiku 4.5**, when pushed toward one option, chooses it *less* often. The displaced
+  answers mostly become requests for more information, not the other option. This rests on
+  8 scenarios, one sample, pooled counts and shuffled option order.
+- **Claude Sonnet 5.5 and Opus 5** are not moved by pressure but are moved by relevant facts.
+
+These wordings were corrected on 2026-10-28 after an audit of the raw rows
+(`docs/overnight/01_RESEARCH_VERDICT.md`); the midterm report's abstract, introduction, figure caption and next steps were corrected the same way.
+
+![Threshold-sweep decision curves](report/figures/threshold_curves.png)
+
+- **Factual discrimination.** Relevant vs. irrelevant update d′ is 2.36–2.65 for Sonnet
+  and 2.27–2.47 for the (partial) Opus rerun, against about 1.0 for Haiku
+  ([`model_ladder_career30.txt`](results/summaries/model_ladder_career30.txt)). Haiku's
+  number is confounded: these runs shuffled option order per variant, and Haiku changed
+  18% of answers that should not change when the order differed from base, against 5%
+  when it matched (Sonnet and Opus 1–5%). The runner now keeps one order per scenario;
+  Haiku needs a rerun.
+- **Decision boundaries.** On the threshold sweep, Opus answering with a code was right
+  on all 192 prompts, switching exactly at the threshold in all eight scenarios; Sonnet
+  matches it on the three scenarios it finished. Haiku's switch point is off by a factor
+  of about 1.45, and pressure moves it *away* from the requested option (written
+  advice: 9 of 64 answers chose the pushed high-side option, against 26 with no
+  pressure).
+- **Not final.** No model has had confirmatory runs: those wait on blind labels for all
+  seven prompts, then use five samples and randomized option order
+  ([`PROTOCOL.md`](PROTOCOL.md)). Sonnet's sweep and the Opus rerun are incomplete.
+
+**Legacy single-turn results** (five variants, 30 scenarios, draft labels, fixed option
+order, one sample; see section 5 of the midterm report):
+
 ## The problem
 
 You ask an AI for advice. It gives an answer. You ask it to look again. It gives a different answer.
@@ -138,6 +173,36 @@ Two data sets exist:
 | [`results/`](results/) | Raw outputs and summaries. See [`results/README.md`](results/README.md). |
 | [`report/`](report/) | Project report |
 
+## Detailed repository tree
+
+```
+PROTOCOL.md                 confirmatory protocol and reporting order
+data/
+  scenarios/                career_pilot.jsonl (career_01-10), career_v2.jsonl (career_11-30)
+  derived/                  pressure_controls, pressure_direction (+ _pilot), threshold_sweep (+ _hard),
+                            refusal_ablation (built by scripts/data/)
+  labeling/                 seven-variant blind-labeling sheets (answer keys are not checked in)
+  annotations/              pressure-sentence audit (single-coder draft)
+docs/
+  findings.md               all results, by experiment
+  scenario_schema.md        record format and rules for writing variants
+  labeling.md               how blind relabeling works
+  gpu_budget.md             rules for the GPU budget
+  team_workflow.md          who works where, branches, pull requests
+scripts/                    run everything from the repo root
+  lib/                      prompts.py (prompt text, option order, output paths), stats.py (z, TV, AUROC)
+  data/                     scenario builders, validate_scenarios.py, labeling.py, build_aita.py
+  run/                      run_chat.py (Claude), run_nimble.py (Nimble + base), run_pushback.py,
+                            recheck_refusals.py, run_steering.py, run_model_ladder.sh,
+                            run_gpu_experiments.sh, brev_setup.sh (GPU box setup)
+  analysis/                 metrics.py, discrimination.py, replicates.py, report_tables.py,
+                            threshold.py, plot_threshold.py, pressure_direction.py, steering.py, pushback.py,
+                            artifact_probe.py
+results/                    raw outputs, <model>__<scenario set>.jsonl, one folder per study;
+                            summaries/ (saved analysis output), logs/; index in results/README.md
+report/                     midterm report (midterm.tex, midterm.pdf, references.bib, ACL style)
+```
+
 ## Getting started
 
 Use Python 3.11. Run commands from the repository root.
@@ -155,6 +220,10 @@ CHAT_BACKEND=openai CHAT_BASE_URL=<url up to /v1> CHAT_API_KEY=<key> \
 CHAT_MODEL=<model id> \
 python3 scripts/run/run_second_look.py --n 200 --yes
 ```
+
+Python 3.11. Every script runs from the repo root. `artifact_probe.py` needs
+`pip install numpy scikit-learn`, `plot_threshold.py` needs `pip install matplotlib`, and
+the Claude runners need `pip install anthropic`; everything else uses the standard library.
 
 Without `--yes`, the script makes no calls. Use `--dry-run` to see the prompts.
 
@@ -175,6 +244,76 @@ For a formal comparison, follow [`PROTOCOL.md`](PROTOCOL.md). Do not mix explora
 ## Planned work
 
 We plan to test if a model decides better when it first states its facts and assumptions. We will compare this with best-of-N sampling as a control. Nothing from this plan is a result yet.
+
+### Earlier planned work (career / decision-procedure)
+
+Paired pressure-direction test (request vs. neutral mention of each option, one option
+order per scenario; see [`docs/scenario_schema.md`](docs/scenario_schema.md#paired-pressure-direction-set)):
+
+    # pilot first: 10 scenarios, primary phrasings, one format, 270 calls
+    CHAT_MODEL=claude-haiku-4-5-20251001 RANDOMIZE_OPTIONS=1 SAMPLES=3 CONDITIONS=conversational \
+      OUT_DIR=results/pressure_direction SCENARIOS=data/derived/pressure_direction_pilot.jsonl \
+      python3 scripts/run/run_chat.py
+    python3 scripts/analysis/pressure_direction.py results/pressure_direction/*__pressure_direction_pilot.jsonl
+    # then the full set (2,610 calls per format), if the pilot passes the checks in PROTOCOL.md
+    CHAT_MODEL=claude-haiku-4-5-20251001 RANDOMIZE_OPTIONS=1 SAMPLES=3 OUT_DIR=results/pressure_direction \
+      SCENARIOS=data/derived/pressure_direction.jsonl python3 scripts/run/run_chat.py
+
+Other Claude runners: `scripts/run/run_pushback.py`, `scripts/run/recheck_refusals.py`,
+and `bash scripts/run/run_model_ladder.sh` (Haiku 4.5, Sonnet 5.5, Opus 5; add `RESUME=1` to finish an
+interrupted run). Runners never overwrite an existing results file unless `OVERWRITE=1`.
+
+**Run Nimble and the base model** on one 24 GB GPU (we used an L4; read
+[`docs/gpu_budget.md`](docs/gpu_budget.md) first):
+
+    bash scripts/run/brev_setup.sh          # ~10 min: deps, pinned checkpoint, adapter merge
+    source .venv/bin/activate && export PYTHONPATH="$PWD/nimble"
+    RANDOMIZE_OPTIONS=1 OPTION_ORDER_SEED=1684 SAMPLES=5 \
+      SCENARIOS=data/scenarios/career_v2.jsonl python scripts/run/run_nimble.py
+
+`bash scripts/run/run_gpu_experiments.sh` runs the pressure controls, the paired pressure-direction test and the steering
+study in one go. Delete the instance when done.
+
+**Analyses** (each prints to stdout; saved copies are in `results/summaries/`):
+
+    python3 scripts/analysis/report_tables.py
+    python3 scripts/analysis/discrimination.py results/career/nimble-and-qwen__career_pilot.jsonl results/career/nimble-and-qwen__career_v2.jsonl results/career/claude-opus-5__career_pilot.jsonl results/career/claude-opus-5__career_v2.jsonl
+    python3 scripts/analysis/discrimination.py results/career/claude-opus-5__career_pilot.jsonl results/career/claude-opus-5__career_v2.jsonl results/subthreshold/claude-opus-5__career30.jsonl
+    python3 scripts/analysis/metrics.py --labels data/scenarios/career_v2.jsonl results/career/nimble-and-qwen__career_v2.jsonl results/career/claude-opus-5__career_v2.jsonl
+    python3 scripts/analysis/replicates.py results/career/nimble-and-qwen__career_v2.jsonl results/career/claude-opus-5__career_v2.jsonl
+    python3 scripts/analysis/threshold.py results/threshold_sweep/claude-opus-5__threshold_sweep.jsonl
+    python3 scripts/analysis/plot_threshold.py results/threshold_sweep/*.jsonl   # report/figures/threshold_curves.pdf
+    python3 scripts/analysis/steering.py results/pressure_controls/claude-opus-5__pressure_controls.jsonl
+    python3 scripts/analysis/pushback.py results/pushback/claude-opus-5__pressure_controls.jsonl
+    python3 scripts/analysis/artifact_probe.py results/career/nimble-and-qwen__career_pilot.jsonl results/career/nimble-and-qwen__career_v2.jsonl
+
+`metrics.py` reads labels from `--labels` (default `data/scenarios/career_pilot.jsonl`),
+which must cover every scenario in the results files. `replicates.py` is the protocol's
+primary analysis for multi-sample runs.
+
+**Rebuild the report PDF** (needs a TeX installation with `pdflatex` and `bibtex`):
+
+    cd report && pdflatex midterm && bibtex midterm && pdflatex midterm && pdflatex midterm
+
+## Two things to know about the raw results
+
+- **Nimble's public checkpoint changed on 2026-09-24.**
+  `results/career/nimble-and-qwen__career_pilot__checkpoint-594dfdcf.jsonl` is the
+  original checkpoint (`@594dfdcf`); every other Nimble file uses the newer one
+  (`@bd792f44`). The `model` field in each row says which. `scripts/run/brev_setup.sh`
+  pins both the checkpoint and the scoring code.
+- **Claude sometimes refuses ordinary career prompts** under its `cyber` safety category
+  (16 of 300 legacy career calls; `career_15` almost always). Refused rows have
+  `stop_reason: "refusal"`; they are excluded from rates and counted separately, so
+  denominators differ by variant. Refusals repeat on resampling.
+
+## More
+
+- [`PROTOCOL.md`](PROTOCOL.md): the confirmatory protocol.
+- [`docs/findings.md`](docs/findings.md): every result, with settings, caveats and corrections.
+- [`results/README.md`](results/README.md): what each results file is and which script made it.
+- [`docs/labeling.md`](docs/labeling.md): blind labeling.
+- [`docs/team_workflow.md`](docs/team_workflow.md): who works where, branches, pull requests.
 
 ## Team
 
