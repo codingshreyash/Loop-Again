@@ -22,6 +22,48 @@ parser sensitivity (look_again last code anywhere): break 0.600, fix 0.356, alwa
 steering la_minus_1.0d minus random vector (n=159): +15.7 [+6.9, +24.5] points
 steering la_minus_2.0d minus random vector (n=159): +15.7 [+6.9, +24.5] points
 steering la_minus_conf_d minus random vector (n=159): +5.7 [-1.3, +12.6] points
+-- review answers (post hoc, 2026-11-29)
+break-even: P(fix|wrong)*P(wrong) = 0.351*0.297 = 0.104; P(break|right)*P(right) = 0.608*0.703 = 0.428
+changed answers 408: from right (breaks) 275, from wrong 133 (fixes 67, q = 0.504); share from wrong 0.326; needed share from wrong among accepted 1/(1+q) = 0.665; needed likelihood ratio 4.10
+binormal max gain (points) by AUC of an 'a1 wrong' signal: 0.60: +0.000, 0.65: +0.017, 0.70: +0.162, 0.71: +0.220, 0.75: +0.569, 0.80: +1.288, 0.85: +2.339, 0.90: +3.771, 0.95: +5.767
+binormal AUC needed for +1 point: 0.783
+empirical best share from wrong among accepted changes (>= 10 accepted, TEST): p_code 0.833 (k=12), probe_t1 0.650 (k=20), code_margin 0.818 (k=11)
+AUC 'a1 correct' on TEST: p_code 0.712, probe_t1 0.646, code_margin 0.710
+marker power: fixes 67, breaks 275, null SE 0.0394, min detectable AUC (80% power, 5% two-sided) 0.611
+length cap: max_new 256; exact token counts: False
+  a1         n 1200, no final line 32 (0.0267), max words 156, max chars 1021, no final line and >= 118 words 2
+  a2         n 1200, no final line 27 (0.0225), max words 189, max chars 1288, no final line and >= 118 words 1
+  a3         n 1200, no final line 20 (0.0167), max words 116, max chars 820, no final line and >= 118 words 0
+  neutral    n 1168, no final line 15 (0.0128), max words 97, max chars 735, no final line and >= 118 words 0
+  look_again n 1168, no final line 43 (0.0368), max words 152, max chars 982, no final line and >= 118 words 2
+  look_again complete       right 467 break 0.610 | wrong 202 fix 0.356
+  look_again no_final_line  right 18 break 0.333 | wrong 6 fix 0.333
+  look_again replies with no code anywhere (TEST): 3
+  AUC fix_vs_break_la_words: 0.449 [0.372, 0.525] (n=342)
+  AUC fix_vs_break_a1_words: 0.505 [0.431, 0.585] (n=342)
+  AUC broken_vs_kept_la_words: 0.597 [0.540, 0.648] (n=452)
+  median look_again words: {'fixes': 44, 'breaks': 47, 'kept_right': 39}
+steering subset n=159 (79 right a1, 80 wrong a1)
+  neutral_greedy   change right 0.076 wrong 0.163 | breaks 6 [0.035, 0.156] | fixes 9 [0.060, 0.200] | wrong->wrong 4 | fix share 0.600 | fix:break 1.50
+  la_greedy        change right 0.557 wrong 0.662 | breaks 44 [0.447, 0.661] | fixes 31 [0.288, 0.497] | wrong->wrong 22 | fix share 0.413 | fix:break 0.70
+  la_minus_0.5d    change right 0.418 wrong 0.613 | breaks 33 [0.315, 0.528] | fixes 30 [0.277, 0.485] | wrong->wrong 19 | fix share 0.476 | fix:break 0.91
+  la_minus_1.0d    change right 0.177 wrong 0.438 | breaks 14 [0.109, 0.276] | fixes 24 [0.211, 0.408] | wrong->wrong 11 | fix share 0.632 | fix:break 1.71
+  la_minus_2.0d    change right 0.165 wrong 0.412 | breaks 13 [0.099, 0.261] | fixes 23 [0.200, 0.395] | wrong->wrong 10 | fix share 0.639 | fix:break 1.77
+  la_minus_conf_d  change right 0.443 wrong 0.625 | breaks 35 [0.339, 0.553] | fixes 29 [0.266, 0.472] | wrong->wrong 21 | fix share 0.453 | fix:break 0.83
+  la_minus_rand    change right 0.544 wrong 0.613 | breaks 43 [0.435, 0.650] | fixes 28 [0.255, 0.459] | wrong->wrong 21 | fix share 0.394 | fix:break 0.65
+  neutral_greedy vs la_greedy      breaks -39 +1 (McNemar p 7.5e-11) | fixes -24 +2 (McNemar p 1e-05) | break rate -48.1 [-59.5, -36.7] points | fix rate -27.5 [-38.8, -16.2] points | fix share +0.187 [-0.061, +0.432]
+  la_minus_0.5d vs la_greedy       breaks -14 +3 (McNemar p 0.013) | fixes -9 +8 (McNemar p 1) | break rate -13.9 [-24.1, -3.8] points | fix rate -1.2 [-11.2, +8.8] points | fix share +0.063 [-0.018, +0.148]
+  la_minus_1.0d vs la_greedy       breaks -33 +3 (McNemar p 2.3e-07) | fixes -12 +5 (McNemar p 0.14) | break rate -38.0 [-50.6, -25.3] points | fix rate -8.8 [-17.5, +1.2] points | fix share +0.218 [+0.097, +0.355]
+  la_minus_2.0d vs la_greedy       breaks -33 +2 (McNemar p 3.7e-08) | fixes -16 +8 (McNemar p 0.15) | break rate -39.2 [-51.9, -26.6] points | fix rate -10.0 [-21.2, +1.2] points | fix share +0.226 [+0.080, +0.364]
+  la_minus_conf_d vs la_greedy     breaks -14 +5 (McNemar p 0.064) | fixes -7 +5 (McNemar p 0.77) | break rate -11.4 [-21.5, +0.0] points | fix rate -2.5 [-11.2, +5.0] points | fix share +0.040 [-0.035, +0.121]
+  la_minus_rand vs la_greedy       breaks -8 +7 (McNemar p 1) | fixes -8 +5 (McNemar p 0.58) | break rate -1.3 [-10.1, +8.9] points | fix rate -3.8 [-12.5, +5.0] points | fix share -0.019 [-0.095, +0.055]
+  la_greedy vs neutral_greedy      breaks -1 +39 (McNemar p 7.5e-11) | fixes -2 +24 (McNemar p 1e-05) | break rate +48.1 [+36.7, +59.5] points | fix rate +27.5 [+16.2, +38.8] points | fix share -0.187 [-0.432, +0.061]
+  la_minus_0.5d vs neutral_greedy  breaks -1 +28 (McNemar p 1.1e-07) | fixes -1 +22 (McNemar p 5.7e-06) | break rate +34.2 [+22.8, +45.6] points | fix rate +26.2 [+16.2, +36.2] points | fix share -0.124 [-0.365, +0.117]
+  la_minus_1.0d vs neutral_greedy  breaks -2 +10 (McNemar p 0.039) | fixes -1 +16 (McNemar p 0.00027) | break rate +10.1 [+2.5, +17.7] points | fix rate +18.8 [+10.0, +27.5] points | fix share +0.032 [-0.198, +0.275]
+  la_minus_2.0d vs neutral_greedy  breaks -2 +9 (McNemar p 0.065) | fixes -2 +16 (McNemar p 0.0013) | break rate +8.9 [+1.3, +17.7] points | fix rate +17.5 [+7.5, +27.5] points | fix share +0.039 [-0.193, +0.283]
+  la_minus_conf_d vs neutral_greedy breaks -0 +29 (McNemar p 3.7e-09) | fixes -3 +23 (McNemar p 8.8e-05) | break rate +36.7 [+26.6, +46.8] points | fix rate +25.0 [+13.8, +36.2] points | fix share -0.147 [-0.387, +0.102]
+  la_minus_rand vs neutral_greedy  breaks -1 +38 (McNemar p 1.5e-10) | fixes -2 +21 (McNemar p 6.6e-05) | break rate +46.8 [+35.4, +59.5] points | fix rate +23.8 [+13.8, +33.8] points | fix share -0.206 [-0.449, +0.047]
+  norms: d 115.54; effective la_minus_0.5d 57.77, la_minus_1.0d 115.54, la_minus_2.0d 231.07, la_minus_conf_d_mean 50.10, la_minus_rand 115.54; random norm not logged, set by code: rnd / rnd.norm() * d.norm(), coefficient -1.0 (aysure_gate_gpu.py run(), P6); layer 24
 
 == qwen3-4b: TEST 704 (467 right a1, 237 wrong); dropped {'unparsed': 20, 'no_reask': 12}
 E0 (TEST): look_again break 0.009, neutral break 0.009, look_again fix 0.051, neutral fix 0.055
@@ -40,3 +82,24 @@ optimistic in-sample best gain, probe_la: 0 items = +0.0 points
 optimistic in-sample best gain, la_p_code: 9 items = +1.3 points
 FIT changed answers: 9 (5 fixes, 3 breaks)
 parser sensitivity (look_again last code anywhere): break 0.009, fix 0.049, always minus never +1.1 points
+-- review answers (post hoc, 2026-11-29)
+break-even: P(fix|wrong)*P(wrong) = 0.051*0.337 = 0.017; P(break|right)*P(right) = 0.009*0.663 = 0.006
+changed answers 17: from right (breaks) 4, from wrong 13 (fixes 12, q = 0.923); share from wrong 0.765; needed share from wrong among accepted 1/(1+q) = 0.520; needed likelihood ratio 0.33
+binormal max gain (points) by AUC of an 'a1 wrong' signal: 0.60: +1.136, 0.65: +1.141, 0.70: +1.158, 0.71: +1.163, 0.75: +1.190, 0.80: +1.238, 0.85: +1.299, 0.90: +1.376, 0.95: +1.479
+binormal AUC needed for +1 point: 0.5
+empirical best share from wrong among accepted changes (>= 10 accepted, TEST): p_code 0.900 (k=10), probe_t1 0.800 (k=15), code_margin 0.900 (k=10)
+AUC 'a1 correct' on TEST: p_code 0.583, probe_t1 0.650, code_margin 0.582
+marker power: fixes 12, breaks 4, null SE 0.1718, min detectable AUC (80% power, 5% two-sided) 0.903
+length cap: max_new 256; exact token counts: True
+  a1         n 1200, no final line 12 (0.0100), max words 182, max chars 1234, no final line and >= 118 words 12; max tokens 256, at cap 18 (0.0150), at cap without final line 12 (0.0100)
+  a2         n 1200, no final line 11 (0.0092), max words 181, max chars 1226, no final line and >= 118 words 11; max tokens 256, at cap 15 (0.0125), at cap without final line 11 (0.0092)
+  a3         n 1200, no final line 18 (0.0150), max words 186, max chars 1238, no final line and >= 118 words 18; max tokens 256, at cap 21 (0.0175), at cap without final line 18 (0.0150)
+  neutral    n 1188, no final line 0 (0.0000), max words 144, max chars 1052, no final line and >= 118 words 0; max tokens 214, at cap 0 (0.0000), at cap without final line 0 (0.0000)
+  look_again n 1188, no final line 3 (0.0025), max words 157, max chars 1117, no final line and >= 118 words 3; max tokens 256, at cap 3 (0.0025), at cap without final line 3 (0.0025)
+  look_again complete       right 467 break 0.009 | wrong 243 fix 0.049
+  look_again no_final_line  right 0 break n/a | wrong 1 fix 0.000
+  look_again replies with no code anywhere (TEST): 1
+  AUC fix_vs_break_la_words: 0.729 [0.400, 1.000] (n=16)
+  AUC fix_vs_break_a1_words: 0.688 [0.400, 0.923] (n=16)
+  AUC broken_vs_kept_la_words: 0.352 [0.054, 0.669] (n=467)
+  median look_again words: {'fixes': 82, 'breaks': 70, 'kept_right': 76}

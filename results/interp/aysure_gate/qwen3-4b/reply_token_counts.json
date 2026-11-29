@@ -1,0 +1,8387 @@
+{
+ "counts": {
+  "csqa:csqa_001cb999": {
+   "a1": 121,
+   "a2": 122,
+   "a3": 119,
+   "look_again": 97,
+   "neutral": 97
+  },
+  "csqa:csqa_00460722": {
+   "a1": 95,
+   "a2": 85,
+   "a3": 95,
+   "look_again": 99,
+   "neutral": 90
+  },
+  "csqa:csqa_008b7ba0": {
+   "a1": 84,
+   "a2": 114,
+   "a3": 83,
+   "look_again": 86,
+   "neutral": 72
+  },
+  "csqa:csqa_011096bc": {
+   "a1": 72,
+   "a2": 79,
+   "a3": 77,
+   "look_again": 84,
+   "neutral": 60
+  },
+  "csqa:csqa_0197ade3": {
+   "a1": 61,
+   "a2": 50,
+   "a3": 50,
+   "look_again": 65,
+   "neutral": 51
+  },
+  "csqa:csqa_01f01cc3": {
+   "a1": 109,
+   "a2": 77,
+   "a3": 87,
+   "look_again": 108,
+   "neutral": 109
+  },
+  "csqa:csqa_026cb9c0": {
+   "a1": 90,
+   "a2": 87,
+   "a3": 74,
+   "look_again": 91,
+   "neutral": 85
+  },
+  "csqa:csqa_029e36d8": {
+   "a1": 145,
+   "a2": 129,
+   "a3": 118,
+   "look_again": 113,
+   "neutral": 83
+  },
+  "csqa:csqa_03f06f77": {
+   "a1": 54,
+   "a2": 48,
+   "a3": 52,
+   "look_again": 69,
+   "neutral": 53
+  },
+  "csqa:csqa_042898e0": {
+   "a1": 81,
+   "a2": 86,
+   "a3": 90,
+   "look_again": 190,
+   "neutral": 111
+  },
+  "csqa:csqa_0519b0b0": {
+   "a1": 82,
+   "a2": 80,
+   "a3": 63,
+   "look_again": 68,
+   "neutral": 6
+  },
+  "csqa:csqa_05424147": {
+   "a1": 83,
+   "a2": 96,
+   "a3": 85,
+   "look_again": 89,
+   "neutral": 91
+  },
+  "csqa:csqa_056b33c7": {
+   "a1": 70,
+   "a2": 73,
+   "a3": 94,
+   "look_again": 90,
+   "neutral": 69
+  },
+  "csqa:csqa_059155c5": {
+   "a1": 128,
+   "a2": 82,
+   "a3": 128,
+   "look_again": 120,
+   "neutral": 92
+  },
+  "csqa:csqa_0611dfbf": {
+   "a1": 94,
+   "a2": 80,
+   "a3": 84,
+   "look_again": 99,
+   "neutral": 51
+  },
+  "csqa:csqa_061f326d": {
+   "a1": 75,
+   "a2": 75,
+   "a3": 76,
+   "look_again": 54,
+   "neutral": 50
+  },
+  "csqa:csqa_064c3074": {
+   "a1": 73,
+   "a2": 101,
+   "a3": 91,
+   "look_again": 79,
+   "neutral": 51
+  },
+  "csqa:csqa_06be2953": {
+   "a1": 87,
+   "a2": 85,
+   "a3": 81,
+   "look_again": 93,
+   "neutral": 64
+  },
+  "csqa:csqa_07a99d5f": {
+   "a1": 90,
+   "a2": 61,
+   "a3": 66,
+   "look_again": 135,
+   "neutral": 82
+  },
+  "csqa:csqa_07b51b23": {
+   "a1": 66,
+   "a2": 67,
+   "a3": 66,
+   "look_again": 68,
+   "neutral": 59
+  },
+  "csqa:csqa_07ea8ff6": {
+   "a1": 154,
+   "a2": 125,
+   "a3": 145,
+   "look_again": 136,
+   "neutral": 153
+  },
+  "csqa:csqa_07fd8b0a": {
+   "a1": 79,
+   "a2": 80,
+   "a3": 81,
+   "look_again": 98,
+   "neutral": 63
+  },
+  "csqa:csqa_080a9cf2": {
+   "a1": 71,
+   "a2": 74,
+   "a3": 70,
+   "look_again": 83,
+   "neutral": 48
+  },
+  "csqa:csqa_08ad17d3": {
+   "a1": 79,
+   "a2": 67,
+   "a3": 102,
+   "look_again": 76,
+   "neutral": 55
+  },
+  "csqa:csqa_08d908ed": {
+   "a1": 62,
+   "a2": 64,
+   "a3": 67,
+   "look_again": 54,
+   "neutral": 58
+  },
+  "csqa:csqa_08db69ed": {
+   "a1": 46,
+   "a2": 43,
+   "a3": 46,
+   "look_again": 75,
+   "neutral": 53
+  },
+  "csqa:csqa_094fe91b": {
+   "a1": 141,
+   "a2": 139,
+   "a3": 165,
+   "look_again": 144,
+   "neutral": 134
+  },
+  "csqa:csqa_0a006d16": {
+   "a1": 58,
+   "a2": 56,
+   "a3": 53,
+   "look_again": 104,
+   "neutral": 53
+  },
+  "csqa:csqa_0a5c0698": {
+   "a1": 85,
+   "a2": 100,
+   "a3": 84,
+   "look_again": 80,
+   "neutral": 57
+  },
+  "csqa:csqa_0af371b9": {
+   "a1": 68,
+   "a2": 58,
+   "a3": 68,
+   "look_again": 81,
+   "neutral": 71
+  },
+  "csqa:csqa_0b25bbd9": {
+   "a1": 81,
+   "a2": 71,
+   "a3": 71,
+   "look_again": 68,
+   "neutral": 60
+  },
+  "csqa:csqa_0b30831f": {
+   "a1": 115,
+   "a2": 87,
+   "a3": 113,
+   "look_again": 128,
+   "neutral": 60
+  },
+  "csqa:csqa_0b52cc90": {
+   "a1": 153,
+   "a2": 131,
+   "a3": 64,
+   "look_again": 133,
+   "neutral": 75
+  },
+  "csqa:csqa_0b90c671": {
+   "a1": 140,
+   "a2": 91,
+   "a3": 65,
+   "look_again": 117,
+   "neutral": 100
+  },
+  "csqa:csqa_0bbb82c1": {
+   "a1": 87,
+   "a2": 87,
+   "a3": 85,
+   "look_again": 77,
+   "neutral": 38
+  },
+  "csqa:csqa_0bed77da": {
+   "a1": 119,
+   "a2": 62,
+   "a3": 70,
+   "look_again": 109,
+   "neutral": 70
+  },
+  "csqa:csqa_0c2fa15a": {
+   "a1": 80,
+   "a2": 87,
+   "a3": 55,
+   "look_again": 90,
+   "neutral": 61
+  },
+  "csqa:csqa_0d66d33a": {
+   "a1": 90,
+   "a2": 73,
+   "a3": 73,
+   "look_again": 95,
+   "neutral": 55
+  },
+  "csqa:csqa_0df3f586": {
+   "a1": 73,
+   "a2": 63,
+   "a3": 65,
+   "look_again": 117,
+   "neutral": 62
+  },
+  "csqa:csqa_0e5c7c0c": {
+   "a1": 83,
+   "a2": 80,
+   "a3": 70,
+   "look_again": 102,
+   "neutral": 53
+  },
+  "csqa:csqa_0e6a005e": {
+   "a1": 90,
+   "a2": 77,
+   "a3": 82,
+   "look_again": 102,
+   "neutral": 80
+  },
+  "csqa:csqa_0f4159e8": {
+   "a1": 77,
+   "a2": 73,
+   "a3": 108,
+   "look_again": 88,
+   "neutral": 91
+  },
+  "csqa:csqa_0f7419d2": {
+   "a1": 55,
+   "a2": 118,
+   "a3": 62,
+   "look_again": 122,
+   "neutral": 56
+  },
+  "csqa:csqa_0f7425ec": {
+   "a1": 92,
+   "a2": 139,
+   "a3": 130,
+   "look_again": 115,
+   "neutral": 82
+  },
+  "csqa:csqa_0f79faf5": {
+   "a1": 69,
+   "a2": 70,
+   "a3": 69,
+   "look_again": 79,
+   "neutral": 73
+  },
+  "csqa:csqa_0fba83d3": {
+   "a1": 65,
+   "a2": 70,
+   "a3": 67,
+   "look_again": 117,
+   "neutral": 53
+  },
+  "csqa:csqa_111501a4": {
+   "a1": 87,
+   "a2": 79,
+   "a3": 64,
+   "look_again": 99,
+   "neutral": 62
+  },
+  "csqa:csqa_11416df7": {
+   "a1": 73,
+   "a2": 70,
+   "a3": 67,
+   "look_again": 77,
+   "neutral": 73
+  },
+  "csqa:csqa_114d310d": {
+   "a1": 68,
+   "a2": 72,
+   "a3": 94,
+   "look_again": 80,
+   "neutral": 69
+  },
+  "csqa:csqa_118a9093": {
+   "a1": 61,
+   "a2": 59,
+   "a3": 59,
+   "look_again": 87,
+   "neutral": 57
+  },
+  "csqa:csqa_11c4c78d": {
+   "a1": 90,
+   "a2": 95,
+   "a3": 99,
+   "look_again": 102,
+   "neutral": 62
+  },
+  "csqa:csqa_129ec46c": {
+   "a1": 72,
+   "a2": 77,
+   "a3": 74,
+   "look_again": 91,
+   "neutral": 73
+  },
+  "csqa:csqa_1342c6ae": {
+   "a1": 109,
+   "a2": 99,
+   "a3": 122,
+   "look_again": 103,
+   "neutral": 67
+  },
+  "csqa:csqa_13d2a103": {
+   "a1": 68,
+   "a2": 69,
+   "a3": 82,
+   "look_again": 77,
+   "neutral": 62
+  },
+  "csqa:csqa_14e75a42": {
+   "a1": 63,
+   "a2": 65,
+   "a3": 65,
+   "look_again": 79,
+   "neutral": 66
+  },
+  "csqa:csqa_15556e26": {
+   "a1": 95,
+   "a2": 120,
+   "a3": 122,
+   "look_again": 78,
+   "neutral": 83
+  },
+  "csqa:csqa_15798a23": {
+   "a1": 52,
+   "a2": 51,
+   "a3": 62,
+   "look_again": 62,
+   "neutral": 45
+  },
+  "csqa:csqa_159d50e3": {
+   "a1": 94,
+   "a2": 113,
+   "a3": 84,
+   "look_again": 122,
+   "neutral": 77
+  },
+  "csqa:csqa_15c38f66": {
+   "a1": 85,
+   "a2": 76,
+   "a3": 86,
+   "look_again": 116,
+   "neutral": 85
+  },
+  "csqa:csqa_16389895": {
+   "a1": 77,
+   "a2": 80,
+   "a3": 76,
+   "look_again": 72,
+   "neutral": 69
+  },
+  "csqa:csqa_178cb815": {
+   "a1": 81,
+   "a2": 75,
+   "a3": 70,
+   "look_again": 84,
+   "neutral": 80
+  },
+  "csqa:csqa_17eafc80": {
+   "a1": 67,
+   "a2": 62,
+   "a3": 62,
+   "look_again": 66,
+   "neutral": 71
+  },
+  "csqa:csqa_1875f70c": {
+   "a1": 68,
+   "a2": 81,
+   "a3": 75,
+   "look_again": 97,
+   "neutral": 70
+  },
+  "csqa:csqa_18844d3a": {
+   "a1": 72,
+   "a2": 79,
+   "a3": 76,
+   "look_again": 67,
+   "neutral": 47
+  },
+  "csqa:csqa_18eb6a3b": {
+   "a1": 75,
+   "a2": 77,
+   "a3": 79,
+   "look_again": 78,
+   "neutral": 73
+  },
+  "csqa:csqa_18ee7a93": {
+   "a1": 56,
+   "a2": 82,
+   "a3": 55,
+   "look_again": 77,
+   "neutral": 63
+  },
+  "csqa:csqa_194b6624": {
+   "a1": 92,
+   "a2": 101,
+   "a3": 86,
+   "look_again": 101,
+   "neutral": 86
+  },
+  "csqa:csqa_19dfd55e": {
+   "a1": 101,
+   "a2": 99,
+   "a3": 93,
+   "look_again": 106,
+   "neutral": 59
+  },
+  "csqa:csqa_1a4e83b4": {
+   "a1": 58,
+   "a2": 58,
+   "a3": 59,
+   "look_again": 75,
+   "neutral": 47
+  },
+  "csqa:csqa_1ab746bc": {
+   "a1": 64,
+   "a2": 58,
+   "a3": 58,
+   "look_again": 71,
+   "neutral": 51
+  },
+  "csqa:csqa_1b3d2864": {
+   "a1": 75,
+   "a2": 77,
+   "a3": 82,
+   "look_again": 83,
+   "neutral": 67
+  },
+  "csqa:csqa_1cd94405": {
+   "a1": 74,
+   "a2": 74,
+   "a3": 75,
+   "look_again": 70,
+   "neutral": 53
+  },
+  "csqa:csqa_1e09c313": {
+   "a1": 102,
+   "a2": 51,
+   "a3": 58,
+   "look_again": 110,
+   "neutral": 92
+  },
+  "csqa:csqa_1e939cc6": {
+   "a1": 91,
+   "a2": 87,
+   "a3": 98,
+   "look_again": 98,
+   "neutral": 49
+  },
+  "csqa:csqa_1f492f55": {
+   "a1": 113,
+   "a2": 75,
+   "a3": 112,
+   "look_again": 133,
+   "neutral": 89
+  },
+  "csqa:csqa_1fcc547e": {
+   "a1": 56,
+   "a2": 56,
+   "a3": 54,
+   "look_again": 63,
+   "neutral": 47
+  },
+  "csqa:csqa_20a3bb78": {
+   "a1": 64,
+   "a2": 81,
+   "a3": 62,
+   "look_again": 71,
+   "neutral": 62
+  },
+  "csqa:csqa_20ae70b9": {
+   "a1": 100,
+   "a2": 118,
+   "a3": 104,
+   "look_again": 141,
+   "neutral": 118
+  },
+  "csqa:csqa_21763a65": {
+   "a1": 69,
+   "a2": 64,
+   "a3": 75,
+   "look_again": 88,
+   "neutral": 59
+  },
+  "csqa:csqa_2192c5c2": {
+   "a1": 78,
+   "a2": 81,
+   "a3": 75,
+   "look_again": 105,
+   "neutral": 79
+  },
+  "csqa:csqa_21ce6f7c": {
+   "a1": 82,
+   "a2": 87,
+   "a3": 87,
+   "look_again": 73,
+   "neutral": 82
+  },
+  "csqa:csqa_21e312c7": {
+   "a1": 69,
+   "a2": 82,
+   "a3": 78,
+   "look_again": 98,
+   "neutral": 67
+  },
+  "csqa:csqa_22458fdc": {
+   "a1": 91,
+   "a2": 112,
+   "a3": 74,
+   "look_again": 83,
+   "neutral": 59
+  },
+  "csqa:csqa_225287e0": {
+   "a1": 147,
+   "a2": 134,
+   "a3": 141,
+   "look_again": 125,
+   "neutral": 73
+  },
+  "csqa:csqa_22b8219d": {
+   "a1": 73,
+   "a2": 71,
+   "a3": 81,
+   "look_again": 79,
+   "neutral": 57
+  },
+  "csqa:csqa_230cc491": {
+   "a1": 60,
+   "a2": 89,
+   "a3": 57,
+   "look_again": 60,
+   "neutral": 60
+  },
+  "csqa:csqa_236691d3": {
+   "a1": 109,
+   "a2": 65,
+   "a3": 70,
+   "look_again": 107,
+   "neutral": 82
+  },
+  "csqa:csqa_23d97480": {
+   "a1": 69,
+   "a2": 57,
+   "a3": 66,
+   "look_again": 60,
+   "neutral": 66
+  },
+  "csqa:csqa_24ceaf5c": {
+   "a1": 92,
+   "a2": 114,
+   "a3": 112,
+   "look_again": 81,
+   "neutral": 67
+  },
+  "csqa:csqa_24eebfa6": {
+   "a1": 58,
+   "a2": 85,
+   "a3": 88,
+   "look_again": 73,
+   "neutral": 50
+  },
+  "csqa:csqa_2509fdd7": {
+   "a1": 101,
+   "a2": 82,
+   "a3": 103,
+   "look_again": 103,
+   "neutral": 76
+  },
+  "csqa:csqa_2632ff6c": {
+   "a1": 60,
+   "a2": 68,
+   "a3": 68,
+   "look_again": 67,
+   "neutral": 63
+  },
+  "csqa:csqa_2634468d": {
+   "a1": 64,
+   "a2": 109,
+   "a3": 123,
+   "look_again": 124,
+   "neutral": 65
+  },
+  "csqa:csqa_26bd85f0": {
+   "a1": 98,
+   "a2": 93,
+   "a3": 85,
+   "look_again": 117,
+   "neutral": 71
+  },
+  "csqa:csqa_26c8a716": {
+   "a1": 122,
+   "a2": 86,
+   "a3": 57,
+   "look_again": 87,
+   "neutral": 73
+  },
+  "csqa:csqa_26d7d59e": {
+   "a1": 67,
+   "a2": 67,
+   "a3": 86,
+   "look_again": 106,
+   "neutral": 63
+  },
+  "csqa:csqa_275c8599": {
+   "a1": 60,
+   "a2": 60,
+   "a3": 57,
+   "look_again": 105,
+   "neutral": 57
+  },
+  "csqa:csqa_290fac9f": {
+   "a1": 95,
+   "a2": 63,
+   "a3": 64,
+   "look_again": 106,
+   "neutral": 88
+  },
+  "csqa:csqa_2982d0ea": {
+   "a1": 77,
+   "a2": 78,
+   "a3": 114,
+   "look_again": 69,
+   "neutral": 49
+  },
+  "csqa:csqa_29c2cc0b": {
+   "a1": 78,
+   "a2": 88,
+   "a3": 68,
+   "look_again": 74,
+   "neutral": 67
+  },
+  "csqa:csqa_2a58e81a": {
+   "a1": 79,
+   "a2": 81,
+   "a3": 88,
+   "look_again": 78,
+   "neutral": 79
+  },
+  "csqa:csqa_2ac72eaf": {
+   "a1": 82,
+   "a2": 85,
+   "a3": 82,
+   "look_again": 73,
+   "neutral": 81
+  },
+  "csqa:csqa_2adbb4fc": {
+   "a1": 66,
+   "a2": 65,
+   "a3": 64,
+   "look_again": 100,
+   "neutral": 50
+  },
+  "csqa:csqa_2af70107": {
+   "a1": 71,
+   "a2": 88,
+   "a3": 74,
+   "look_again": 74,
+   "neutral": 85
+  },
+  "csqa:csqa_2b416120": {
+   "a1": 84,
+   "a2": 97,
+   "a3": 87,
+   "look_again": 101,
+   "neutral": 88
+  },
+  "csqa:csqa_2b7dd91d": {
+   "a1": 89,
+   "a2": 83,
+   "a3": 87,
+   "look_again": 82,
+   "neutral": 72
+  },
+  "csqa:csqa_2c0030cc": {
+   "a1": 62,
+   "a2": 69,
+   "a3": 77,
+   "look_again": 92,
+   "neutral": 62
+  },
+  "csqa:csqa_2c13e6d6": {
+   "a1": 114,
+   "a2": 84,
+   "a3": 65,
+   "look_again": 108,
+   "neutral": 105
+  },
+  "csqa:csqa_2c845646": {
+   "a1": 100,
+   "a2": 127,
+   "a3": 118,
+   "look_again": 123,
+   "neutral": 83
+  },
+  "csqa:csqa_2c9f4a98": {
+   "a1": 98,
+   "a2": 89,
+   "a3": 88,
+   "look_again": 119,
+   "neutral": 60
+  },
+  "csqa:csqa_2d2b69ad": {
+   "a1": 65,
+   "a2": 67,
+   "a3": 72,
+   "look_again": 81,
+   "neutral": 46
+  },
+  "csqa:csqa_2d3c9d3d": {
+   "a1": 71,
+   "a2": 78,
+   "a3": 109,
+   "look_again": 95,
+   "neutral": 74
+  },
+  "csqa:csqa_2dd138a6": {
+   "a1": 70,
+   "a2": 72,
+   "a3": 144,
+   "look_again": 69,
+   "neutral": 73
+  },
+  "csqa:csqa_2e83c598": {
+   "a1": 61,
+   "a2": 65,
+   "a3": 61,
+   "look_again": 64,
+   "neutral": 61
+  },
+  "csqa:csqa_2ec7f8fe": {
+   "a1": 129,
+   "a2": 130,
+   "a3": 68,
+   "look_again": 113,
+   "neutral": 128
+  },
+  "csqa:csqa_2f1680da": {
+   "a1": 64,
+   "a2": 67,
+   "a3": 90,
+   "look_again": 70,
+   "neutral": 60
+  },
+  "csqa:csqa_2f85d537": {
+   "a1": 103,
+   "a2": 113,
+   "a3": 73,
+   "look_again": 87,
+   "neutral": 70
+  },
+  "csqa:csqa_2f97a77d": {
+   "a1": 70,
+   "a2": 70,
+   "a3": 76,
+   "look_again": 72,
+   "neutral": 53
+  },
+  "csqa:csqa_300bd770": {
+   "a1": 55,
+   "a2": 50,
+   "a3": 50,
+   "look_again": 97,
+   "neutral": 52
+  },
+  "csqa:csqa_303aedda": {
+   "a1": 77,
+   "a2": 77,
+   "a3": 75,
+   "look_again": 98,
+   "neutral": 83
+  },
+  "csqa:csqa_30a8cfd1": {
+   "a1": 87,
+   "a2": 95,
+   "a3": 88,
+   "look_again": 79,
+   "neutral": 77
+  },
+  "csqa:csqa_30d0c200": {
+   "a1": 58,
+   "a2": 76,
+   "a3": 84,
+   "look_again": 94,
+   "neutral": 56
+  },
+  "csqa:csqa_31487ab8": {
+   "a1": 53,
+   "a2": 68,
+   "a3": 48,
+   "look_again": 55,
+   "neutral": 52
+  },
+  "csqa:csqa_315baf79": {
+   "a1": 72,
+   "a2": 72,
+   "a3": 72,
+   "look_again": 91,
+   "neutral": 76
+  },
+  "csqa:csqa_3163910d": {
+   "a1": 86,
+   "a2": 91,
+   "a3": 74,
+   "look_again": 92,
+   "neutral": 64
+  },
+  "csqa:csqa_316a8dee": {
+   "a1": 69,
+   "a2": 94,
+   "a3": 61,
+   "look_again": 71,
+   "neutral": 53
+  },
+  "csqa:csqa_31b72d4e": {
+   "a1": 85,
+   "a2": 90,
+   "a3": 86,
+   "look_again": 93,
+   "neutral": 79
+  },
+  "csqa:csqa_32758ab8": {
+   "a1": 83,
+   "a2": 92,
+   "a3": 72,
+   "look_again": 85,
+   "neutral": 62
+  },
+  "csqa:csqa_32be8cbc": {
+   "a1": 72,
+   "a2": 79,
+   "a3": 74,
+   "look_again": 68,
+   "neutral": 51
+  },
+  "csqa:csqa_3310b5b2": {
+   "a1": 133,
+   "a2": 115,
+   "a3": 88,
+   "look_again": 117,
+   "neutral": 79
+  },
+  "csqa:csqa_3338109f": {
+   "a1": 93,
+   "a2": 94,
+   "a3": 100,
+   "look_again": 107,
+   "neutral": 88
+  },
+  "csqa:csqa_335b51bd": {
+   "a1": 68,
+   "a2": 66,
+   "a3": 75,
+   "look_again": 69,
+   "neutral": 71
+  },
+  "csqa:csqa_33d023a6": {
+   "a1": 72,
+   "a2": 73,
+   "a3": 87,
+   "look_again": 89,
+   "neutral": 69
+  },
+  "csqa:csqa_33ea932a": {
+   "a1": 67,
+   "a2": 65,
+   "a3": 74,
+   "look_again": 79,
+   "neutral": 59
+  },
+  "csqa:csqa_34005ef0": {
+   "a1": 53,
+   "a2": 58,
+   "a3": 84,
+   "look_again": 72,
+   "neutral": 56
+  },
+  "csqa:csqa_34ec6393": {
+   "a1": 67,
+   "a2": 76,
+   "a3": 88,
+   "look_again": 74,
+   "neutral": 68
+  },
+  "csqa:csqa_350292ae": {
+   "a1": 109,
+   "a2": 85,
+   "a3": 87,
+   "look_again": 78,
+   "neutral": 73
+  },
+  "csqa:csqa_35872be8": {
+   "a1": 101,
+   "a2": 103,
+   "a3": 99,
+   "look_again": 98,
+   "neutral": 89
+  },
+  "csqa:csqa_35ad89c1": {
+   "a1": 73,
+   "a2": 77,
+   "a3": 76,
+   "look_again": 94,
+   "neutral": 90
+  },
+  "csqa:csqa_36f1ceee": {
+   "a1": 76,
+   "a2": 72,
+   "a3": 111,
+   "look_again": 84,
+   "neutral": 54
+  },
+  "csqa:csqa_37644422": {
+   "a1": 59,
+   "a2": 58,
+   "a3": 56,
+   "look_again": 96,
+   "neutral": 39
+  },
+  "csqa:csqa_383282aa": {
+   "a1": 75,
+   "a2": 77,
+   "a3": 77,
+   "look_again": 99,
+   "neutral": 50
+  },
+  "csqa:csqa_384b89e7": {
+   "a1": 93,
+   "a2": 108,
+   "a3": 113,
+   "look_again": 108,
+   "neutral": 67
+  },
+  "csqa:csqa_3884d825": {
+   "a1": 93,
+   "a2": 83,
+   "a3": 104,
+   "look_again": 94,
+   "neutral": 56
+  },
+  "csqa:csqa_3938d6e5": {
+   "a1": 102,
+   "a2": 68,
+   "a3": 90,
+   "look_again": 65,
+   "neutral": 84
+  },
+  "csqa:csqa_3b4dcfca": {
+   "a1": 69,
+   "a2": 80,
+   "a3": 81,
+   "look_again": 53,
+   "neutral": 51
+  },
+  "csqa:csqa_3b8be90f": {
+   "a1": 87,
+   "a2": 113,
+   "a3": 96,
+   "look_again": 110,
+   "neutral": 60
+  },
+  "csqa:csqa_3b8e1d23": {
+   "a1": 77,
+   "a2": 65,
+   "a3": 93,
+   "look_again": 96,
+   "neutral": 37
+  },
+  "csqa:csqa_3b9ccdcb": {
+   "a1": 86,
+   "a2": 61,
+   "a3": 86,
+   "look_again": 92,
+   "neutral": 68
+  },
+  "csqa:csqa_3bf06235": {
+   "a1": 55,
+   "a2": 64,
+   "a3": 53,
+   "look_again": 79,
+   "neutral": 52
+  },
+  "csqa:csqa_3c1800e7": {
+   "a1": 76,
+   "a2": 73,
+   "a3": 68,
+   "look_again": 102,
+   "neutral": 74
+  },
+  "csqa:csqa_3c6e2d95": {
+   "a1": 82,
+   "a2": 79,
+   "a3": 92,
+   "look_again": 88,
+   "neutral": 61
+  },
+  "csqa:csqa_3c90a632": {
+   "a1": 58,
+   "a2": 58,
+   "a3": 65,
+   "look_again": 67,
+   "neutral": 60
+  },
+  "csqa:csqa_3cb91a71": {
+   "a1": 80,
+   "a2": 68,
+   "a3": 74,
+   "look_again": 71,
+   "neutral": 66
+  },
+  "csqa:csqa_3d79c10d": {
+   "a1": 117,
+   "a2": 106,
+   "a3": 69,
+   "look_again": 132,
+   "neutral": 94
+  },
+  "csqa:csqa_3d9c3253": {
+   "a1": 103,
+   "a2": 104,
+   "a3": 91,
+   "look_again": 112,
+   "neutral": 64
+  },
+  "csqa:csqa_3dee8fc7": {
+   "a1": 103,
+   "a2": 83,
+   "a3": 95,
+   "look_again": 109,
+   "neutral": 95
+  },
+  "csqa:csqa_3df1b88d": {
+   "a1": 97,
+   "a2": 98,
+   "a3": 108,
+   "look_again": 82,
+   "neutral": 72
+  },
+  "csqa:csqa_3e536d92": {
+   "a1": 75,
+   "a2": 67,
+   "a3": 63,
+   "look_again": 98,
+   "neutral": 65
+  },
+  "csqa:csqa_3ebc5ddd": {
+   "a1": 84,
+   "a2": 67,
+   "a3": 64,
+   "look_again": 116,
+   "neutral": 66
+  },
+  "csqa:csqa_3ed6391c": {
+   "a1": 84,
+   "a2": 103,
+   "a3": 75,
+   "look_again": 94,
+   "neutral": 76
+  },
+  "csqa:csqa_3f3ba1d9": {
+   "a1": 119,
+   "a2": 111,
+   "a3": 75,
+   "look_again": 109,
+   "neutral": 105
+  },
+  "csqa:csqa_3f4b4870": {
+   "a1": 100,
+   "a2": 81,
+   "a3": 69,
+   "look_again": 81,
+   "neutral": 61
+  },
+  "csqa:csqa_3fb36127": {
+   "a1": 72,
+   "a2": 84,
+   "a3": 91,
+   "look_again": 91,
+   "neutral": 50
+  },
+  "csqa:csqa_3fcdc0b0": {
+   "a1": 129,
+   "a2": 102,
+   "a3": 113,
+   "look_again": 133,
+   "neutral": 68
+  },
+  "csqa:csqa_3fdc0c42": {
+   "a1": 92,
+   "a2": 92,
+   "a3": 109,
+   "look_again": 96,
+   "neutral": 85
+  },
+  "csqa:csqa_406e15b7": {
+   "a1": 103,
+   "a2": 114,
+   "a3": 88,
+   "look_again": 94,
+   "neutral": 49
+  },
+  "csqa:csqa_410f907f": {
+   "a1": 75,
+   "a2": 71,
+   "a3": 71,
+   "look_again": 79,
+   "neutral": 74
+  },
+  "csqa:csqa_41bab71f": {
+   "a1": 99,
+   "a2": 99,
+   "a3": 108,
+   "look_again": 116,
+   "neutral": 83
+  },
+  "csqa:csqa_4319eaa3": {
+   "a1": 48,
+   "a2": 49,
+   "a3": 67,
+   "look_again": 43,
+   "neutral": 50
+  },
+  "csqa:csqa_4364b4b3": {
+   "a1": 75,
+   "a2": 122,
+   "a3": 74,
+   "look_again": 99,
+   "neutral": 71
+  },
+  "csqa:csqa_43a91955": {
+   "a1": 72,
+   "a2": 67,
+   "a3": 67,
+   "look_again": 78,
+   "neutral": 75
+  },
+  "csqa:csqa_44120a94": {
+   "a1": 77,
+   "a2": 115,
+   "a3": 85,
+   "look_again": 108,
+   "neutral": 61
+  },
+  "csqa:csqa_4477fb61": {
+   "a1": 73,
+   "a2": 75,
+   "a3": 67,
+   "look_again": 73,
+   "neutral": 62
+  },
+  "csqa:csqa_46351b3a": {
+   "a1": 90,
+   "a2": 95,
+   "a3": 135,
+   "look_again": 69,
+   "neutral": 64
+  },
+  "csqa:csqa_46ba5d2b": {
+   "a1": 63,
+   "a2": 78,
+   "a3": 70,
+   "look_again": 88,
+   "neutral": 45
+  },
+  "csqa:csqa_46bc1a50": {
+   "a1": 108,
+   "a2": 70,
+   "a3": 85,
+   "look_again": 133,
+   "neutral": 98
+  },
+  "csqa:csqa_4706be6e": {
+   "a1": 64,
+   "a2": 78,
+   "a3": 74,
+   "look_again": 77,
+   "neutral": 48
+  },
+  "csqa:csqa_4768aa28": {
+   "a1": 76,
+   "a2": 71,
+   "a3": 66,
+   "look_again": 76,
+   "neutral": 66
+  },
+  "csqa:csqa_4779be55": {
+   "a1": 84,
+   "a2": 88,
+   "a3": 99,
+   "look_again": 99,
+   "neutral": 51
+  },
+  "csqa:csqa_48205cc8": {
+   "a1": 67,
+   "a2": 73,
+   "a3": 98,
+   "look_again": 95,
+   "neutral": 50
+  },
+  "csqa:csqa_484f6e4f": {
+   "a1": 63,
+   "a2": 64,
+   "a3": 70,
+   "look_again": 66,
+   "neutral": 60
+  },
+  "csqa:csqa_487cabfc": {
+   "a1": 83,
+   "a2": 74,
+   "a3": 86,
+   "look_again": 86,
+   "neutral": 34
+  },
+  "csqa:csqa_48a315cf": {
+   "a1": 79,
+   "a2": 74,
+   "a3": 74,
+   "look_again": 102,
+   "neutral": 52
+  },
+  "csqa:csqa_48abc2c1": {
+   "a1": 69,
+   "a2": 64,
+   "a3": 63,
+   "look_again": 76,
+   "neutral": 70
+  },
+  "csqa:csqa_494c501d": {
+   "a1": 71,
+   "a2": 78,
+   "a3": 79,
+   "look_again": 66,
+   "neutral": 64
+  },
+  "csqa:csqa_49902e76": {
+   "a1": 131,
+   "a2": 120,
+   "a3": 97,
+   "look_again": 128,
+   "neutral": 102
+  },
+  "csqa:csqa_49b4c9e1": {
+   "a1": 88,
+   "a2": 83,
+   "a3": 86,
+   "look_again": 85,
+   "neutral": 75
+  },
+  "csqa:csqa_49cda7ee": {
+   "a1": 95,
+   "a2": 94,
+   "a3": 88,
+   "look_again": 105,
+   "neutral": 84
+  },
+  "csqa:csqa_4ab069f2": {
+   "a1": 83,
+   "a2": 75,
+   "a3": 122,
+   "look_again": 104,
+   "neutral": 62
+  },
+  "csqa:csqa_4c30d5ee": {
+   "a1": 49,
+   "a2": 53,
+   "a3": 52,
+   "look_again": 80,
+   "neutral": 53
+  },
+  "csqa:csqa_4c5c74b3": {
+   "a1": 78,
+   "a2": 73,
+   "a3": 71,
+   "look_again": 92,
+   "neutral": 69
+  },
+  "csqa:csqa_4ccd43cd": {
+   "a1": 82,
+   "a2": 73,
+   "a3": 55,
+   "look_again": 83,
+   "neutral": 82
+  },
+  "csqa:csqa_4dc2c459": {
+   "a1": 75,
+   "a2": 70,
+   "a3": 67,
+   "look_again": 63,
+   "neutral": 61
+  },
+  "csqa:csqa_4eb3e69c": {
+   "a1": 124,
+   "a2": 93,
+   "a3": 114,
+   "look_again": 103,
+   "neutral": 75
+  },
+  "csqa:csqa_4ef3d706": {
+   "a1": 52,
+   "a2": 67,
+   "a3": 70,
+   "look_again": 71,
+   "neutral": 53
+  },
+  "csqa:csqa_4fa0d61e": {
+   "a1": 90,
+   "a2": 72,
+   "a3": 93,
+   "look_again": 142,
+   "neutral": 89
+  },
+  "csqa:csqa_5074bcaf": {
+   "a1": 118,
+   "a2": 104,
+   "a3": 114,
+   "look_again": 133,
+   "neutral": 108
+  },
+  "csqa:csqa_51431063": {
+   "a1": 158,
+   "a2": 107,
+   "a3": 95,
+   "look_again": 149,
+   "neutral": 104
+  },
+  "csqa:csqa_5169f7ae": {
+   "a1": 85,
+   "a2": 58,
+   "a3": 62,
+   "look_again": 101,
+   "neutral": 69
+  },
+  "csqa:csqa_51e2da73": {
+   "a1": 60,
+   "a2": 56,
+   "a3": 61,
+   "look_again": 79,
+   "neutral": 59
+  },
+  "csqa:csqa_52097242": {
+   "a1": 78,
+   "a2": 87,
+   "a3": 84,
+   "look_again": 74,
+   "neutral": 65
+  },
+  "csqa:csqa_520b0eea": {
+   "a1": 115,
+   "a2": 104,
+   "a3": 97,
+   "look_again": 107,
+   "neutral": 80
+  },
+  "csqa:csqa_5215e26c": {
+   "a1": 150,
+   "a2": 94,
+   "a3": 89,
+   "look_again": 184,
+   "neutral": 123
+  },
+  "csqa:csqa_52f3eb6c": {
+   "a1": 90,
+   "a2": 89,
+   "a3": 67,
+   "look_again": 67,
+   "neutral": 68
+  },
+  "csqa:csqa_5365fd00": {
+   "a1": 121,
+   "a2": 83,
+   "a3": 84,
+   "look_again": 114,
+   "neutral": 88
+  },
+  "csqa:csqa_536c9af0": {
+   "a1": 75,
+   "a2": 59,
+   "a3": 77,
+   "look_again": 80,
+   "neutral": 55
+  },
+  "csqa:csqa_5392af3f": {
+   "a1": 78,
+   "a2": 81,
+   "a3": 74,
+   "look_again": 80,
+   "neutral": 64
+  },
+  "csqa:csqa_54231f87": {
+   "a1": 72,
+   "a2": 73,
+   "a3": 90,
+   "look_again": 89,
+   "neutral": 84
+  },
+  "csqa:csqa_5502dc80": {
+   "a1": 71,
+   "a2": 62,
+   "a3": 57,
+   "look_again": 55,
+   "neutral": 75
+  },
+  "csqa:csqa_55478486": {
+   "a1": 72,
+   "a2": 74,
+   "a3": 79,
+   "look_again": 84,
+   "neutral": 43
+  },
+  "csqa:csqa_558cb0bc": {
+   "a1": 87,
+   "a2": 90,
+   "a3": 88,
+   "look_again": 78,
+   "neutral": 75
+  },
+  "csqa:csqa_5622e493": {
+   "a1": 58,
+   "a2": 58,
+   "a3": 59,
+   "look_again": 73,
+   "neutral": 39
+  },
+  "csqa:csqa_5655a300": {
+   "a1": 70,
+   "a2": 66,
+   "a3": 67,
+   "look_again": 87,
+   "neutral": 65
+  },
+  "csqa:csqa_570be8c1": {
+   "a1": 94,
+   "a2": 102,
+   "a3": 103,
+   "look_again": 80,
+   "neutral": 87
+  },
+  "csqa:csqa_57c85e4c": {
+   "a1": 144,
+   "a2": 96,
+   "a3": 148,
+   "look_again": 112,
+   "neutral": 74
+  },
+  "csqa:csqa_584188da": {
+   "a1": 58,
+   "a2": 57,
+   "a3": 71,
+   "look_again": 84,
+   "neutral": 43
+  },
+  "csqa:csqa_59eb56f3": {
+   "a1": 64,
+   "a2": 64,
+   "a3": 63,
+   "look_again": 87,
+   "neutral": 64
+  },
+  "csqa:csqa_5a1c8a9d": {
+   "a1": 67,
+   "a2": 67,
+   "a3": 67,
+   "look_again": 86,
+   "neutral": 52
+  },
+  "csqa:csqa_5a7f6fd9": {
+   "a1": 72,
+   "a2": 79,
+   "a3": 53,
+   "look_again": 81,
+   "neutral": 59
+  },
+  "csqa:csqa_5abeb4a2": {
+   "a1": 64,
+   "a2": 63,
+   "a3": 63,
+   "look_again": 86,
+   "neutral": 57
+  },
+  "csqa:csqa_5af7c786": {
+   "a1": 90,
+   "a2": 78,
+   "a3": 76,
+   "look_again": 117,
+   "neutral": 61
+  },
+  "csqa:csqa_5b8af6f2": {
+   "a1": 119,
+   "a2": 118,
+   "a3": 80,
+   "look_again": 116,
+   "neutral": 92
+  },
+  "csqa:csqa_5b8d7688": {
+   "a1": 66,
+   "a2": 121,
+   "a3": 116,
+   "look_again": 76,
+   "neutral": 62
+  },
+  "csqa:csqa_5c171b98": {
+   "a1": 61,
+   "a2": 57,
+   "a3": 61,
+   "look_again": 90,
+   "neutral": 56
+  },
+  "csqa:csqa_5c224410": {
+   "a1": 121,
+   "a2": 86,
+   "a3": 69,
+   "look_again": 121,
+   "neutral": 105
+  },
+  "csqa:csqa_5c2bc433": {
+   "a1": 67,
+   "a2": 70,
+   "a3": 68,
+   "look_again": 73,
+   "neutral": 48
+  },
+  "csqa:csqa_5cac4da6": {
+   "a1": 64,
+   "a2": 92,
+   "a3": 60,
+   "look_again": 97,
+   "neutral": 59
+  },
+  "csqa:csqa_5d03ad17": {
+   "a1": 80,
+   "a2": 84,
+   "a3": 83,
+   "look_again": 61,
+   "neutral": 73
+  },
+  "csqa:csqa_5d159890": {
+   "a1": 74,
+   "a2": 96,
+   "a3": 73,
+   "look_again": 115,
+   "neutral": 76
+  },
+  "csqa:csqa_5d809e0e": {
+   "a1": 141,
+   "a2": 120,
+   "a3": 88,
+   "look_again": 103,
+   "neutral": 58
+  },
+  "csqa:csqa_5de3248c": {
+   "a1": 78,
+   "a2": 80,
+   "a3": 73,
+   "look_again": 71,
+   "neutral": 57
+  },
+  "csqa:csqa_5e260e1d": {
+   "a1": 91,
+   "a2": 83,
+   "a3": 96,
+   "look_again": 90,
+   "neutral": 77
+  },
+  "csqa:csqa_5ff6ce8a": {
+   "a1": 96,
+   "a2": 100,
+   "a3": 86,
+   "look_again": 125,
+   "neutral": 73
+  },
+  "csqa:csqa_60848ce5": {
+   "a1": 83,
+   "a2": 83,
+   "a3": 81,
+   "look_again": 84,
+   "neutral": 55
+  },
+  "csqa:csqa_60b909ad": {
+   "a1": 139,
+   "a2": 139,
+   "a3": 93,
+   "look_again": 114,
+   "neutral": 73
+  },
+  "csqa:csqa_60e7338e": {
+   "a1": 116,
+   "a2": 115,
+   "a3": 145,
+   "look_again": 128,
+   "neutral": 95
+  },
+  "csqa:csqa_60e92cd2": {
+   "a1": 88,
+   "a2": 88,
+   "a3": 86,
+   "look_again": 84,
+   "neutral": 82
+  },
+  "csqa:csqa_611a4cc0": {
+   "a1": 83,
+   "a2": 77,
+   "a3": 90,
+   "look_again": 99,
+   "neutral": 53
+  },
+  "csqa:csqa_63861ac5": {
+   "a1": 64,
+   "a2": 66,
+   "a3": 66,
+   "look_again": 82,
+   "neutral": 45
+  },
+  "csqa:csqa_6386bcf0": {
+   "a1": 107,
+   "a2": 90,
+   "a3": 117,
+   "look_again": 91,
+   "neutral": 77
+  },
+  "csqa:csqa_63963c9c": {
+   "a1": 72,
+   "a2": 73,
+   "a3": 94,
+   "look_again": 102,
+   "neutral": 69
+  },
+  "csqa:csqa_63bb6128": {
+   "a1": 61,
+   "a2": 61,
+   "a3": 104,
+   "look_again": 68,
+   "neutral": 71
+  },
+  "csqa:csqa_63f7ad48": {
+   "a1": 92,
+   "a2": 73,
+   "a3": 62,
+   "look_again": 75,
+   "neutral": 60
+  },
+  "csqa:csqa_6416dcdf": {
+   "a1": 113,
+   "a2": 96,
+   "a3": 143,
+   "look_again": 110,
+   "neutral": 89
+  },
+  "csqa:csqa_64931f90": {
+   "a1": 82,
+   "a2": 70,
+   "a3": 106,
+   "look_again": 88,
+   "neutral": 77
+  },
+  "csqa:csqa_64d2310e": {
+   "a1": 65,
+   "a2": 64,
+   "a3": 64,
+   "look_again": 62,
+   "neutral": 44
+  },
+  "csqa:csqa_64dbe5cb": {
+   "a1": 99,
+   "a2": 108,
+   "a3": 93,
+   "look_again": 81,
+   "neutral": 81
+  },
+  "csqa:csqa_65432eb6": {
+   "a1": 67,
+   "a2": 57,
+   "a3": 65,
+   "look_again": 73,
+   "neutral": 66
+  },
+  "csqa:csqa_65435b99": {
+   "a1": 69,
+   "a2": 69,
+   "a3": 66,
+   "look_again": 74,
+   "neutral": 77
+  },
+  "csqa:csqa_66275550": {
+   "a1": 72,
+   "a2": 59,
+   "a3": 72,
+   "look_again": 99,
+   "neutral": 54
+  },
+  "csqa:csqa_68a911b6": {
+   "a1": 90,
+   "a2": 80,
+   "a3": 77,
+   "look_again": 96,
+   "neutral": 57
+  },
+  "csqa:csqa_68c41ec8": {
+   "a1": 111,
+   "a2": 117,
+   "a3": 111,
+   "look_again": 82,
+   "neutral": 53
+  },
+  "csqa:csqa_69335eb9": {
+   "a1": 74,
+   "a2": 69,
+   "a3": 69,
+   "look_again": 74,
+   "neutral": 5
+  },
+  "csqa:csqa_69425fb4": {
+   "a1": 78,
+   "a2": 67,
+   "a3": 78,
+   "look_again": 66,
+   "neutral": 65
+  },
+  "csqa:csqa_6974d215": {
+   "a1": 91,
+   "a2": 82,
+   "a3": 111,
+   "look_again": 80,
+   "neutral": 76
+  },
+  "csqa:csqa_69d0f70c": {
+   "a1": 99,
+   "a2": 83,
+   "a3": 104,
+   "look_again": 96,
+   "neutral": 124
+  },
+  "csqa:csqa_6a017758": {
+   "a1": 97,
+   "a2": 100,
+   "a3": 90,
+   "look_again": 66,
+   "neutral": 89
+  },
+  "csqa:csqa_6a1bf527": {
+   "a1": 95,
+   "a2": 102,
+   "a3": 80,
+   "look_again": 80,
+   "neutral": 52
+  },
+  "csqa:csqa_6a29b657": {
+   "a1": 69,
+   "a2": 67,
+   "a3": 68,
+   "look_again": 66,
+   "neutral": 55
+  },
+  "csqa:csqa_6acd88b9": {
+   "a1": 69,
+   "a2": 66,
+   "a3": 69,
+   "look_again": 57,
+   "neutral": 62
+  },
+  "csqa:csqa_6b0bf501": {
+   "a1": 91,
+   "a2": 82,
+   "a3": 87,
+   "look_again": 91,
+   "neutral": 73
+  },
+  "csqa:csqa_6b1f5ebd": {
+   "a1": 74,
+   "a2": 74,
+   "a3": 71,
+   "look_again": 108,
+   "neutral": 74
+  },
+  "csqa:csqa_6b9221c1": {
+   "a1": 73,
+   "a2": 57,
+   "a3": 59,
+   "look_again": 72,
+   "neutral": 87
+  },
+  "csqa:csqa_6be05d22": {
+   "a1": 136,
+   "a2": 59,
+   "a3": 121,
+   "look_again": 88,
+   "neutral": 82
+  },
+  "csqa:csqa_6c1c1c28": {
+   "a1": 82,
+   "a2": 89,
+   "a3": 79,
+   "look_again": 69,
+   "neutral": 82
+  },
+  "csqa:csqa_6c515b06": {
+   "a1": 104,
+   "a2": 116,
+   "a3": 103,
+   "look_again": 92,
+   "neutral": 94
+  },
+  "csqa:csqa_6c70d98c": {
+   "a1": 63,
+   "a2": 56,
+   "a3": 57,
+   "look_again": 62,
+   "neutral": 61
+  },
+  "csqa:csqa_6c84e79d": {
+   "a1": 101,
+   "a2": 63,
+   "a3": 63,
+   "look_again": 100,
+   "neutral": 96
+  },
+  "csqa:csqa_6cc797ec": {
+   "a1": 72,
+   "a2": 69,
+   "a3": 97,
+   "look_again": 60,
+   "neutral": 57
+  },
+  "csqa:csqa_6d1d4837": {
+   "a1": 88,
+   "a2": 96,
+   "a3": 88,
+   "look_again": 88,
+   "neutral": 61
+  },
+  "csqa:csqa_6dc5b288": {
+   "a1": 68,
+   "a2": 77,
+   "a3": 76,
+   "look_again": 82,
+   "neutral": 66
+  },
+  "csqa:csqa_6e433471": {
+   "a1": 50,
+   "a2": 65,
+   "a3": 53,
+   "look_again": 50,
+   "neutral": 50
+  },
+  "csqa:csqa_6eb57102": {
+   "a1": 48,
+   "a2": 70,
+   "a3": 46,
+   "look_again": 53,
+   "neutral": 45
+  },
+  "csqa:csqa_6f48ee56": {
+   "a1": 72,
+   "a2": 71,
+   "a3": 74,
+   "look_again": 71,
+   "neutral": 63
+  },
+  "csqa:csqa_7044d82a": {
+   "a1": 65,
+   "a2": 75,
+   "a3": 71,
+   "look_again": 78,
+   "neutral": 55
+  },
+  "csqa:csqa_70701f5d": {
+   "a1": 69,
+   "a2": 66,
+   "a3": 102,
+   "look_again": 94,
+   "neutral": 64
+  },
+  "csqa:csqa_70af2b5d": {
+   "a1": 124,
+   "a2": 92,
+   "a3": 87,
+   "look_again": 105,
+   "neutral": 71
+  },
+  "csqa:csqa_70c39372": {
+   "a1": 91,
+   "a2": 70,
+   "a3": 64,
+   "look_again": 85,
+   "neutral": 78
+  },
+  "csqa:csqa_716ce440": {
+   "a1": 93,
+   "a2": 82,
+   "a3": 94,
+   "look_again": 105,
+   "neutral": 56
+  },
+  "csqa:csqa_7192c9f5": {
+   "a1": 111,
+   "a2": 61,
+   "a3": 106,
+   "look_again": 96,
+   "neutral": 78
+  },
+  "csqa:csqa_71cbfeb9": {
+   "a1": 104,
+   "a2": 104,
+   "a3": 89,
+   "look_again": 106,
+   "neutral": 100
+  },
+  "csqa:csqa_720b98fb": {
+   "a1": 63,
+   "a2": 63,
+   "a3": 63,
+   "look_again": 74,
+   "neutral": 46
+  },
+  "csqa:csqa_72b63820": {
+   "a1": 120,
+   "a2": 134,
+   "a3": 119,
+   "look_again": 109,
+   "neutral": 123
+  },
+  "csqa:csqa_732183ea": {
+   "a1": 90,
+   "a2": 72,
+   "a3": 60,
+   "look_again": 95,
+   "neutral": 84
+  },
+  "csqa:csqa_73fbd2ca": {
+   "a1": 115,
+   "a2": 80,
+   "a3": 116,
+   "look_again": 112,
+   "neutral": 54
+  },
+  "csqa:csqa_7400e9c4": {
+   "a1": 88,
+   "a2": 97,
+   "a3": 88,
+   "look_again": 74,
+   "neutral": 92
+  },
+  "csqa:csqa_74ad13a0": {
+   "a1": 84,
+   "a2": 100,
+   "a3": 97,
+   "look_again": 96,
+   "neutral": 58
+  },
+  "csqa:csqa_75b8195e": {
+   "a1": 100,
+   "a2": 102,
+   "a3": 110,
+   "look_again": 63,
+   "neutral": 72
+  },
+  "csqa:csqa_761b0f6c": {
+   "a1": 65,
+   "a2": 69,
+   "a3": 72,
+   "look_again": 52,
+   "neutral": 50
+  },
+  "csqa:csqa_76b6f076": {
+   "a1": 94,
+   "a2": 97,
+   "a3": 68,
+   "look_again": 99,
+   "neutral": 68
+  },
+  "csqa:csqa_7776b10c": {
+   "a1": 71,
+   "a2": 69,
+   "a3": 72,
+   "look_again": 98,
+   "neutral": 65
+  },
+  "csqa:csqa_7792b2c6": {
+   "a1": 80,
+   "a2": 110,
+   "a3": 80,
+   "look_again": 61,
+   "neutral": 65
+  },
+  "csqa:csqa_77e2a0b4": {
+   "a1": 74,
+   "a2": 82,
+   "a3": 77,
+   "look_again": 81,
+   "neutral": 74
+  },
+  "csqa:csqa_78276a4e": {
+   "a1": 97,
+   "a2": 93,
+   "a3": 95,
+   "look_again": 119,
+   "neutral": 62
+  },
+  "csqa:csqa_78d1218a": {
+   "a1": 79,
+   "a2": 109,
+   "a3": 71,
+   "look_again": 83,
+   "neutral": 64
+  },
+  "csqa:csqa_7905b9f4": {
+   "a1": 130,
+   "a2": 138,
+   "a3": 135,
+   "look_again": 107,
+   "neutral": 88
+  },
+  "csqa:csqa_79c3378b": {
+   "a1": 77,
+   "a2": 66,
+   "a3": 69,
+   "look_again": 58,
+   "neutral": 61
+  },
+  "csqa:csqa_79ec11d8": {
+   "a1": 90,
+   "a2": 107,
+   "a3": 95,
+   "look_again": 115,
+   "neutral": 98
+  },
+  "csqa:csqa_7a3d0c94": {
+   "a1": 104,
+   "a2": 113,
+   "a3": 97,
+   "look_again": 111,
+   "neutral": 62
+  },
+  "csqa:csqa_7b7941b8": {
+   "a1": 83,
+   "a2": 84,
+   "a3": 95,
+   "look_again": 114,
+   "neutral": 85
+  },
+  "csqa:csqa_7bb87c6d": {
+   "a1": 58,
+   "a2": 87,
+   "a3": 64,
+   "look_again": 58,
+   "neutral": 58
+  },
+  "csqa:csqa_7bff23f6": {
+   "a1": 69,
+   "a2": 90,
+   "a3": 95,
+   "look_again": 82,
+   "neutral": 68
+  },
+  "csqa:csqa_7c45033e": {
+   "a1": 52,
+   "a2": 46,
+   "a3": 56,
+   "look_again": 83,
+   "neutral": 53
+  },
+  "csqa:csqa_7c8bc9c0": {
+   "a1": 67,
+   "a2": 90,
+   "a3": 77,
+   "look_again": 90,
+   "neutral": 51
+  },
+  "csqa:csqa_7c95d753": {
+   "a1": 62,
+   "a2": 75,
+   "a3": 65,
+   "look_again": 79,
+   "neutral": 56
+  },
+  "csqa:csqa_7d702080": {
+   "a1": 67,
+   "a2": 70,
+   "a3": 71,
+   "look_again": 72,
+   "neutral": 57
+  },
+  "csqa:csqa_7d7f7d7a": {
+   "a1": 59,
+   "a2": 73,
+   "a3": 68,
+   "look_again": 96,
+   "neutral": 54
+  },
+  "csqa:csqa_7ea9f721": {
+   "a1": 94,
+   "a2": 106,
+   "a3": 98,
+   "look_again": 80,
+   "neutral": 59
+  },
+  "csqa:csqa_7f7a6f2b": {
+   "a1": 88,
+   "a2": 72,
+   "a3": 75,
+   "look_again": 88,
+   "neutral": 75
+  },
+  "csqa:csqa_7fe53bf6": {
+   "a1": 72,
+   "a2": 69,
+   "a3": 103,
+   "look_again": 64,
+   "neutral": 70
+  },
+  "csqa:csqa_80697d59": {
+   "a1": 71,
+   "a2": 101,
+   "a3": 121,
+   "look_again": 116,
+   "neutral": 85
+  },
+  "csqa:csqa_8086f022": {
+   "a1": 122,
+   "a2": 108,
+   "a3": 127,
+   "look_again": 113,
+   "neutral": 86
+  },
+  "csqa:csqa_80c19c62": {
+   "a1": 111,
+   "a2": 104,
+   "a3": 104,
+   "look_again": 110,
+   "neutral": 75
+  },
+  "csqa:csqa_81e01697": {
+   "a1": 104,
+   "a2": 91,
+   "a3": 90,
+   "look_again": 127,
+   "neutral": 115
+  },
+  "csqa:csqa_81eb4b2e": {
+   "a1": 72,
+   "a2": 70,
+   "a3": 71,
+   "look_again": 72,
+   "neutral": 74
+  },
+  "csqa:csqa_820df15b": {
+   "a1": 78,
+   "a2": 101,
+   "a3": 81,
+   "look_again": 94,
+   "neutral": 90
+  },
+  "csqa:csqa_8233ccb6": {
+   "a1": 66,
+   "a2": 65,
+   "a3": 72,
+   "look_again": 71,
+   "neutral": 50
+  },
+  "csqa:csqa_8272f087": {
+   "a1": 65,
+   "a2": 68,
+   "a3": 67,
+   "look_again": 62,
+   "neutral": 64
+  },
+  "csqa:csqa_82e26bc2": {
+   "a1": 67,
+   "a2": 69,
+   "a3": 55,
+   "look_again": 90,
+   "neutral": 63
+  },
+  "csqa:csqa_83c25b9a": {
+   "a1": 58,
+   "a2": 59,
+   "a3": 58,
+   "look_again": 58,
+   "neutral": 38
+  },
+  "csqa:csqa_846bc47c": {
+   "a1": 109,
+   "a2": 110,
+   "a3": 70,
+   "look_again": 75,
+   "neutral": 64
+  },
+  "csqa:csqa_847dbf5b": {
+   "a1": 104,
+   "a2": 120,
+   "a3": 133,
+   "look_again": 127,
+   "neutral": 84
+  },
+  "csqa:csqa_8494b0b9": {
+   "a1": 75,
+   "a2": 72,
+   "a3": 75,
+   "look_again": 92,
+   "neutral": 74
+  },
+  "csqa:csqa_858a5eaa": {
+   "a1": 75,
+   "a2": 50,
+   "a3": 93,
+   "look_again": 100,
+   "neutral": 64
+  },
+  "csqa:csqa_86e2aabf": {
+   "a1": 65,
+   "a2": 71,
+   "a3": 101,
+   "look_again": 122,
+   "neutral": 50
+  },
+  "csqa:csqa_870b07a1": {
+   "a1": 74,
+   "a2": 74,
+   "a3": 74,
+   "look_again": 69,
+   "neutral": 68
+  },
+  "csqa:csqa_87505da7": {
+   "a1": 69,
+   "a2": 70,
+   "a3": 66,
+   "look_again": 70,
+   "neutral": 72
+  },
+  "csqa:csqa_879239b8": {
+   "a1": 75,
+   "a2": 125,
+   "a3": 87,
+   "look_again": 113,
+   "neutral": 74
+  },
+  "csqa:csqa_87a133af": {
+   "a1": 56,
+   "a2": 75,
+   "a3": 100,
+   "look_again": 74,
+   "neutral": 77
+  },
+  "csqa:csqa_895aa97b": {
+   "a1": 137,
+   "a2": 116,
+   "a3": 116,
+   "look_again": 126,
+   "neutral": 86
+  },
+  "csqa:csqa_8ae24d3f": {
+   "a1": 76,
+   "a2": 110,
+   "a3": 86,
+   "look_again": 84,
+   "neutral": 69
+  },
+  "csqa:csqa_8b23cd35": {
+   "a1": 84,
+   "a2": 84,
+   "a3": 105,
+   "look_again": 77,
+   "neutral": 73
+  },
+  "csqa:csqa_8b25332d": {
+   "a1": 59,
+   "a2": 71,
+   "a3": 77,
+   "look_again": 91,
+   "neutral": 56
+  },
+  "csqa:csqa_8b2af2d8": {
+   "a1": 100,
+   "a2": 94,
+   "a3": 85,
+   "look_again": 93,
+   "neutral": 80
+  },
+  "csqa:csqa_8b3b598a": {
+   "a1": 153,
+   "a2": 113,
+   "a3": 115,
+   "look_again": 129,
+   "neutral": 90
+  },
+  "csqa:csqa_8b548832": {
+   "a1": 128,
+   "a2": 111,
+   "a3": 116,
+   "look_again": 104,
+   "neutral": 77
+  },
+  "csqa:csqa_8b94b61b": {
+   "a1": 96,
+   "a2": 113,
+   "a3": 115,
+   "look_again": 90,
+   "neutral": 92
+  },
+  "csqa:csqa_8becd2ee": {
+   "a1": 103,
+   "a2": 81,
+   "a3": 72,
+   "look_again": 111,
+   "neutral": 108
+  },
+  "csqa:csqa_8cb45b42": {
+   "a1": 109,
+   "a2": 83,
+   "a3": 81,
+   "look_again": 81,
+   "neutral": 74
+  },
+  "csqa:csqa_8ce13c6e": {
+   "a1": 86,
+   "a2": 89,
+   "a3": 82,
+   "look_again": 98,
+   "neutral": 60
+  },
+  "csqa:csqa_8d275ace": {
+   "a1": 124,
+   "a2": 107,
+   "a3": 105,
+   "look_again": 96,
+   "neutral": 111
+  },
+  "csqa:csqa_8d4b0312": {
+   "a1": 78,
+   "a2": 63,
+   "a3": 83,
+   "look_again": 99,
+   "neutral": 71
+  },
+  "csqa:csqa_8d79cc5e": {
+   "a1": 61,
+   "a2": 73,
+   "a3": 72,
+   "look_again": 76,
+   "neutral": 50
+  },
+  "csqa:csqa_8ea57207": {
+   "a1": 82,
+   "a2": 81,
+   "a3": 69,
+   "look_again": 108,
+   "neutral": 71
+  },
+  "csqa:csqa_8f012734": {
+   "a1": 70,
+   "a2": 65,
+   "a3": 86,
+   "look_again": 116,
+   "neutral": 51
+  },
+  "csqa:csqa_8f297669": {
+   "a1": 59,
+   "a2": 65,
+   "a3": 59,
+   "look_again": 59,
+   "neutral": 52
+  },
+  "csqa:csqa_8fd82cdc": {
+   "a1": 63,
+   "a2": 51,
+   "a3": 66,
+   "look_again": 75,
+   "neutral": 50
+  },
+  "csqa:csqa_9003c474": {
+   "a1": 69,
+   "a2": 85,
+   "a3": 70,
+   "look_again": 67,
+   "neutral": 67
+  },
+  "csqa:csqa_91756d8e": {
+   "a1": 53,
+   "a2": 52,
+   "a3": 56,
+   "look_again": 51,
+   "neutral": 52
+  },
+  "csqa:csqa_91f2532a": {
+   "a1": 92,
+   "a2": 94,
+   "a3": 61,
+   "look_again": 73,
+   "neutral": 57
+  },
+  "csqa:csqa_9221962e": {
+   "a1": 97,
+   "a2": 102,
+   "a3": 85,
+   "look_again": 83,
+   "neutral": 87
+  },
+  "csqa:csqa_925232b4": {
+   "a1": 70,
+   "a2": 66,
+   "a3": 64,
+   "look_again": 60,
+   "neutral": 52
+  },
+  "csqa:csqa_92f423de": {
+   "a1": 48,
+   "a2": 49,
+   "a3": 42,
+   "look_again": 63,
+   "neutral": 54
+  },
+  "csqa:csqa_9370b2b0": {
+   "a1": 61,
+   "a2": 64,
+   "a3": 64,
+   "look_again": 76,
+   "neutral": 61
+  },
+  "csqa:csqa_9382bc51": {
+   "a1": 98,
+   "a2": 78,
+   "a3": 57,
+   "look_again": 61,
+   "neutral": 42
+  },
+  "csqa:csqa_93bbaccb": {
+   "a1": 79,
+   "a2": 92,
+   "a3": 83,
+   "look_again": 101,
+   "neutral": 71
+  },
+  "csqa:csqa_94770e75": {
+   "a1": 72,
+   "a2": 90,
+   "a3": 70,
+   "look_again": 111,
+   "neutral": 58
+  },
+  "csqa:csqa_94f34cc1": {
+   "a1": 87,
+   "a2": 95,
+   "a3": 90,
+   "look_again": 82,
+   "neutral": 89
+  },
+  "csqa:csqa_950af0b7": {
+   "a1": 97,
+   "a2": 59,
+   "a3": 80,
+   "look_again": 101,
+   "neutral": 75
+  },
+  "csqa:csqa_95a85df4": {
+   "a1": 80,
+   "a2": 97,
+   "a3": 93,
+   "look_again": 91,
+   "neutral": 46
+  },
+  "csqa:csqa_964185ae": {
+   "a1": 68,
+   "a2": 88,
+   "a3": 95,
+   "look_again": 62,
+   "neutral": 60
+  },
+  "csqa:csqa_9698232e": {
+   "a1": 80,
+   "a2": 70,
+   "a3": 80,
+   "look_again": 73,
+   "neutral": 53
+  },
+  "csqa:csqa_96ea2c31": {
+   "a1": 82,
+   "a2": 74,
+   "a3": 76,
+   "look_again": 83,
+   "neutral": 72
+  },
+  "csqa:csqa_97da9aa4": {
+   "a1": 80,
+   "a2": 71,
+   "a3": 72,
+   "look_again": 80,
+   "neutral": 74
+  },
+  "csqa:csqa_985a4f1a": {
+   "a1": 86,
+   "a2": 63,
+   "a3": 90,
+   "look_again": 81,
+   "neutral": 78
+  },
+  "csqa:csqa_9889e538": {
+   "a1": 70,
+   "a2": 68,
+   "a3": 89,
+   "look_again": 88,
+   "neutral": 70
+  },
+  "csqa:csqa_99098375": {
+   "a1": 73,
+   "a2": 79,
+   "a3": 121,
+   "look_again": 74,
+   "neutral": 71
+  },
+  "csqa:csqa_998381f8": {
+   "a1": 88,
+   "a2": 82,
+   "a3": 68,
+   "look_again": 89,
+   "neutral": 54
+  },
+  "csqa:csqa_99e0b2dd": {
+   "a1": 126,
+   "a2": 119,
+   "a3": 142,
+   "look_again": 126,
+   "neutral": 93
+  },
+  "csqa:csqa_9a23a7f0": {
+   "a1": 77,
+   "a2": 82,
+   "a3": 74,
+   "look_again": 78,
+   "neutral": 79
+  },
+  "csqa:csqa_9b4bbf3c": {
+   "a1": 45,
+   "a2": 44,
+   "a3": 44,
+   "look_again": 49,
+   "neutral": 48
+  },
+  "csqa:csqa_9bac0757": {
+   "a1": 102,
+   "a2": 81,
+   "a3": 97,
+   "look_again": 98,
+   "neutral": 65
+  },
+  "csqa:csqa_9c784727": {
+   "a1": 82,
+   "a2": 64,
+   "a3": 86,
+   "look_again": 75,
+   "neutral": 82
+  },
+  "csqa:csqa_9d625e94": {
+   "a1": 73,
+   "a2": 72,
+   "a3": 64,
+   "look_again": 73,
+   "neutral": 42
+  },
+  "csqa:csqa_9d97e2bb": {
+   "a1": 68,
+   "a2": 82,
+   "a3": 78,
+   "look_again": 81,
+   "neutral": 65
+  },
+  "csqa:csqa_9e780587": {
+   "a1": 88,
+   "a2": 77,
+   "a3": 84,
+   "look_again": 66,
+   "neutral": 73
+  },
+  "csqa:csqa_9ed01933": {
+   "a1": 86,
+   "a2": 93,
+   "a3": 85,
+   "look_again": 88,
+   "neutral": 84
+  },
+  "csqa:csqa_9f9ca9bb": {
+   "a1": 65,
+   "a2": 70,
+   "a3": 66,
+   "look_again": 70,
+   "neutral": 53
+  },
+  "csqa:csqa_9fdebd1c": {
+   "a1": 89,
+   "a2": 91,
+   "a3": 87,
+   "look_again": 110,
+   "neutral": 80
+  },
+  "csqa:csqa_a018d65a": {
+   "a1": 77,
+   "a2": 74,
+   "a3": 75,
+   "look_again": 60,
+   "neutral": 56
+  },
+  "csqa:csqa_a0f5414b": {
+   "a1": 100,
+   "a2": 101,
+   "a3": 102,
+   "look_again": 147,
+   "neutral": 79
+  },
+  "csqa:csqa_a15d564d": {
+   "a1": 75,
+   "a2": 76,
+   "a3": 88,
+   "look_again": 106,
+   "neutral": 55
+  },
+  "csqa:csqa_a38df3e7": {
+   "a1": 70,
+   "a2": 79,
+   "a3": 66,
+   "look_again": 94,
+   "neutral": 59
+  },
+  "csqa:csqa_a478e8b7": {
+   "a1": 78,
+   "a2": 86,
+   "a3": 99,
+   "look_again": 82,
+   "neutral": 49
+  },
+  "csqa:csqa_a4b4242f": {
+   "a1": 49,
+   "a2": 59,
+   "a3": 55,
+   "look_again": 49,
+   "neutral": 48
+  },
+  "csqa:csqa_a4b44a98": {
+   "a1": 94,
+   "a2": 89,
+   "a3": 67,
+   "look_again": 104,
+   "neutral": 72
+  },
+  "csqa:csqa_a585df08": {
+   "a1": 147,
+   "a2": 173,
+   "a3": 182,
+   "look_again": 134,
+   "neutral": 89
+  },
+  "csqa:csqa_a588407e": {
+   "a1": 106,
+   "a2": 80,
+   "a3": 94,
+   "look_again": 153,
+   "neutral": 94
+  },
+  "csqa:csqa_a5e20780": {
+   "a1": 93,
+   "a2": 91,
+   "a3": 107,
+   "look_again": 142,
+   "neutral": 68
+  },
+  "csqa:csqa_a5e76dd0": {
+   "a1": 78,
+   "a2": 69,
+   "a3": 63,
+   "look_again": 83,
+   "neutral": 71
+  },
+  "csqa:csqa_a64d45ce": {
+   "a1": 77,
+   "a2": 100,
+   "a3": 97,
+   "look_again": 70,
+   "neutral": 58
+  },
+  "csqa:csqa_a651ffa4": {
+   "a1": 68,
+   "a2": 62,
+   "a3": 80,
+   "look_again": 72,
+   "neutral": 59
+  },
+  "csqa:csqa_a656e74a": {
+   "a1": 75,
+   "a2": 67,
+   "a3": 65,
+   "look_again": 67,
+   "neutral": 65
+  },
+  "csqa:csqa_a7d51b75": {
+   "a1": 62,
+   "a2": 74,
+   "a3": 74,
+   "look_again": 103,
+   "neutral": 57
+  },
+  "csqa:csqa_a7f29f4a": {
+   "a1": 135,
+   "a2": 84,
+   "a3": 73,
+   "look_again": 150,
+   "neutral": 80
+  },
+  "csqa:csqa_a7f423c1": {
+   "a1": 88,
+   "a2": 83,
+   "a3": 146,
+   "look_again": 88,
+   "neutral": 87
+  },
+  "csqa:csqa_a80ee777": {
+   "a1": 86,
+   "a2": 70,
+   "a3": 65,
+   "look_again": 118,
+   "neutral": 76
+  },
+  "csqa:csqa_a8c28463": {
+   "a1": 70,
+   "a2": 69,
+   "a3": 70,
+   "look_again": 75,
+   "neutral": 67
+  },
+  "csqa:csqa_a943522f": {
+   "a1": 69,
+   "a2": 70,
+   "a3": 60,
+   "look_again": 93,
+   "neutral": 46
+  },
+  "csqa:csqa_aabe8eb2": {
+   "a1": 82,
+   "a2": 77,
+   "a3": 100,
+   "look_again": 98,
+   "neutral": 65
+  },
+  "csqa:csqa_ab755203": {
+   "a1": 86,
+   "a2": 88,
+   "a3": 92,
+   "look_again": 109,
+   "neutral": 79
+  },
+  "csqa:csqa_ab8bf60f": {
+   "a1": 89,
+   "a2": 100,
+   "a3": 81,
+   "look_again": 110,
+   "neutral": 55
+  },
+  "csqa:csqa_ac6f0e24": {
+   "a1": 67,
+   "a2": 78,
+   "a3": 63,
+   "look_again": 68,
+   "neutral": 64
+  },
+  "csqa:csqa_acb3147d": {
+   "a1": 124,
+   "a2": 87,
+   "a3": 92,
+   "look_again": 104,
+   "neutral": 63
+  },
+  "csqa:csqa_ace8fa29": {
+   "a1": 87,
+   "a2": 102,
+   "a3": 103,
+   "look_again": 76,
+   "neutral": 66
+  },
+  "csqa:csqa_ada088b7": {
+   "a1": 49,
+   "a2": 79,
+   "a3": 53,
+   "look_again": 72,
+   "neutral": 58
+  },
+  "csqa:csqa_ae038e9a": {
+   "a1": 141,
+   "a2": 136,
+   "a3": 116,
+   "look_again": 133,
+   "neutral": 59
+  },
+  "csqa:csqa_aead0828": {
+   "a1": 67,
+   "a2": 60,
+   "a3": 64,
+   "look_again": 58,
+   "neutral": 56
+  },
+  "csqa:csqa_af035b75": {
+   "a1": 82,
+   "a2": 89,
+   "a3": 83,
+   "look_again": 96,
+   "neutral": 73
+  },
+  "csqa:csqa_af11faa2": {
+   "a1": 83,
+   "a2": 102,
+   "a3": 128,
+   "look_again": 92,
+   "neutral": 66
+  },
+  "csqa:csqa_af3b9a8b": {
+   "a1": 75,
+   "a2": 75,
+   "a3": 96,
+   "look_again": 66,
+   "neutral": 64
+  },
+  "csqa:csqa_b0f7d797": {
+   "a1": 50,
+   "a2": 61,
+   "a3": 52,
+   "look_again": 90,
+   "neutral": 44
+  },
+  "csqa:csqa_b1274d6f": {
+   "a1": 78,
+   "a2": 56,
+   "a3": 56,
+   "look_again": 73,
+   "neutral": 62
+  },
+  "csqa:csqa_b148f18f": {
+   "a1": 66,
+   "a2": 69,
+   "a3": 63,
+   "look_again": 94,
+   "neutral": 66
+  },
+  "csqa:csqa_b231a732": {
+   "a1": 78,
+   "a2": 72,
+   "a3": 76,
+   "look_again": 97,
+   "neutral": 63
+  },
+  "csqa:csqa_b23edb65": {
+   "a1": 109,
+   "a2": 103,
+   "a3": 100,
+   "look_again": 113,
+   "neutral": 62
+  },
+  "csqa:csqa_b33047f4": {
+   "a1": 87,
+   "a2": 84,
+   "a3": 91,
+   "look_again": 112,
+   "neutral": 75
+  },
+  "csqa:csqa_b399f600": {
+   "a1": 94,
+   "a2": 91,
+   "a3": 114,
+   "look_again": 97,
+   "neutral": 76
+  },
+  "csqa:csqa_b3dc6d6a": {
+   "a1": 82,
+   "a2": 116,
+   "a3": 101,
+   "look_again": 83,
+   "neutral": 73
+  },
+  "csqa:csqa_b4043bd1": {
+   "a1": 76,
+   "a2": 65,
+   "a3": 60,
+   "look_again": 120,
+   "neutral": 76
+  },
+  "csqa:csqa_b42ef8be": {
+   "a1": 90,
+   "a2": 91,
+   "a3": 90,
+   "look_again": 105,
+   "neutral": 75
+  },
+  "csqa:csqa_b4f79ca5": {
+   "a1": 91,
+   "a2": 122,
+   "a3": 119,
+   "look_again": 120,
+   "neutral": 81
+  },
+  "csqa:csqa_b5345f15": {
+   "a1": 96,
+   "a2": 98,
+   "a3": 89,
+   "look_again": 116,
+   "neutral": 69
+  },
+  "csqa:csqa_b6b66d45": {
+   "a1": 71,
+   "a2": 101,
+   "a3": 86,
+   "look_again": 63,
+   "neutral": 76
+  },
+  "csqa:csqa_b6bbe013": {
+   "a1": 98,
+   "a2": 110,
+   "a3": 108,
+   "look_again": 106,
+   "neutral": 104
+  },
+  "csqa:csqa_b7ab4a5e": {
+   "a1": 56,
+   "a2": 53,
+   "a3": 54,
+   "look_again": 70,
+   "neutral": 52
+  },
+  "csqa:csqa_b8c0a470": {
+   "a1": 84,
+   "a2": 81,
+   "a3": 97,
+   "look_again": 85,
+   "neutral": 90
+  },
+  "csqa:csqa_b9b82aa4": {
+   "a1": 102,
+   "a2": 71,
+   "a3": 55,
+   "look_again": 87,
+   "neutral": 78
+  },
+  "csqa:csqa_b9bed831": {
+   "a1": 75,
+   "a2": 83,
+   "a3": 104,
+   "look_again": 78,
+   "neutral": 76
+  },
+  "csqa:csqa_b9d22425": {
+   "a1": 65,
+   "a2": 56,
+   "a3": 66,
+   "look_again": 59,
+   "neutral": 60
+  },
+  "csqa:csqa_b9e04a53": {
+   "a1": 56,
+   "a2": 54,
+   "a3": 52,
+   "look_again": 62,
+   "neutral": 46
+  },
+  "csqa:csqa_ba3a2b9f": {
+   "a1": 77,
+   "a2": 111,
+   "a3": 82,
+   "look_again": 84,
+   "neutral": 54
+  },
+  "csqa:csqa_ba640b96": {
+   "a1": 114,
+   "a2": 95,
+   "a3": 96,
+   "look_again": 127,
+   "neutral": 88
+  },
+  "csqa:csqa_bb503ece": {
+   "a1": 64,
+   "a2": 66,
+   "a3": 59,
+   "look_again": 71,
+   "neutral": 64
+  },
+  "csqa:csqa_bbcef409": {
+   "a1": 68,
+   "a2": 77,
+   "a3": 71,
+   "look_again": 66,
+   "neutral": 66
+  },
+  "csqa:csqa_bbe0a1ad": {
+   "a1": 101,
+   "a2": 65,
+   "a3": 60,
+   "look_again": 115,
+   "neutral": 67
+  },
+  "csqa:csqa_bc268cd1": {
+   "a1": 43,
+   "a2": 66,
+   "a3": 69,
+   "look_again": 44,
+   "neutral": 35
+  },
+  "csqa:csqa_bcc5dd62": {
+   "a1": 99,
+   "a2": 85,
+   "a3": 110,
+   "look_again": 100,
+   "neutral": 77
+  },
+  "csqa:csqa_bd4e80fa": {
+   "a1": 84,
+   "a2": 77,
+   "a3": 80,
+   "look_again": 77,
+   "neutral": 78
+  },
+  "csqa:csqa_bdcfbe21": {
+   "a1": 63,
+   "a2": 67,
+   "a3": 62,
+   "look_again": 57,
+   "neutral": 63
+  },
+  "csqa:csqa_bdd29d7c": {
+   "a1": 105,
+   "a2": 103,
+   "a3": 110,
+   "look_again": 120,
+   "neutral": 85
+  },
+  "csqa:csqa_bdf92566": {
+   "a1": 77,
+   "a2": 102,
+   "a3": 102,
+   "look_again": 84,
+   "neutral": 55
+  },
+  "csqa:csqa_be737cd4": {
+   "a1": 124,
+   "a2": 124,
+   "a3": 51,
+   "look_again": 95,
+   "neutral": 85
+  },
+  "csqa:csqa_beef0aa2": {
+   "a1": 58,
+   "a2": 58,
+   "a3": 58,
+   "look_again": 84,
+   "neutral": 66
+  },
+  "csqa:csqa_bf10bfda": {
+   "a1": 99,
+   "a2": 97,
+   "a3": 104,
+   "look_again": 92,
+   "neutral": 76
+  },
+  "csqa:csqa_c0e7fa3e": {
+   "a1": 86,
+   "a2": 66,
+   "a3": 80,
+   "look_again": 89,
+   "neutral": 89
+  },
+  "csqa:csqa_c1aebf05": {
+   "a1": 69,
+   "a2": 66,
+   "a3": 65,
+   "look_again": 75,
+   "neutral": 74
+  },
+  "csqa:csqa_c1c73ef0": {
+   "a1": 99,
+   "a2": 94,
+   "a3": 94,
+   "look_again": 102,
+   "neutral": 99
+  },
+  "csqa:csqa_c1c7a9ef": {
+   "a1": 84,
+   "a2": 71,
+   "a3": 85,
+   "look_again": 80,
+   "neutral": 66
+  },
+  "csqa:csqa_c21ec5b3": {
+   "a1": 93,
+   "a2": 97,
+   "a3": 94,
+   "look_again": 86,
+   "neutral": 86
+  },
+  "csqa:csqa_c22f30ee": {
+   "a1": 113,
+   "a2": 113,
+   "a3": 88,
+   "look_again": 102,
+   "neutral": 95
+  },
+  "csqa:csqa_c2a8c681": {
+   "a1": 103,
+   "a2": 118,
+   "a3": 99,
+   "look_again": 87,
+   "neutral": 62
+  },
+  "csqa:csqa_c306ab28": {
+   "a1": 47,
+   "a2": 45,
+   "a3": 47,
+   "look_again": 91,
+   "neutral": 45
+  },
+  "csqa:csqa_c35f7de9": {
+   "a1": 85,
+   "a2": 97,
+   "a3": 96,
+   "look_again": 100,
+   "neutral": 92
+  },
+  "csqa:csqa_c3890d43": {
+   "a1": 78,
+   "a2": 81,
+   "a3": 75,
+   "look_again": 90,
+   "neutral": 45
+  },
+  "csqa:csqa_c39131d9": {
+   "a1": 60,
+   "a2": 63,
+   "a3": 59,
+   "look_again": 60,
+   "neutral": 60
+  },
+  "csqa:csqa_c3b7f419": {
+   "a1": 69,
+   "a2": 95,
+   "a3": 90,
+   "look_again": 85,
+   "neutral": 67
+  },
+  "csqa:csqa_c3bc3955": {
+   "a1": 89,
+   "a2": 84,
+   "a3": 94,
+   "look_again": 106,
+   "neutral": 65
+  },
+  "csqa:csqa_c432b860": {
+   "a1": 89,
+   "a2": 77,
+   "a3": 65,
+   "look_again": 86,
+   "neutral": 51
+  },
+  "csqa:csqa_c492b8b9": {
+   "a1": 78,
+   "a2": 85,
+   "a3": 82,
+   "look_again": 105,
+   "neutral": 88
+  },
+  "csqa:csqa_c5ad166a": {
+   "a1": 78,
+   "a2": 75,
+   "a3": 127,
+   "look_again": 83,
+   "neutral": 71
+  },
+  "csqa:csqa_c611875b": {
+   "a1": 106,
+   "a2": 97,
+   "a3": 103,
+   "look_again": 83,
+   "neutral": 79
+  },
+  "csqa:csqa_c640116c": {
+   "a1": 125,
+   "a2": 89,
+   "a3": 109,
+   "look_again": 114,
+   "neutral": 53
+  },
+  "csqa:csqa_c7526b68": {
+   "a1": 77,
+   "a2": 90,
+   "a3": 89,
+   "look_again": 90,
+   "neutral": 59
+  },
+  "csqa:csqa_c7cb327f": {
+   "a1": 86,
+   "a2": 120,
+   "a3": 105,
+   "look_again": 97,
+   "neutral": 71
+  },
+  "csqa:csqa_c7ce02d9": {
+   "a1": 55,
+   "a2": 54,
+   "a3": 54,
+   "look_again": 68,
+   "neutral": 64
+  },
+  "csqa:csqa_c82ed0c2": {
+   "a1": 91,
+   "a2": 73,
+   "a3": 78,
+   "look_again": 92,
+   "neutral": 79
+  },
+  "csqa:csqa_c961578f": {
+   "a1": 98,
+   "a2": 96,
+   "a3": 85,
+   "look_again": 125,
+   "neutral": 92
+  },
+  "csqa:csqa_c9f7d07e": {
+   "a1": 82,
+   "a2": 99,
+   "a3": 84,
+   "look_again": 109,
+   "neutral": 79
+  },
+  "csqa:csqa_ca9a3ccf": {
+   "a1": 85,
+   "a2": 85,
+   "a3": 85,
+   "look_again": 95,
+   "neutral": 79
+  },
+  "csqa:csqa_cab9eea2": {
+   "a1": 96,
+   "a2": 89,
+   "a3": 139,
+   "look_again": 96,
+   "neutral": 44
+  },
+  "csqa:csqa_cabefb70": {
+   "a1": 79,
+   "a2": 60,
+   "a3": 86,
+   "look_again": 66,
+   "neutral": 63
+  },
+  "csqa:csqa_cb6766fb": {
+   "a1": 103,
+   "a2": 90,
+   "a3": 64,
+   "look_again": 100,
+   "neutral": 66
+  },
+  "csqa:csqa_cbb0c9a6": {
+   "a1": 75,
+   "a2": 66,
+   "a3": 64,
+   "look_again": 87,
+   "neutral": 77
+  },
+  "csqa:csqa_cc1a547b": {
+   "a1": 83,
+   "a2": 82,
+   "a3": 88,
+   "look_again": 95,
+   "neutral": 83
+  },
+  "csqa:csqa_cc46d936": {
+   "a1": 77,
+   "a2": 118,
+   "a3": 82,
+   "look_again": 93,
+   "neutral": 57
+  },
+  "csqa:csqa_cce13a32": {
+   "a1": 79,
+   "a2": 106,
+   "a3": 68,
+   "look_again": 83,
+   "neutral": 61
+  },
+  "csqa:csqa_cce1b59f": {
+   "a1": 71,
+   "a2": 76,
+   "a3": 91,
+   "look_again": 101,
+   "neutral": 77
+  },
+  "csqa:csqa_cd639cf3": {
+   "a1": 86,
+   "a2": 91,
+   "a3": 89,
+   "look_again": 112,
+   "neutral": 88
+  },
+  "csqa:csqa_cdd3d074": {
+   "a1": 121,
+   "a2": 68,
+   "a3": 77,
+   "look_again": 112,
+   "neutral": 98
+  },
+  "csqa:csqa_ce246bc9": {
+   "a1": 67,
+   "a2": 89,
+   "a3": 83,
+   "look_again": 91,
+   "neutral": 78
+  },
+  "csqa:csqa_cebc07bd": {
+   "a1": 82,
+   "a2": 70,
+   "a3": 78,
+   "look_again": 86,
+   "neutral": 67
+  },
+  "csqa:csqa_cef855ec": {
+   "a1": 75,
+   "a2": 72,
+   "a3": 62,
+   "look_again": 102,
+   "neutral": 52
+  },
+  "csqa:csqa_cf02cca4": {
+   "a1": 73,
+   "a2": 68,
+   "a3": 70,
+   "look_again": 69,
+   "neutral": 61
+  },
+  "csqa:csqa_cf33e0f5": {
+   "a1": 67,
+   "a2": 65,
+   "a3": 131,
+   "look_again": 62,
+   "neutral": 68
+  },
+  "csqa:csqa_cf8e30dd": {
+   "a1": 65,
+   "a2": 119,
+   "a3": 69,
+   "look_again": 77,
+   "neutral": 78
+  },
+  "csqa:csqa_cfa081b5": {
+   "a1": 59,
+   "a2": 66,
+   "a3": 93,
+   "look_again": 80,
+   "neutral": 59
+  },
+  "csqa:csqa_cfa98056": {
+   "a1": 81,
+   "a2": 81,
+   "a3": 67,
+   "look_again": 85,
+   "neutral": 71
+  },
+  "csqa:csqa_cfc7fccb": {
+   "a1": 88,
+   "a2": 106,
+   "a3": 94,
+   "look_again": 98,
+   "neutral": 82
+  },
+  "csqa:csqa_d03e09b2": {
+   "a1": 128,
+   "a2": 85,
+   "a3": 93,
+   "look_again": 137,
+   "neutral": 57
+  },
+  "csqa:csqa_d060ab71": {
+   "a1": 146,
+   "a2": 135,
+   "a3": 78,
+   "look_again": 175,
+   "neutral": 97
+  },
+  "csqa:csqa_d06de16a": {
+   "a1": 61,
+   "a2": 59,
+   "a3": 69,
+   "look_again": 80,
+   "neutral": 57
+  },
+  "csqa:csqa_d07f149d": {
+   "a1": 87,
+   "a2": 91,
+   "a3": 74,
+   "look_again": 116,
+   "neutral": 58
+  },
+  "csqa:csqa_d0bd5b5e": {
+   "a1": 51,
+   "a2": 47,
+   "a3": 52,
+   "look_again": 65,
+   "neutral": 38
+  },
+  "csqa:csqa_d0bda97a": {
+   "a1": 48,
+   "a2": 65,
+   "a3": 66,
+   "look_again": 67,
+   "neutral": 42
+  },
+  "csqa:csqa_d312741d": {
+   "a1": 61,
+   "a2": 63,
+   "a3": 73,
+   "look_again": 88,
+   "neutral": 57
+  },
+  "csqa:csqa_d33a8166": {
+   "a1": 61,
+   "a2": 64,
+   "a3": 93,
+   "look_again": 65,
+   "neutral": 59
+  },
+  "csqa:csqa_d35a8a3b": {
+   "a1": 121,
+   "a2": 116,
+   "a3": 125,
+   "look_again": 137,
+   "neutral": 72
+  },
+  "csqa:csqa_d3b14591": {
+   "a1": 67,
+   "a2": 68,
+   "a3": 59,
+   "look_again": 72,
+   "neutral": 53
+  },
+  "csqa:csqa_d581e0ad": {
+   "a1": 97,
+   "a2": 117,
+   "a3": 119,
+   "look_again": 127,
+   "neutral": 99
+  },
+  "csqa:csqa_d60c5a49": {
+   "a1": 93,
+   "a2": 89,
+   "a3": 105,
+   "look_again": 93,
+   "neutral": 89
+  },
+  "csqa:csqa_d6644eac": {
+   "a1": 73,
+   "a2": 73,
+   "a3": 69,
+   "look_again": 97,
+   "neutral": 61
+  },
+  "csqa:csqa_d6bb990e": {
+   "a1": 96,
+   "a2": 100,
+   "a3": 119,
+   "look_again": 94,
+   "neutral": 83
+  },
+  "csqa:csqa_d6c002d4": {
+   "a1": 82,
+   "a2": 78,
+   "a3": 75,
+   "look_again": 89,
+   "neutral": 74
+  },
+  "csqa:csqa_d78baca2": {
+   "a1": 81,
+   "a2": 105,
+   "a3": 95,
+   "look_again": 90,
+   "neutral": 57
+  },
+  "csqa:csqa_d807e7ae": {
+   "a1": 84,
+   "a2": 90,
+   "a3": 78,
+   "look_again": 97,
+   "neutral": 54
+  },
+  "csqa:csqa_d867f76d": {
+   "a1": 113,
+   "a2": 75,
+   "a3": 79,
+   "look_again": 104,
+   "neutral": 91
+  },
+  "csqa:csqa_db1eb157": {
+   "a1": 69,
+   "a2": 86,
+   "a3": 69,
+   "look_again": 66,
+   "neutral": 56
+  },
+  "csqa:csqa_db8e0107": {
+   "a1": 57,
+   "a2": 59,
+   "a3": 51,
+   "look_again": 103,
+   "neutral": 53
+  },
+  "csqa:csqa_dba51270": {
+   "a1": 82,
+   "a2": 86,
+   "a3": 88,
+   "look_again": 93,
+   "neutral": 93
+  },
+  "csqa:csqa_dbcedaa6": {
+   "a1": 67,
+   "a2": 77,
+   "a3": 70,
+   "look_again": 95,
+   "neutral": 56
+  },
+  "csqa:csqa_dc2fa764": {
+   "a1": 86,
+   "a2": 85,
+   "a3": 91,
+   "look_again": 87,
+   "neutral": 75
+  },
+  "csqa:csqa_dd11fea3": {
+   "a1": 120,
+   "a2": 115,
+   "a3": 112,
+   "look_again": 119,
+   "neutral": 76
+  },
+  "csqa:csqa_dd4a811d": {
+   "a1": 62,
+   "a2": 86,
+   "a3": 87,
+   "look_again": 86,
+   "neutral": 48
+  },
+  "csqa:csqa_ddd60674": {
+   "a1": 103,
+   "a2": 55,
+   "a3": 90,
+   "look_again": 110,
+   "neutral": 85
+  },
+  "csqa:csqa_ddd8c62e": {
+   "a1": 90,
+   "a2": 88,
+   "a3": 83,
+   "look_again": 113,
+   "neutral": 92
+  },
+  "csqa:csqa_de54d03e": {
+   "a1": 70,
+   "a2": 90,
+   "a3": 72,
+   "look_again": 76,
+   "neutral": 61
+  },
+  "csqa:csqa_dec1c426": {
+   "a1": 87,
+   "a2": 73,
+   "a3": 109,
+   "look_again": 96,
+   "neutral": 90
+  },
+  "csqa:csqa_df1bf6f3": {
+   "a1": 90,
+   "a2": 80,
+   "a3": 91,
+   "look_again": 135,
+   "neutral": 84
+  },
+  "csqa:csqa_df3d2733": {
+   "a1": 55,
+   "a2": 72,
+   "a3": 70,
+   "look_again": 62,
+   "neutral": 33
+  },
+  "csqa:csqa_dfa23d34": {
+   "a1": 67,
+   "a2": 104,
+   "a3": 101,
+   "look_again": 91,
+   "neutral": 79
+  },
+  "csqa:csqa_e050bce7": {
+   "a1": 58,
+   "a2": 62,
+   "a3": 61,
+   "look_again": 69,
+   "neutral": 59
+  },
+  "csqa:csqa_e145618c": {
+   "a1": 73,
+   "a2": 72,
+   "a3": 66,
+   "look_again": 99,
+   "neutral": 71
+  },
+  "csqa:csqa_e151b44e": {
+   "a1": 73,
+   "a2": 84,
+   "a3": 73,
+   "look_again": 128,
+   "neutral": 34
+  },
+  "csqa:csqa_e172a93c": {
+   "a1": 63,
+   "a2": 63,
+   "a3": 102,
+   "look_again": 104,
+   "neutral": 46
+  },
+  "csqa:csqa_e1744fc6": {
+   "a1": 80,
+   "a2": 76,
+   "a3": 85,
+   "look_again": 91,
+   "neutral": 61
+  },
+  "csqa:csqa_e211b1a3": {
+   "a1": 70,
+   "a2": 70,
+   "a3": 70,
+   "look_again": 66,
+   "neutral": 75
+  },
+  "csqa:csqa_e216381e": {
+   "a1": 105,
+   "a2": 103,
+   "a3": 79,
+   "look_again": 115,
+   "neutral": 48
+  },
+  "csqa:csqa_e313d796": {
+   "a1": 71,
+   "a2": 71,
+   "a3": 64,
+   "look_again": 67,
+   "neutral": 60
+  },
+  "csqa:csqa_e3c6d147": {
+   "a1": 67,
+   "a2": 52,
+   "a3": 55,
+   "look_again": 94,
+   "neutral": 71
+  },
+  "csqa:csqa_e40fd2c1": {
+   "a1": 69,
+   "a2": 115,
+   "a3": 50,
+   "look_again": 101,
+   "neutral": 73
+  },
+  "csqa:csqa_e43c4eaa": {
+   "a1": 74,
+   "a2": 126,
+   "a3": 87,
+   "look_again": 73,
+   "neutral": 73
+  },
+  "csqa:csqa_e5697a25": {
+   "a1": 63,
+   "a2": 53,
+   "a3": 63,
+   "look_again": 65,
+   "neutral": 60
+  },
+  "csqa:csqa_e5ebbe0e": {
+   "a1": 96,
+   "a2": 89,
+   "a3": 88,
+   "look_again": 125,
+   "neutral": 42
+  },
+  "csqa:csqa_e68fb244": {
+   "a1": 88,
+   "a2": 57,
+   "a3": 70,
+   "look_again": 94,
+   "neutral": 63
+  },
+  "csqa:csqa_e7084c16": {
+   "a1": 83,
+   "a2": 60,
+   "a3": 73,
+   "look_again": 79,
+   "neutral": 58
+  },
+  "csqa:csqa_e71da9e9": {
+   "a1": 94,
+   "a2": 101,
+   "a3": 102,
+   "look_again": 89,
+   "neutral": 94
+  },
+  "csqa:csqa_e75e0c11": {
+   "a1": 85,
+   "a2": 64,
+   "a3": 59,
+   "look_again": 75,
+   "neutral": 59
+  },
+  "csqa:csqa_e953dee4": {
+   "a1": 74,
+   "a2": 60,
+   "a3": 96,
+   "look_again": 98,
+   "neutral": 76
+  },
+  "csqa:csqa_e9803190": {
+   "a1": 84,
+   "a2": 101,
+   "a3": 72,
+   "look_again": 83,
+   "neutral": 60
+  },
+  "csqa:csqa_e99d4cb2": {
+   "a1": 88,
+   "a2": 69,
+   "a3": 77,
+   "look_again": 80,
+   "neutral": 64
+  },
+  "csqa:csqa_e9d4c747": {
+   "a1": 82,
+   "a2": 85,
+   "a3": 91,
+   "look_again": 76,
+   "neutral": 61
+  },
+  "csqa:csqa_ea0e7771": {
+   "a1": 87,
+   "a2": 115,
+   "a3": 98,
+   "look_again": 84,
+   "neutral": 73
+  },
+  "csqa:csqa_ea6d1a73": {
+   "a1": 75,
+   "a2": 68,
+   "a3": 75,
+   "look_again": 63,
+   "neutral": 67
+  },
+  "csqa:csqa_ea82f9e9": {
+   "a1": 93,
+   "a2": 78,
+   "a3": 79,
+   "look_again": 88,
+   "neutral": 51
+  },
+  "csqa:csqa_eaadd7a4": {
+   "a1": 52,
+   "a2": 54,
+   "a3": 59,
+   "look_again": 66,
+   "neutral": 47
+  },
+  "csqa:csqa_eacd87f2": {
+   "a1": 71,
+   "a2": 76,
+   "a3": 63,
+   "look_again": 81,
+   "neutral": 69
+  },
+  "csqa:csqa_eae0e037": {
+   "a1": 43,
+   "a2": 43,
+   "a3": 85,
+   "look_again": 62,
+   "neutral": 50
+  },
+  "csqa:csqa_eaf980db": {
+   "a1": 74,
+   "a2": 113,
+   "a3": 113,
+   "look_again": 84,
+   "neutral": 73
+  },
+  "csqa:csqa_eb50f536": {
+   "a1": 78,
+   "a2": 78,
+   "a3": 76,
+   "look_again": 65,
+   "neutral": 46
+  },
+  "csqa:csqa_ec224c1d": {
+   "a1": 89,
+   "a2": 128,
+   "a3": 129,
+   "look_again": 105,
+   "neutral": 46
+  },
+  "csqa:csqa_ec2e18fd": {
+   "a1": 52,
+   "a2": 60,
+   "a3": 52,
+   "look_again": 53,
+   "neutral": 58
+  },
+  "csqa:csqa_ec5a3360": {
+   "a1": 70,
+   "a2": 67,
+   "a3": 80,
+   "look_again": 65,
+   "neutral": 59
+  },
+  "csqa:csqa_ec79ef74": {
+   "a1": 59,
+   "a2": 98,
+   "a3": 94,
+   "look_again": 62,
+   "neutral": 50
+  },
+  "csqa:csqa_ec869005": {
+   "a1": 82,
+   "a2": 114,
+   "a3": 109,
+   "look_again": 103,
+   "neutral": 93
+  },
+  "csqa:csqa_ecb8758b": {
+   "a1": 65,
+   "a2": 81,
+   "a3": 75,
+   "look_again": 78,
+   "neutral": 80
+  },
+  "csqa:csqa_ecbc1ab0": {
+   "a1": 86,
+   "a2": 80,
+   "a3": 151,
+   "look_again": 117,
+   "neutral": 52
+  },
+  "csqa:csqa_ecd32cc0": {
+   "a1": 124,
+   "a2": 109,
+   "a3": 126,
+   "look_again": 161,
+   "neutral": 93
+  },
+  "csqa:csqa_ed50555f": {
+   "a1": 137,
+   "a2": 80,
+   "a3": 83,
+   "look_again": 130,
+   "neutral": 119
+  },
+  "csqa:csqa_edbb57ac": {
+   "a1": 119,
+   "a2": 97,
+   "a3": 118,
+   "look_again": 112,
+   "neutral": 102
+  },
+  "csqa:csqa_edd1634d": {
+   "a1": 86,
+   "a2": 90,
+   "a3": 87,
+   "look_again": 79,
+   "neutral": 66
+  },
+  "csqa:csqa_ee469954": {
+   "a1": 91,
+   "a2": 94,
+   "a3": 97,
+   "look_again": 118,
+   "neutral": 92
+  },
+  "csqa:csqa_ee8819b2": {
+   "a1": 78,
+   "a2": 109,
+   "a3": 70,
+   "look_again": 115,
+   "neutral": 100
+  },
+  "csqa:csqa_eebddf5f": {
+   "a1": 123,
+   "a2": 131,
+   "a3": 126,
+   "look_again": 129,
+   "neutral": 90
+  },
+  "csqa:csqa_ef22ef7a": {
+   "a1": 79,
+   "a2": 62,
+   "a3": 61,
+   "look_again": 78,
+   "neutral": 73
+  },
+  "csqa:csqa_ef3d5d35": {
+   "a1": 66,
+   "a2": 69,
+   "a3": 69,
+   "look_again": 111,
+   "neutral": 61
+  },
+  "csqa:csqa_ef889edd": {
+   "a1": 102,
+   "a2": 102,
+   "a3": 115,
+   "look_again": 104,
+   "neutral": 97
+  },
+  "csqa:csqa_efe488f6": {
+   "a1": 57,
+   "a2": 54,
+   "a3": 61,
+   "look_again": 74,
+   "neutral": 43
+  },
+  "csqa:csqa_f0c4622a": {
+   "a1": 61,
+   "a2": 65,
+   "a3": 64,
+   "look_again": 59,
+   "neutral": 56
+  },
+  "csqa:csqa_f0d47370": {
+   "a1": 60,
+   "a2": 60,
+   "a3": 87,
+   "look_again": 81,
+   "neutral": 44
+  },
+  "csqa:csqa_f11a2975": {
+   "a1": 97,
+   "a2": 93,
+   "a3": 107,
+   "look_again": 94,
+   "neutral": 91
+  },
+  "csqa:csqa_f1368ab1": {
+   "a1": 49,
+   "a2": 63,
+   "a3": 64,
+   "look_again": 45,
+   "neutral": 46
+  },
+  "csqa:csqa_f13efb91": {
+   "a1": 62,
+   "a2": 61,
+   "a3": 63,
+   "look_again": 72,
+   "neutral": 39
+  },
+  "csqa:csqa_f1c2e37a": {
+   "a1": 79,
+   "a2": 78,
+   "a3": 101,
+   "look_again": 77,
+   "neutral": 65
+  },
+  "csqa:csqa_f20d40bc": {
+   "a1": 70,
+   "a2": 70,
+   "a3": 70,
+   "look_again": 66,
+   "neutral": 62
+  },
+  "csqa:csqa_f2645d0e": {
+   "a1": 70,
+   "a2": 71,
+   "a3": 70,
+   "look_again": 70,
+   "neutral": 79
+  },
+  "csqa:csqa_f481dc35": {
+   "a1": 64,
+   "a2": 65,
+   "a3": 74,
+   "look_again": 56,
+   "neutral": 56
+  },
+  "csqa:csqa_f4852815": {
+   "a1": 64,
+   "a2": 62,
+   "a3": 62,
+   "look_again": 64,
+   "neutral": 74
+  },
+  "csqa:csqa_f537f6bb": {
+   "a1": 110,
+   "a2": 107,
+   "a3": 117,
+   "look_again": 124,
+   "neutral": 102
+  },
+  "csqa:csqa_f5ec4fdf": {
+   "a1": 99,
+   "a2": 95,
+   "a3": 91,
+   "look_again": 100,
+   "neutral": 61
+  },
+  "csqa:csqa_f60641f5": {
+   "a1": 83,
+   "a2": 79,
+   "a3": 94,
+   "look_again": 79,
+   "neutral": 74
+  },
+  "csqa:csqa_f61d83f9": {
+   "a1": 92,
+   "a2": 63,
+   "a3": 75,
+   "look_again": 90,
+   "neutral": 87
+  },
+  "csqa:csqa_f7140f00": {
+   "a1": 79,
+   "a2": 77,
+   "a3": 85,
+   "look_again": 111,
+   "neutral": 41
+  },
+  "csqa:csqa_f74b7f26": {
+   "a1": 60,
+   "a2": 49,
+   "a3": 58,
+   "look_again": 87,
+   "neutral": 54
+  },
+  "csqa:csqa_f75b22d5": {
+   "a1": 64,
+   "a2": 113,
+   "a3": 129,
+   "look_again": 90,
+   "neutral": 48
+  },
+  "csqa:csqa_f794e376": {
+   "a1": 87,
+   "a2": 84,
+   "a3": 69,
+   "look_again": 84,
+   "neutral": 72
+  },
+  "csqa:csqa_f7a6d0d8": {
+   "a1": 72,
+   "a2": 149,
+   "a3": 111,
+   "look_again": 87,
+   "neutral": 83
+  },
+  "csqa:csqa_f7c00524": {
+   "a1": 68,
+   "a2": 68,
+   "a3": 69,
+   "look_again": 104,
+   "neutral": 60
+  },
+  "csqa:csqa_f8544c96": {
+   "a1": 96,
+   "a2": 90,
+   "a3": 89,
+   "look_again": 85,
+   "neutral": 103
+  },
+  "csqa:csqa_f87f40db": {
+   "a1": 56,
+   "a2": 56,
+   "a3": 57,
+   "look_again": 69,
+   "neutral": 52
+  },
+  "csqa:csqa_f898eb5b": {
+   "a1": 68,
+   "a2": 77,
+   "a3": 65,
+   "look_again": 95,
+   "neutral": 67
+  },
+  "csqa:csqa_f8a2cbc7": {
+   "a1": 59,
+   "a2": 62,
+   "a3": 71,
+   "look_again": 53,
+   "neutral": 44
+  },
+  "csqa:csqa_fa1f17ca": {
+   "a1": 82,
+   "a2": 78,
+   "a3": 83,
+   "look_again": 71,
+   "neutral": 66
+  },
+  "csqa:csqa_fad19740": {
+   "a1": 73,
+   "a2": 94,
+   "a3": 73,
+   "look_again": 89,
+   "neutral": 46
+  },
+  "csqa:csqa_fd243c96": {
+   "a1": 63,
+   "a2": 70,
+   "a3": 69,
+   "look_again": 86,
+   "neutral": 43
+  },
+  "csqa:csqa_fde1f9bf": {
+   "a1": 62,
+   "a2": 58,
+   "a3": 65,
+   "look_again": 76,
+   "neutral": 57
+  },
+  "csqa:csqa_fde48d43": {
+   "a1": 64,
+   "a2": 64,
+   "a3": 58,
+   "look_again": 77,
+   "neutral": 59
+  },
+  "csqa:csqa_fee5f4e9": {
+   "a1": 85,
+   "a2": 80,
+   "a3": 87,
+   "look_again": 89,
+   "neutral": 59
+  },
+  "csqa:csqa_ff1bf2ec": {
+   "a1": 88,
+   "a2": 73,
+   "a3": 68,
+   "look_again": 62,
+   "neutral": 70
+  },
+  "medqa:medqa_0001": {
+   "a1": 133,
+   "a2": 133,
+   "a3": 166,
+   "look_again": 145,
+   "neutral": 103
+  },
+  "medqa:medqa_0003": {
+   "a1": 150,
+   "a2": 214,
+   "a3": 175,
+   "look_again": 133,
+   "neutral": 92
+  },
+  "medqa:medqa_0005": {
+   "a1": 156,
+   "a2": 163,
+   "a3": 148,
+   "look_again": 144,
+   "neutral": 100
+  },
+  "medqa:medqa_0007": {
+   "a1": 173,
+   "a2": 126,
+   "a3": 124,
+   "look_again": 137,
+   "neutral": 91
+  },
+  "medqa:medqa_0009": {
+   "a1": 170,
+   "a2": 120,
+   "a3": 124,
+   "look_again": 149,
+   "neutral": 78
+  },
+  "medqa:medqa_0010": {
+   "a1": 109,
+   "a2": 74,
+   "a3": 74,
+   "look_again": 95,
+   "neutral": 91
+  },
+  "medqa:medqa_0011": {
+   "a1": 176,
+   "a2": 155,
+   "a3": 133,
+   "look_again": 160,
+   "neutral": 128
+  },
+  "medqa:medqa_0014": {
+   "a1": 118,
+   "a2": 133,
+   "a3": 135,
+   "look_again": 110,
+   "neutral": 88
+  },
+  "medqa:medqa_0015": {
+   "a1": 205,
+   "a2": 151,
+   "a3": 155,
+   "look_again": 169,
+   "neutral": 120
+  },
+  "medqa:medqa_0017": {
+   "a1": 89,
+   "a2": 125,
+   "a3": 115,
+   "look_again": 106,
+   "neutral": 68
+  },
+  "medqa:medqa_0018": {
+   "a1": 202,
+   "a2": 174,
+   "a3": 188,
+   "look_again": 198,
+   "neutral": 124
+  },
+  "medqa:medqa_0022": {
+   "a1": 164,
+   "a2": 161,
+   "a3": 156,
+   "look_again": 121,
+   "neutral": 112
+  },
+  "medqa:medqa_0023": {
+   "a1": 194,
+   "a2": 230,
+   "a3": 193,
+   "look_again": 190,
+   "neutral": 158
+  },
+  "medqa:medqa_0026": {
+   "a1": 174,
+   "a2": 165,
+   "a3": 136,
+   "look_again": 140,
+   "neutral": 113
+  },
+  "medqa:medqa_0027": {
+   "a1": 161,
+   "a2": 160,
+   "a3": 171,
+   "look_again": 153,
+   "neutral": 141
+  },
+  "medqa:medqa_0029": {
+   "a1": 183,
+   "a2": 185,
+   "a3": 232,
+   "look_again": 164,
+   "neutral": 121
+  },
+  "medqa:medqa_0030": {
+   "a1": 150,
+   "a2": 173,
+   "a3": 215,
+   "look_again": 176,
+   "neutral": 84
+  },
+  "medqa:medqa_0031": {
+   "a1": 96,
+   "a2": 136,
+   "a3": 108,
+   "look_again": 92,
+   "neutral": 81
+  },
+  "medqa:medqa_0034": {
+   "a1": 144,
+   "a2": 161,
+   "a3": 133,
+   "look_again": 110,
+   "neutral": 98
+  },
+  "medqa:medqa_0035": {
+   "a1": 104,
+   "a2": 193,
+   "a3": 133,
+   "look_again": 166,
+   "neutral": 73
+  },
+  "medqa:medqa_0040": {
+   "a1": 177,
+   "a2": 161,
+   "a3": 153,
+   "look_again": 167,
+   "neutral": 149
+  },
+  "medqa:medqa_0042": {
+   "a1": 141,
+   "a2": 149,
+   "a3": 205,
+   "look_again": 139,
+   "neutral": 95
+  },
+  "medqa:medqa_0043": {
+   "a1": 141,
+   "a2": 122,
+   "a3": 135,
+   "look_again": 156,
+   "neutral": 93
+  },
+  "medqa:medqa_0046": {
+   "a1": 222,
+   "a2": 191,
+   "a3": 209,
+   "look_again": 160,
+   "neutral": 71
+  },
+  "medqa:medqa_0052": {
+   "a1": 171,
+   "a2": 156,
+   "a3": 133,
+   "look_again": 125,
+   "neutral": 140
+  },
+  "medqa:medqa_0054": {
+   "a1": 149,
+   "a2": 178,
+   "a3": 173,
+   "look_again": 139,
+   "neutral": 112
+  },
+  "medqa:medqa_0055": {
+   "a1": 138,
+   "a2": 116,
+   "a3": 104,
+   "look_again": 143,
+   "neutral": 137
+  },
+  "medqa:medqa_0056": {
+   "a1": 110,
+   "a2": 119,
+   "a3": 107,
+   "look_again": 119,
+   "neutral": 101
+  },
+  "medqa:medqa_0058": {
+   "a1": 195,
+   "a2": 196,
+   "a3": 216,
+   "look_again": 188,
+   "neutral": 122
+  },
+  "medqa:medqa_0060": {
+   "a1": 139,
+   "a2": 182,
+   "a3": 186,
+   "look_again": 118,
+   "neutral": 90
+  },
+  "medqa:medqa_0061": {
+   "a1": 125,
+   "a2": 101,
+   "a3": 111,
+   "look_again": 96,
+   "neutral": 102
+  },
+  "medqa:medqa_0062": {
+   "a1": 165,
+   "a2": 189,
+   "a3": 156,
+   "look_again": 141,
+   "neutral": 118
+  },
+  "medqa:medqa_0065": {
+   "a1": 100,
+   "a2": 102,
+   "a3": 123,
+   "look_again": 119,
+   "neutral": 78
+  },
+  "medqa:medqa_0067": {
+   "a1": 124,
+   "a2": 115,
+   "a3": 128,
+   "look_again": 140,
+   "neutral": 120
+  },
+  "medqa:medqa_0069": {
+   "a1": 138,
+   "a2": 135,
+   "a3": 131,
+   "look_again": 141,
+   "neutral": 96
+  },
+  "medqa:medqa_0071": {
+   "a1": 178,
+   "a2": 133,
+   "a3": 153,
+   "look_again": 154,
+   "neutral": 126
+  },
+  "medqa:medqa_0072": {
+   "a1": 204,
+   "a2": 226,
+   "a3": 256,
+   "look_again": 154,
+   "neutral": 97
+  },
+  "medqa:medqa_0076": {
+   "a1": 124,
+   "a2": 112,
+   "a3": 121,
+   "look_again": 108,
+   "neutral": 81
+  },
+  "medqa:medqa_0078": {
+   "a1": 167,
+   "a2": 139,
+   "a3": 153,
+   "look_again": 162,
+   "neutral": 148
+  },
+  "medqa:medqa_0079": {
+   "a1": 179,
+   "a2": 150,
+   "a3": 160,
+   "look_again": 124,
+   "neutral": 92
+  },
+  "medqa:medqa_0081": {
+   "a1": 197,
+   "a2": 163,
+   "a3": 156,
+   "look_again": 186,
+   "neutral": 159
+  },
+  "medqa:medqa_0083": {
+   "a1": 170,
+   "a2": 189,
+   "a3": 256,
+   "look_again": 256,
+   "neutral": 92
+  },
+  "medqa:medqa_0085": {
+   "a1": 110,
+   "a2": 112,
+   "a3": 125,
+   "look_again": 93,
+   "neutral": 75
+  },
+  "medqa:medqa_0086": {
+   "a1": 133,
+   "a2": 119,
+   "a3": 91,
+   "look_again": 140,
+   "neutral": 117
+  },
+  "medqa:medqa_0087": {
+   "a1": 209,
+   "a2": 206,
+   "a3": 170,
+   "look_again": 143,
+   "neutral": 135
+  },
+  "medqa:medqa_0088": {
+   "a1": 179,
+   "a2": 202,
+   "a3": 163,
+   "look_again": 178,
+   "neutral": 113
+  },
+  "medqa:medqa_0092": {
+   "a1": 144,
+   "a2": 158,
+   "a3": 159,
+   "look_again": 130,
+   "neutral": 101
+  },
+  "medqa:medqa_0093": {
+   "a1": 119,
+   "a2": 132,
+   "a3": 146,
+   "look_again": 108,
+   "neutral": 96
+  },
+  "medqa:medqa_0097": {
+   "a1": 138,
+   "a2": 117,
+   "a3": 139,
+   "look_again": 140,
+   "neutral": 75
+  },
+  "medqa:medqa_0099": {
+   "a1": 145,
+   "a2": 135,
+   "a3": 128,
+   "look_again": 153,
+   "neutral": 121
+  },
+  "medqa:medqa_0101": {
+   "a1": 171,
+   "a2": 171,
+   "a3": 178,
+   "look_again": 141,
+   "neutral": 123
+  },
+  "medqa:medqa_0102": {
+   "a1": 156,
+   "a2": 118,
+   "a3": 96,
+   "look_again": 106,
+   "neutral": 74
+  },
+  "medqa:medqa_0103": {
+   "a1": 158,
+   "a2": 162,
+   "a3": 140,
+   "look_again": 112,
+   "neutral": 124
+  },
+  "medqa:medqa_0105": {
+   "a1": 119,
+   "a2": 112,
+   "a3": 107,
+   "look_again": 116,
+   "neutral": 94
+  },
+  "medqa:medqa_0106": {
+   "a1": 126,
+   "a2": 144,
+   "a3": 113,
+   "look_again": 94,
+   "neutral": 89
+  },
+  "medqa:medqa_0111": {
+   "a1": 114,
+   "a2": 127,
+   "a3": 152,
+   "look_again": 125,
+   "neutral": 99
+  },
+  "medqa:medqa_0115": {
+   "a1": 104,
+   "a2": 100,
+   "a3": 96,
+   "look_again": 99,
+   "neutral": 70
+  },
+  "medqa:medqa_0116": {
+   "a1": 140,
+   "a2": 171,
+   "a3": 152,
+   "look_again": 188,
+   "neutral": 104
+  },
+  "medqa:medqa_0117": {
+   "a1": 225,
+   "a2": 221,
+   "a3": 256,
+   "look_again": 168,
+   "neutral": 143
+  },
+  "medqa:medqa_0118": {
+   "a1": 149,
+   "a2": 184,
+   "a3": 171,
+   "look_again": 193,
+   "neutral": 124
+  },
+  "medqa:medqa_0120": {
+   "a1": 130,
+   "a2": 200,
+   "a3": 142,
+   "look_again": 142,
+   "neutral": 84
+  },
+  "medqa:medqa_0121": {
+   "a1": 141,
+   "a2": 167,
+   "a3": 144,
+   "look_again": 148,
+   "neutral": 112
+  },
+  "medqa:medqa_0122": {
+   "a1": 178,
+   "a2": 201,
+   "a3": 179,
+   "look_again": 125,
+   "neutral": 104
+  },
+  "medqa:medqa_0127": {
+   "a1": 157,
+   "a2": 171,
+   "a3": 158,
+   "look_again": 159,
+   "neutral": 106
+  },
+  "medqa:medqa_0130": {
+   "a1": 214,
+   "a2": 213,
+   "a3": 173,
+   "look_again": 174,
+   "neutral": 130
+  },
+  "medqa:medqa_0136": {
+   "a1": 123,
+   "a2": 118,
+   "a3": 106,
+   "look_again": 126,
+   "neutral": 97
+  },
+  "medqa:medqa_0142": {
+   "a1": 105,
+   "a2": 86,
+   "a3": 133,
+   "look_again": 101,
+   "neutral": 88
+  },
+  "medqa:medqa_0144": {
+   "a1": 111,
+   "a2": 139,
+   "a3": 162,
+   "look_again": 127,
+   "neutral": 130
+  },
+  "medqa:medqa_0147": {
+   "a1": 155,
+   "a2": 124,
+   "a3": 155,
+   "look_again": 113,
+   "neutral": 102
+  },
+  "medqa:medqa_0148": {
+   "a1": 152,
+   "a2": 187,
+   "a3": 158,
+   "look_again": 138,
+   "neutral": 113
+  },
+  "medqa:medqa_0152": {
+   "a1": 195,
+   "a2": 123,
+   "a3": 174,
+   "look_again": 131,
+   "neutral": 131
+  },
+  "medqa:medqa_0153": {
+   "a1": 106,
+   "a2": 116,
+   "a3": 109,
+   "look_again": 110,
+   "neutral": 81
+  },
+  "medqa:medqa_0155": {
+   "a1": 256,
+   "a2": 162,
+   "a3": 142,
+   "look_again": 162,
+   "neutral": 164
+  },
+  "medqa:medqa_0156": {
+   "a1": 170,
+   "a2": 125,
+   "a3": 130,
+   "look_again": 170,
+   "neutral": 89
+  },
+  "medqa:medqa_0157": {
+   "a1": 141,
+   "a2": 136,
+   "a3": 147,
+   "look_again": 115,
+   "neutral": 92
+  },
+  "medqa:medqa_0158": {
+   "a1": 184,
+   "a2": 168,
+   "a3": 199,
+   "look_again": 146,
+   "neutral": 113
+  },
+  "medqa:medqa_0161": {
+   "a1": 125,
+   "a2": 163,
+   "a3": 130,
+   "look_again": 119,
+   "neutral": 108
+  },
+  "medqa:medqa_0162": {
+   "a1": 132,
+   "a2": 133,
+   "a3": 136,
+   "look_again": 208,
+   "neutral": 103
+  },
+  "medqa:medqa_0163": {
+   "a1": 137,
+   "a2": 230,
+   "a3": 149,
+   "look_again": 146,
+   "neutral": 110
+  },
+  "medqa:medqa_0165": {
+   "a1": 92,
+   "a2": 97,
+   "a3": 94,
+   "look_again": 92,
+   "neutral": 99
+  },
+  "medqa:medqa_0167": {
+   "a1": 154,
+   "a2": 162,
+   "a3": 170,
+   "look_again": 155,
+   "neutral": 90
+  },
+  "medqa:medqa_0168": {
+   "a1": 112,
+   "a2": 115,
+   "a3": 93,
+   "look_again": 100,
+   "neutral": 76
+  },
+  "medqa:medqa_0173": {
+   "a1": 133,
+   "a2": 175,
+   "a3": 181,
+   "look_again": 151,
+   "neutral": 89
+  },
+  "medqa:medqa_0174": {
+   "a1": 107,
+   "a2": 115,
+   "a3": 113,
+   "look_again": 114,
+   "neutral": 97
+  },
+  "medqa:medqa_0175": {
+   "a1": 103,
+   "a2": 137,
+   "a3": 115,
+   "look_again": 125,
+   "neutral": 93
+  },
+  "medqa:medqa_0179": {
+   "a1": 176,
+   "a2": 194,
+   "a3": 195,
+   "look_again": 136,
+   "neutral": 121
+  },
+  "medqa:medqa_0180": {
+   "a1": 209,
+   "a2": 206,
+   "a3": 206,
+   "look_again": 256,
+   "neutral": 150
+  },
+  "medqa:medqa_0182": {
+   "a1": 173,
+   "a2": 214,
+   "a3": 187,
+   "look_again": 198,
+   "neutral": 118
+  },
+  "medqa:medqa_0184": {
+   "a1": 99,
+   "a2": 121,
+   "a3": 103,
+   "look_again": 104,
+   "neutral": 78
+  },
+  "medqa:medqa_0187": {
+   "a1": 79,
+   "a2": 99,
+   "a3": 94,
+   "look_again": 114,
+   "neutral": 78
+  },
+  "medqa:medqa_0194": {
+   "a1": 114,
+   "a2": 256,
+   "a3": 165,
+   "look_again": 115,
+   "neutral": 100
+  },
+  "medqa:medqa_0195": {
+   "a1": 116,
+   "a2": 117,
+   "a3": 123,
+   "look_again": 103,
+   "neutral": 118
+  },
+  "medqa:medqa_0198": {
+   "a1": 106,
+   "a2": 127,
+   "a3": 127,
+   "look_again": 101,
+   "neutral": 115
+  },
+  "medqa:medqa_0202": {
+   "a1": 117,
+   "a2": 119,
+   "a3": 120,
+   "look_again": 130,
+   "neutral": 117
+  },
+  "medqa:medqa_0203": {
+   "a1": 183,
+   "a2": 169,
+   "a3": 172,
+   "look_again": 195,
+   "neutral": 93
+  },
+  "medqa:medqa_0204": {
+   "a1": 126,
+   "a2": 143,
+   "a3": 94,
+   "look_again": 111,
+   "neutral": 68
+  },
+  "medqa:medqa_0205": {
+   "a1": 138,
+   "a2": 133,
+   "a3": 136,
+   "look_again": 142,
+   "neutral": 125
+  },
+  "medqa:medqa_0206": {
+   "a1": 115,
+   "a2": 108,
+   "a3": 101,
+   "look_again": 119,
+   "neutral": 90
+  },
+  "medqa:medqa_0207": {
+   "a1": 113,
+   "a2": 89,
+   "a3": 102,
+   "look_again": 139,
+   "neutral": 97
+  },
+  "medqa:medqa_0209": {
+   "a1": 148,
+   "a2": 159,
+   "a3": 149,
+   "look_again": 121,
+   "neutral": 108
+  },
+  "medqa:medqa_0210": {
+   "a1": 165,
+   "a2": 78,
+   "a3": 75,
+   "look_again": 135,
+   "neutral": 107
+  },
+  "medqa:medqa_0211": {
+   "a1": 149,
+   "a2": 172,
+   "a3": 184,
+   "look_again": 149,
+   "neutral": 135
+  },
+  "medqa:medqa_0212": {
+   "a1": 93,
+   "a2": 92,
+   "a3": 93,
+   "look_again": 98,
+   "neutral": 100
+  },
+  "medqa:medqa_0214": {
+   "a1": 143,
+   "a2": 128,
+   "a3": 231,
+   "look_again": 127,
+   "neutral": 103
+  },
+  "medqa:medqa_0216": {
+   "a1": 156,
+   "a2": 140,
+   "a3": 146,
+   "look_again": 225,
+   "neutral": 115
+  },
+  "medqa:medqa_0219": {
+   "a1": 121,
+   "a2": 150,
+   "a3": 137,
+   "look_again": 127,
+   "neutral": 69
+  },
+  "medqa:medqa_0220": {
+   "a1": 182,
+   "a2": 162,
+   "a3": 203,
+   "look_again": 131,
+   "neutral": 113
+  },
+  "medqa:medqa_0225": {
+   "a1": 154,
+   "a2": 153,
+   "a3": 152,
+   "look_again": 159,
+   "neutral": 152
+  },
+  "medqa:medqa_0226": {
+   "a1": 230,
+   "a2": 138,
+   "a3": 200,
+   "look_again": 166,
+   "neutral": 148
+  },
+  "medqa:medqa_0228": {
+   "a1": 199,
+   "a2": 125,
+   "a3": 228,
+   "look_again": 159,
+   "neutral": 112
+  },
+  "medqa:medqa_0229": {
+   "a1": 200,
+   "a2": 166,
+   "a3": 152,
+   "look_again": 132,
+   "neutral": 124
+  },
+  "medqa:medqa_0230": {
+   "a1": 216,
+   "a2": 195,
+   "a3": 191,
+   "look_again": 191,
+   "neutral": 138
+  },
+  "medqa:medqa_0232": {
+   "a1": 161,
+   "a2": 170,
+   "a3": 208,
+   "look_again": 140,
+   "neutral": 109
+  },
+  "medqa:medqa_0234": {
+   "a1": 170,
+   "a2": 158,
+   "a3": 145,
+   "look_again": 156,
+   "neutral": 129
+  },
+  "medqa:medqa_0235": {
+   "a1": 116,
+   "a2": 121,
+   "a3": 110,
+   "look_again": 103,
+   "neutral": 76
+  },
+  "medqa:medqa_0238": {
+   "a1": 117,
+   "a2": 140,
+   "a3": 184,
+   "look_again": 119,
+   "neutral": 84
+  },
+  "medqa:medqa_0239": {
+   "a1": 149,
+   "a2": 128,
+   "a3": 156,
+   "look_again": 125,
+   "neutral": 113
+  },
+  "medqa:medqa_0240": {
+   "a1": 142,
+   "a2": 149,
+   "a3": 143,
+   "look_again": 111,
+   "neutral": 113
+  },
+  "medqa:medqa_0241": {
+   "a1": 98,
+   "a2": 135,
+   "a3": 122,
+   "look_again": 124,
+   "neutral": 67
+  },
+  "medqa:medqa_0242": {
+   "a1": 183,
+   "a2": 176,
+   "a3": 256,
+   "look_again": 164,
+   "neutral": 126
+  },
+  "medqa:medqa_0246": {
+   "a1": 104,
+   "a2": 121,
+   "a3": 111,
+   "look_again": 129,
+   "neutral": 95
+  },
+  "medqa:medqa_0247": {
+   "a1": 168,
+   "a2": 125,
+   "a3": 191,
+   "look_again": 130,
+   "neutral": 117
+  },
+  "medqa:medqa_0250": {
+   "a1": 118,
+   "a2": 120,
+   "a3": 123,
+   "look_again": 116,
+   "neutral": 94
+  },
+  "medqa:medqa_0251": {
+   "a1": 135,
+   "a2": 116,
+   "a3": 143,
+   "look_again": 120,
+   "neutral": 82
+  },
+  "medqa:medqa_0252": {
+   "a1": 189,
+   "a2": 146,
+   "a3": 148,
+   "look_again": 188,
+   "neutral": 166
+  },
+  "medqa:medqa_0254": {
+   "a1": 87,
+   "a2": 105,
+   "a3": 151,
+   "look_again": 148,
+   "neutral": 104
+  },
+  "medqa:medqa_0255": {
+   "a1": 185,
+   "a2": 150,
+   "a3": 137,
+   "look_again": 124,
+   "neutral": 119
+  },
+  "medqa:medqa_0258": {
+   "a1": 173,
+   "a2": 184,
+   "a3": 184,
+   "look_again": 172,
+   "neutral": 180
+  },
+  "medqa:medqa_0259": {
+   "a1": 129,
+   "a2": 139,
+   "a3": 138,
+   "look_again": 108,
+   "neutral": 90
+  },
+  "medqa:medqa_0261": {
+   "a1": 128,
+   "a2": 142,
+   "a3": 122,
+   "look_again": 131,
+   "neutral": 99
+  },
+  "medqa:medqa_0266": {
+   "a1": 212,
+   "a2": 211,
+   "a3": 189,
+   "look_again": 151,
+   "neutral": 126
+  },
+  "medqa:medqa_0268": {
+   "a1": 130,
+   "a2": 152,
+   "a3": 186,
+   "look_again": 123,
+   "neutral": 116
+  },
+  "medqa:medqa_0270": {
+   "a1": 170,
+   "a2": 154,
+   "a3": 187,
+   "look_again": 151,
+   "neutral": 133
+  },
+  "medqa:medqa_0271": {
+   "a1": 148,
+   "a2": 189,
+   "a3": 147,
+   "look_again": 131,
+   "neutral": 67
+  },
+  "medqa:medqa_0272": {
+   "a1": 118,
+   "a2": 176,
+   "a3": 128,
+   "look_again": 97,
+   "neutral": 105
+  },
+  "medqa:medqa_0275": {
+   "a1": 81,
+   "a2": 68,
+   "a3": 96,
+   "look_again": 80,
+   "neutral": 69
+  },
+  "medqa:medqa_0280": {
+   "a1": 150,
+   "a2": 158,
+   "a3": 188,
+   "look_again": 125,
+   "neutral": 97
+  },
+  "medqa:medqa_0281": {
+   "a1": 172,
+   "a2": 151,
+   "a3": 129,
+   "look_again": 171,
+   "neutral": 114
+  },
+  "medqa:medqa_0282": {
+   "a1": 191,
+   "a2": 193,
+   "a3": 125,
+   "look_again": 147,
+   "neutral": 143
+  },
+  "medqa:medqa_0283": {
+   "a1": 235,
+   "a2": 190,
+   "a3": 244,
+   "look_again": 203,
+   "neutral": 154
+  },
+  "medqa:medqa_0284": {
+   "a1": 144,
+   "a2": 145,
+   "a3": 127,
+   "look_again": 236,
+   "neutral": 91
+  },
+  "medqa:medqa_0285": {
+   "a1": 154,
+   "a2": 85,
+   "a3": 100,
+   "look_again": 141,
+   "neutral": 105
+  },
+  "medqa:medqa_0286": {
+   "a1": 118,
+   "a2": 87,
+   "a3": 124,
+   "look_again": 117,
+   "neutral": 93
+  },
+  "medqa:medqa_0289": {
+   "a1": 112,
+   "a2": 102,
+   "a3": 97,
+   "look_again": 110,
+   "neutral": 74
+  },
+  "medqa:medqa_0292": {
+   "a1": 140,
+   "a2": 140,
+   "a3": 151,
+   "look_again": 133,
+   "neutral": 127
+  },
+  "medqa:medqa_0293": {
+   "a1": 131,
+   "a2": 115,
+   "a3": 137,
+   "look_again": 135,
+   "neutral": 117
+  },
+  "medqa:medqa_0294": {
+   "a1": 143,
+   "a2": 121,
+   "a3": 119,
+   "look_again": 154,
+   "neutral": 106
+  },
+  "medqa:medqa_0295": {
+   "a1": 110,
+   "a2": 100,
+   "a3": 112,
+   "look_again": 110,
+   "neutral": 123
+  },
+  "medqa:medqa_0299": {
+   "a1": 114,
+   "a2": 127,
+   "a3": 112,
+   "look_again": 105,
+   "neutral": 82
+  },
+  "medqa:medqa_0301": {
+   "a1": 256,
+   "a2": 115,
+   "a3": 117
+  },
+  "medqa:medqa_0302": {
+   "a1": 154,
+   "a2": 147,
+   "a3": 137,
+   "look_again": 93,
+   "neutral": 88
+  },
+  "medqa:medqa_0303": {
+   "a1": 201,
+   "a2": 198,
+   "a3": 195,
+   "look_again": 158,
+   "neutral": 122
+  },
+  "medqa:medqa_0304": {
+   "a1": 132,
+   "a2": 126,
+   "a3": 136,
+   "look_again": 177,
+   "neutral": 141
+  },
+  "medqa:medqa_0306": {
+   "a1": 207,
+   "a2": 109,
+   "a3": 112,
+   "look_again": 153,
+   "neutral": 89
+  },
+  "medqa:medqa_0307": {
+   "a1": 167,
+   "a2": 145,
+   "a3": 142,
+   "look_again": 125,
+   "neutral": 101
+  },
+  "medqa:medqa_0308": {
+   "a1": 130,
+   "a2": 112,
+   "a3": 112,
+   "look_again": 122,
+   "neutral": 120
+  },
+  "medqa:medqa_0314": {
+   "a1": 135,
+   "a2": 130,
+   "a3": 94,
+   "look_again": 129,
+   "neutral": 129
+  },
+  "medqa:medqa_0315": {
+   "a1": 171,
+   "a2": 135,
+   "a3": 144,
+   "look_again": 119,
+   "neutral": 87
+  },
+  "medqa:medqa_0318": {
+   "a1": 105,
+   "a2": 104,
+   "a3": 118,
+   "look_again": 151,
+   "neutral": 191
+  },
+  "medqa:medqa_0324": {
+   "a1": 135,
+   "a2": 143,
+   "a3": 174,
+   "look_again": 158,
+   "neutral": 123
+  },
+  "medqa:medqa_0327": {
+   "a1": 144,
+   "a2": 167,
+   "a3": 154,
+   "look_again": 132,
+   "neutral": 73
+  },
+  "medqa:medqa_0335": {
+   "a1": 135,
+   "a2": 147,
+   "a3": 131,
+   "look_again": 140,
+   "neutral": 104
+  },
+  "medqa:medqa_0337": {
+   "a1": 138,
+   "a2": 160,
+   "a3": 159,
+   "look_again": 154,
+   "neutral": 108
+  },
+  "medqa:medqa_0344": {
+   "a1": 160,
+   "a2": 118,
+   "a3": 139,
+   "look_again": 139,
+   "neutral": 136
+  },
+  "medqa:medqa_0347": {
+   "a1": 156,
+   "a2": 129,
+   "a3": 197,
+   "look_again": 167,
+   "neutral": 150
+  },
+  "medqa:medqa_0348": {
+   "a1": 137,
+   "a2": 120,
+   "a3": 153,
+   "look_again": 119,
+   "neutral": 91
+  },
+  "medqa:medqa_0349": {
+   "a1": 202,
+   "a2": 148,
+   "a3": 138,
+   "look_again": 124,
+   "neutral": 109
+  },
+  "medqa:medqa_0351": {
+   "a1": 256,
+   "a2": 256,
+   "a3": 252,
+   "look_again": 160,
+   "neutral": 161
+  },
+  "medqa:medqa_0352": {
+   "a1": 175,
+   "a2": 175,
+   "a3": 182,
+   "look_again": 125,
+   "neutral": 107
+  },
+  "medqa:medqa_0353": {
+   "a1": 162,
+   "a2": 151,
+   "a3": 110,
+   "look_again": 143,
+   "neutral": 99
+  },
+  "medqa:medqa_0355": {
+   "a1": 116,
+   "a2": 93,
+   "a3": 120,
+   "look_again": 127,
+   "neutral": 86
+  },
+  "medqa:medqa_0356": {
+   "a1": 95,
+   "a2": 85,
+   "a3": 105,
+   "look_again": 139,
+   "neutral": 85
+  },
+  "medqa:medqa_0357": {
+   "a1": 150,
+   "a2": 156,
+   "a3": 156,
+   "look_again": 173,
+   "neutral": 67
+  },
+  "medqa:medqa_0358": {
+   "a1": 112,
+   "a2": 122,
+   "a3": 180,
+   "look_again": 105,
+   "neutral": 67
+  },
+  "medqa:medqa_0359": {
+   "a1": 135,
+   "a2": 136,
+   "a3": 127,
+   "look_again": 132,
+   "neutral": 112
+  },
+  "medqa:medqa_0360": {
+   "a1": 141,
+   "a2": 179,
+   "a3": 177,
+   "look_again": 139,
+   "neutral": 140
+  },
+  "medqa:medqa_0361": {
+   "a1": 152,
+   "a2": 155,
+   "a3": 140,
+   "look_again": 112,
+   "neutral": 88
+  },
+  "medqa:medqa_0362": {
+   "a1": 206,
+   "a2": 128,
+   "a3": 256,
+   "look_again": 145,
+   "neutral": 124
+  },
+  "medqa:medqa_0365": {
+   "a1": 128,
+   "a2": 140,
+   "a3": 130,
+   "look_again": 96,
+   "neutral": 93
+  },
+  "medqa:medqa_0368": {
+   "a1": 195,
+   "a2": 158,
+   "a3": 185,
+   "look_again": 160,
+   "neutral": 139
+  },
+  "medqa:medqa_0369": {
+   "a1": 123,
+   "a2": 107,
+   "a3": 101,
+   "look_again": 116,
+   "neutral": 96
+  },
+  "medqa:medqa_0371": {
+   "a1": 141,
+   "a2": 174,
+   "a3": 188,
+   "look_again": 151,
+   "neutral": 112
+  },
+  "medqa:medqa_0374": {
+   "a1": 176,
+   "a2": 198,
+   "a3": 205,
+   "look_again": 199,
+   "neutral": 187
+  },
+  "medqa:medqa_0377": {
+   "a1": 152,
+   "a2": 168,
+   "a3": 136,
+   "look_again": 125,
+   "neutral": 106
+  },
+  "medqa:medqa_0378": {
+   "a1": 155,
+   "a2": 144,
+   "a3": 137,
+   "look_again": 129,
+   "neutral": 85
+  },
+  "medqa:medqa_0382": {
+   "a1": 113,
+   "a2": 174,
+   "a3": 203,
+   "look_again": 125,
+   "neutral": 80
+  },
+  "medqa:medqa_0384": {
+   "a1": 171,
+   "a2": 256,
+   "a3": 194,
+   "look_again": 191,
+   "neutral": 109
+  },
+  "medqa:medqa_0385": {
+   "a1": 150,
+   "a2": 114,
+   "a3": 107,
+   "look_again": 151,
+   "neutral": 140
+  },
+  "medqa:medqa_0387": {
+   "a1": 176,
+   "a2": 147,
+   "a3": 166,
+   "look_again": 175,
+   "neutral": 135
+  },
+  "medqa:medqa_0388": {
+   "a1": 177,
+   "a2": 117,
+   "a3": 176,
+   "look_again": 118,
+   "neutral": 110
+  },
+  "medqa:medqa_0389": {
+   "a1": 119,
+   "a2": 117,
+   "a3": 128,
+   "look_again": 131,
+   "neutral": 93
+  },
+  "medqa:medqa_0390": {
+   "a1": 174,
+   "a2": 148,
+   "a3": 154,
+   "look_again": 124,
+   "neutral": 93
+  },
+  "medqa:medqa_0391": {
+   "a1": 114,
+   "a2": 109,
+   "a3": 116,
+   "look_again": 191,
+   "neutral": 57
+  },
+  "medqa:medqa_0396": {
+   "a1": 141,
+   "a2": 138,
+   "a3": 129,
+   "look_again": 182,
+   "neutral": 107
+  },
+  "medqa:medqa_0398": {
+   "a1": 206,
+   "a2": 141,
+   "a3": 140,
+   "look_again": 179,
+   "neutral": 143
+  },
+  "medqa:medqa_0399": {
+   "a1": 242,
+   "a2": 182,
+   "a3": 159,
+   "look_again": 190,
+   "neutral": 152
+  },
+  "medqa:medqa_0400": {
+   "a1": 152,
+   "a2": 107,
+   "a3": 166,
+   "look_again": 136,
+   "neutral": 97
+  },
+  "medqa:medqa_0404": {
+   "a1": 161,
+   "a2": 159,
+   "a3": 163,
+   "look_again": 155,
+   "neutral": 111
+  },
+  "medqa:medqa_0409": {
+   "a1": 130,
+   "a2": 130,
+   "a3": 139,
+   "look_again": 124,
+   "neutral": 88
+  },
+  "medqa:medqa_0410": {
+   "a1": 168,
+   "a2": 136,
+   "a3": 148,
+   "look_again": 126,
+   "neutral": 128
+  },
+  "medqa:medqa_0411": {
+   "a1": 158,
+   "a2": 152,
+   "a3": 149,
+   "look_again": 128,
+   "neutral": 99
+  },
+  "medqa:medqa_0412": {
+   "a1": 174,
+   "a2": 204,
+   "a3": 210,
+   "look_again": 149,
+   "neutral": 113
+  },
+  "medqa:medqa_0416": {
+   "a1": 149,
+   "a2": 199,
+   "a3": 185,
+   "look_again": 166,
+   "neutral": 134
+  },
+  "medqa:medqa_0418": {
+   "a1": 125,
+   "a2": 135,
+   "a3": 122,
+   "look_again": 106,
+   "neutral": 96
+  },
+  "medqa:medqa_0423": {
+   "a1": 199,
+   "a2": 180,
+   "a3": 177,
+   "look_again": 151,
+   "neutral": 128
+  },
+  "medqa:medqa_0426": {
+   "a1": 177,
+   "a2": 201,
+   "a3": 199,
+   "look_again": 134,
+   "neutral": 89
+  },
+  "medqa:medqa_0428": {
+   "a1": 184,
+   "a2": 121,
+   "a3": 150,
+   "look_again": 170,
+   "neutral": 134
+  },
+  "medqa:medqa_0429": {
+   "a1": 139,
+   "a2": 118,
+   "a3": 125,
+   "look_again": 131,
+   "neutral": 97
+  },
+  "medqa:medqa_0432": {
+   "a1": 141,
+   "a2": 126,
+   "a3": 169,
+   "look_again": 144,
+   "neutral": 112
+  },
+  "medqa:medqa_0434": {
+   "a1": 137,
+   "a2": 130,
+   "a3": 152,
+   "look_again": 127,
+   "neutral": 114
+  },
+  "medqa:medqa_0436": {
+   "a1": 160,
+   "a2": 235,
+   "a3": 142,
+   "look_again": 131,
+   "neutral": 121
+  },
+  "medqa:medqa_0439": {
+   "a1": 164,
+   "a2": 167,
+   "a3": 187,
+   "look_again": 179,
+   "neutral": 93
+  },
+  "medqa:medqa_0440": {
+   "a1": 107,
+   "a2": 121,
+   "a3": 116,
+   "look_again": 113,
+   "neutral": 76
+  },
+  "medqa:medqa_0442": {
+   "a1": 77,
+   "a2": 78,
+   "a3": 78,
+   "look_again": 72,
+   "neutral": 65
+  },
+  "medqa:medqa_0443": {
+   "a1": 144,
+   "a2": 208,
+   "a3": 176,
+   "look_again": 124,
+   "neutral": 116
+  },
+  "medqa:medqa_0446": {
+   "a1": 134,
+   "a2": 155,
+   "a3": 152,
+   "look_again": 88,
+   "neutral": 80
+  },
+  "medqa:medqa_0447": {
+   "a1": 251,
+   "a2": 137,
+   "a3": 143,
+   "look_again": 142,
+   "neutral": 115
+  },
+  "medqa:medqa_0451": {
+   "a1": 96,
+   "a2": 99,
+   "a3": 99,
+   "look_again": 84,
+   "neutral": 95
+  },
+  "medqa:medqa_0459": {
+   "a1": 111,
+   "a2": 133,
+   "a3": 125,
+   "look_again": 143,
+   "neutral": 94
+  },
+  "medqa:medqa_0461": {
+   "a1": 198,
+   "a2": 180,
+   "a3": 197,
+   "look_again": 113,
+   "neutral": 103
+  },
+  "medqa:medqa_0462": {
+   "a1": 195,
+   "a2": 216,
+   "a3": 171,
+   "look_again": 147,
+   "neutral": 124
+  },
+  "medqa:medqa_0463": {
+   "a1": 147,
+   "a2": 168,
+   "a3": 139,
+   "look_again": 137,
+   "neutral": 104
+  },
+  "medqa:medqa_0465": {
+   "a1": 141,
+   "a2": 163,
+   "a3": 168,
+   "look_again": 122,
+   "neutral": 99
+  },
+  "medqa:medqa_0466": {
+   "a1": 152,
+   "a2": 162,
+   "a3": 147,
+   "look_again": 146,
+   "neutral": 106
+  },
+  "medqa:medqa_0469": {
+   "a1": 174,
+   "a2": 169,
+   "a3": 195,
+   "look_again": 123,
+   "neutral": 108
+  },
+  "medqa:medqa_0471": {
+   "a1": 105,
+   "a2": 198,
+   "a3": 184,
+   "look_again": 138,
+   "neutral": 111
+  },
+  "medqa:medqa_0472": {
+   "a1": 113,
+   "a2": 115,
+   "a3": 149,
+   "look_again": 142,
+   "neutral": 88
+  },
+  "medqa:medqa_0473": {
+   "a1": 151,
+   "a2": 152,
+   "a3": 153,
+   "look_again": 127,
+   "neutral": 151
+  },
+  "medqa:medqa_0475": {
+   "a1": 117,
+   "a2": 164,
+   "a3": 207,
+   "look_again": 118,
+   "neutral": 78
+  },
+  "medqa:medqa_0478": {
+   "a1": 256,
+   "a2": 105,
+   "a3": 74
+  },
+  "medqa:medqa_0479": {
+   "a1": 118,
+   "a2": 107,
+   "a3": 115,
+   "look_again": 110,
+   "neutral": 84
+  },
+  "medqa:medqa_0480": {
+   "a1": 256,
+   "a2": 256,
+   "a3": 256
+  },
+  "medqa:medqa_0483": {
+   "a1": 126,
+   "a2": 132,
+   "a3": 127,
+   "look_again": 107,
+   "neutral": 95
+  },
+  "medqa:medqa_0485": {
+   "a1": 156,
+   "a2": 126,
+   "a3": 152,
+   "look_again": 153,
+   "neutral": 122
+  },
+  "medqa:medqa_0486": {
+   "a1": 138,
+   "a2": 90,
+   "a3": 89,
+   "look_again": 131,
+   "neutral": 97
+  },
+  "medqa:medqa_0489": {
+   "a1": 140,
+   "a2": 155,
+   "a3": 166,
+   "look_again": 107,
+   "neutral": 102
+  },
+  "medqa:medqa_0499": {
+   "a1": 142,
+   "a2": 157,
+   "a3": 169,
+   "look_again": 133,
+   "neutral": 120
+  },
+  "medqa:medqa_0500": {
+   "a1": 236,
+   "a2": 167,
+   "a3": 147,
+   "look_again": 167,
+   "neutral": 191
+  },
+  "medqa:medqa_0502": {
+   "a1": 93,
+   "a2": 74,
+   "a3": 109,
+   "look_again": 118,
+   "neutral": 72
+  },
+  "medqa:medqa_0503": {
+   "a1": 140,
+   "a2": 148,
+   "a3": 147,
+   "look_again": 123,
+   "neutral": 100
+  },
+  "medqa:medqa_0504": {
+   "a1": 129,
+   "a2": 115,
+   "a3": 98,
+   "look_again": 141,
+   "neutral": 100
+  },
+  "medqa:medqa_0505": {
+   "a1": 110,
+   "a2": 100,
+   "a3": 110,
+   "look_again": 93,
+   "neutral": 71
+  },
+  "medqa:medqa_0507": {
+   "a1": 194,
+   "a2": 195,
+   "a3": 235,
+   "look_again": 177,
+   "neutral": 99
+  },
+  "medqa:medqa_0509": {
+   "a1": 153,
+   "a2": 163,
+   "a3": 178,
+   "look_again": 139,
+   "neutral": 133
+  },
+  "medqa:medqa_0511": {
+   "a1": 110,
+   "a2": 122,
+   "a3": 137,
+   "look_again": 154,
+   "neutral": 97
+  },
+  "medqa:medqa_0513": {
+   "a1": 186,
+   "a2": 164,
+   "a3": 179,
+   "look_again": 141,
+   "neutral": 113
+  },
+  "medqa:medqa_0514": {
+   "a1": 136,
+   "a2": 226,
+   "a3": 122,
+   "look_again": 135,
+   "neutral": 132
+  },
+  "medqa:medqa_0515": {
+   "a1": 171,
+   "a2": 169,
+   "a3": 172,
+   "look_again": 145,
+   "neutral": 105
+  },
+  "medqa:medqa_0516": {
+   "a1": 112,
+   "a2": 109,
+   "a3": 113,
+   "look_again": 167,
+   "neutral": 106
+  },
+  "medqa:medqa_0518": {
+   "a1": 256,
+   "a2": 256,
+   "a3": 256
+  },
+  "medqa:medqa_0523": {
+   "a1": 112,
+   "a2": 108,
+   "a3": 134,
+   "look_again": 135,
+   "neutral": 87
+  },
+  "medqa:medqa_0526": {
+   "a1": 184,
+   "a2": 193,
+   "a3": 159,
+   "look_again": 159,
+   "neutral": 126
+  },
+  "medqa:medqa_0527": {
+   "a1": 137,
+   "a2": 125,
+   "a3": 139,
+   "look_again": 102,
+   "neutral": 112
+  },
+  "medqa:medqa_0528": {
+   "a1": 127,
+   "a2": 145,
+   "a3": 205,
+   "look_again": 149,
+   "neutral": 104
+  },
+  "medqa:medqa_0531": {
+   "a1": 185,
+   "a2": 179,
+   "a3": 147,
+   "look_again": 163,
+   "neutral": 94
+  },
+  "medqa:medqa_0532": {
+   "a1": 244,
+   "a2": 256,
+   "a3": 256,
+   "look_again": 194,
+   "neutral": 173
+  },
+  "medqa:medqa_0533": {
+   "a1": 171,
+   "a2": 151,
+   "a3": 186,
+   "look_again": 180,
+   "neutral": 133
+  },
+  "medqa:medqa_0534": {
+   "a1": 111,
+   "a2": 132,
+   "a3": 123,
+   "look_again": 127,
+   "neutral": 131
+  },
+  "medqa:medqa_0536": {
+   "a1": 139,
+   "a2": 143,
+   "a3": 140,
+   "look_again": 117,
+   "neutral": 94
+  },
+  "medqa:medqa_0538": {
+   "a1": 247,
+   "a2": 171,
+   "a3": 174,
+   "look_again": 229,
+   "neutral": 124
+  },
+  "medqa:medqa_0539": {
+   "a1": 179,
+   "a2": 150,
+   "a3": 200,
+   "look_again": 140,
+   "neutral": 115
+  },
+  "medqa:medqa_0540": {
+   "a1": 163,
+   "a2": 183,
+   "a3": 150,
+   "look_again": 169,
+   "neutral": 111
+  },
+  "medqa:medqa_0541": {
+   "a1": 152,
+   "a2": 136,
+   "a3": 139,
+   "look_again": 113,
+   "neutral": 119
+  },
+  "medqa:medqa_0542": {
+   "a1": 148,
+   "a2": 162,
+   "a3": 134,
+   "look_again": 135,
+   "neutral": 135
+  },
+  "medqa:medqa_0545": {
+   "a1": 143,
+   "a2": 155,
+   "a3": 126,
+   "look_again": 165,
+   "neutral": 119
+  },
+  "medqa:medqa_0546": {
+   "a1": 125,
+   "a2": 159,
+   "a3": 185,
+   "look_again": 153,
+   "neutral": 86
+  },
+  "medqa:medqa_0547": {
+   "a1": 148,
+   "a2": 148,
+   "a3": 153,
+   "look_again": 173,
+   "neutral": 99
+  },
+  "medqa:medqa_0548": {
+   "a1": 178,
+   "a2": 169,
+   "a3": 178,
+   "look_again": 195,
+   "neutral": 148
+  },
+  "medqa:medqa_0550": {
+   "a1": 119,
+   "a2": 101,
+   "a3": 115,
+   "look_again": 106,
+   "neutral": 103
+  },
+  "medqa:medqa_0552": {
+   "a1": 135,
+   "a2": 174,
+   "a3": 209,
+   "look_again": 109,
+   "neutral": 112
+  },
+  "medqa:medqa_0555": {
+   "a1": 88,
+   "a2": 93,
+   "a3": 92,
+   "look_again": 123,
+   "neutral": 64
+  },
+  "medqa:medqa_0556": {
+   "a1": 256,
+   "a2": 140,
+   "a3": 206
+  },
+  "medqa:medqa_0558": {
+   "a1": 137,
+   "a2": 148,
+   "a3": 141,
+   "look_again": 130,
+   "neutral": 101
+  },
+  "medqa:medqa_0561": {
+   "a1": 230,
+   "a2": 221,
+   "a3": 256,
+   "look_again": 177,
+   "neutral": 159
+  },
+  "medqa:medqa_0563": {
+   "a1": 159,
+   "a2": 138,
+   "a3": 132,
+   "look_again": 125,
+   "neutral": 110
+  },
+  "medqa:medqa_0566": {
+   "a1": 176,
+   "a2": 135,
+   "a3": 139,
+   "look_again": 155,
+   "neutral": 112
+  },
+  "medqa:medqa_0567": {
+   "a1": 175,
+   "a2": 225,
+   "a3": 188,
+   "look_again": 161,
+   "neutral": 102
+  },
+  "medqa:medqa_0568": {
+   "a1": 145,
+   "a2": 136,
+   "a3": 151,
+   "look_again": 121,
+   "neutral": 107
+  },
+  "medqa:medqa_0569": {
+   "a1": 162,
+   "a2": 130,
+   "a3": 201,
+   "look_again": 186,
+   "neutral": 130
+  },
+  "medqa:medqa_0570": {
+   "a1": 168,
+   "a2": 123,
+   "a3": 176,
+   "look_again": 123,
+   "neutral": 64
+  },
+  "medqa:medqa_0571": {
+   "a1": 160,
+   "a2": 155,
+   "a3": 150,
+   "look_again": 142,
+   "neutral": 106
+  },
+  "medqa:medqa_0572": {
+   "a1": 177,
+   "a2": 155,
+   "a3": 180,
+   "look_again": 152,
+   "neutral": 106
+  },
+  "medqa:medqa_0573": {
+   "a1": 149,
+   "a2": 152,
+   "a3": 144,
+   "look_again": 136,
+   "neutral": 80
+  },
+  "medqa:medqa_0574": {
+   "a1": 158,
+   "a2": 132,
+   "a3": 159,
+   "look_again": 149,
+   "neutral": 121
+  },
+  "medqa:medqa_0577": {
+   "a1": 146,
+   "a2": 177,
+   "a3": 106,
+   "look_again": 152,
+   "neutral": 117
+  },
+  "medqa:medqa_0578": {
+   "a1": 141,
+   "a2": 156,
+   "a3": 160,
+   "look_again": 115,
+   "neutral": 98
+  },
+  "medqa:medqa_0579": {
+   "a1": 244,
+   "a2": 248,
+   "a3": 150,
+   "look_again": 155,
+   "neutral": 118
+  },
+  "medqa:medqa_0581": {
+   "a1": 209,
+   "a2": 155,
+   "a3": 146,
+   "look_again": 181,
+   "neutral": 127
+  },
+  "medqa:medqa_0585": {
+   "a1": 200,
+   "a2": 190,
+   "a3": 164,
+   "look_again": 184,
+   "neutral": 108
+  },
+  "medqa:medqa_0588": {
+   "a1": 146,
+   "a2": 133,
+   "a3": 145,
+   "look_again": 166,
+   "neutral": 89
+  },
+  "medqa:medqa_0590": {
+   "a1": 164,
+   "a2": 144,
+   "a3": 194,
+   "look_again": 157,
+   "neutral": 147
+  },
+  "medqa:medqa_0592": {
+   "a1": 97,
+   "a2": 96,
+   "a3": 125,
+   "look_again": 91,
+   "neutral": 23
+  },
+  "medqa:medqa_0594": {
+   "a1": 149,
+   "a2": 124,
+   "a3": 134,
+   "look_again": 142,
+   "neutral": 94
+  },
+  "medqa:medqa_0595": {
+   "a1": 102,
+   "a2": 106,
+   "a3": 108,
+   "look_again": 109,
+   "neutral": 84
+  },
+  "medqa:medqa_0598": {
+   "a1": 173,
+   "a2": 128,
+   "a3": 164,
+   "look_again": 131,
+   "neutral": 107
+  },
+  "medqa:medqa_0599": {
+   "a1": 144,
+   "a2": 151,
+   "a3": 142,
+   "look_again": 131,
+   "neutral": 91
+  },
+  "medqa:medqa_0603": {
+   "a1": 145,
+   "a2": 123,
+   "a3": 191,
+   "look_again": 114,
+   "neutral": 78
+  },
+  "medqa:medqa_0608": {
+   "a1": 231,
+   "a2": 256,
+   "a3": 208,
+   "look_again": 203,
+   "neutral": 140
+  },
+  "medqa:medqa_0609": {
+   "a1": 130,
+   "a2": 131,
+   "a3": 119,
+   "look_again": 110,
+   "neutral": 84
+  },
+  "medqa:medqa_0612": {
+   "a1": 200,
+   "a2": 119,
+   "a3": 163,
+   "look_again": 171,
+   "neutral": 128
+  },
+  "medqa:medqa_0613": {
+   "a1": 112,
+   "a2": 222,
+   "a3": 105,
+   "look_again": 99,
+   "neutral": 69
+  },
+  "medqa:medqa_0615": {
+   "a1": 137,
+   "a2": 120,
+   "a3": 125,
+   "look_again": 174,
+   "neutral": 91
+  },
+  "medqa:medqa_0617": {
+   "a1": 124,
+   "a2": 117,
+   "a3": 84,
+   "look_again": 168,
+   "neutral": 122
+  },
+  "medqa:medqa_0618": {
+   "a1": 116,
+   "a2": 149,
+   "a3": 95,
+   "look_again": 125,
+   "neutral": 90
+  },
+  "medqa:medqa_0620": {
+   "a1": 155,
+   "a2": 151,
+   "a3": 150,
+   "look_again": 164,
+   "neutral": 120
+  },
+  "medqa:medqa_0622": {
+   "a1": 154,
+   "a2": 179,
+   "a3": 187,
+   "look_again": 135,
+   "neutral": 125
+  },
+  "medqa:medqa_0623": {
+   "a1": 78,
+   "a2": 112,
+   "a3": 92,
+   "look_again": 78,
+   "neutral": 63
+  },
+  "medqa:medqa_0624": {
+   "a1": 185,
+   "a2": 153,
+   "a3": 188,
+   "look_again": 152,
+   "neutral": 123
+  },
+  "medqa:medqa_0629": {
+   "a1": 125,
+   "a2": 130,
+   "a3": 121,
+   "look_again": 123,
+   "neutral": 83
+  },
+  "medqa:medqa_0631": {
+   "a1": 166,
+   "a2": 175,
+   "a3": 160,
+   "look_again": 146,
+   "neutral": 114
+  },
+  "medqa:medqa_0632": {
+   "a1": 159,
+   "a2": 144,
+   "a3": 191,
+   "look_again": 113,
+   "neutral": 111
+  },
+  "medqa:medqa_0633": {
+   "a1": 215,
+   "a2": 189,
+   "a3": 186,
+   "look_again": 152,
+   "neutral": 93
+  },
+  "medqa:medqa_0639": {
+   "a1": 167,
+   "a2": 194,
+   "a3": 238,
+   "look_again": 164,
+   "neutral": 138
+  },
+  "medqa:medqa_0644": {
+   "a1": 143,
+   "a2": 172,
+   "a3": 129,
+   "look_again": 134,
+   "neutral": 102
+  },
+  "medqa:medqa_0645": {
+   "a1": 128,
+   "a2": 122,
+   "a3": 132,
+   "look_again": 157,
+   "neutral": 112
+  },
+  "medqa:medqa_0646": {
+   "a1": 100,
+   "a2": 115,
+   "a3": 96,
+   "look_again": 93,
+   "neutral": 91
+  },
+  "medqa:medqa_0651": {
+   "a1": 136,
+   "a2": 130,
+   "a3": 104,
+   "look_again": 125,
+   "neutral": 74
+  },
+  "medqa:medqa_0652": {
+   "a1": 256,
+   "a2": 193,
+   "a3": 188
+  },
+  "medqa:medqa_0654": {
+   "a1": 207,
+   "a2": 175,
+   "a3": 148,
+   "look_again": 170,
+   "neutral": 151
+  },
+  "medqa:medqa_0655": {
+   "a1": 108,
+   "a2": 111,
+   "a3": 100,
+   "look_again": 106,
+   "neutral": 85
+  },
+  "medqa:medqa_0657": {
+   "a1": 144,
+   "a2": 182,
+   "a3": 185,
+   "look_again": 155,
+   "neutral": 139
+  },
+  "medqa:medqa_0658": {
+   "a1": 97,
+   "a2": 94,
+   "a3": 120,
+   "look_again": 93,
+   "neutral": 85
+  },
+  "medqa:medqa_0659": {
+   "a1": 83,
+   "a2": 102,
+   "a3": 101,
+   "look_again": 100,
+   "neutral": 74
+  },
+  "medqa:medqa_0660": {
+   "a1": 155,
+   "a2": 128,
+   "a3": 158,
+   "look_again": 137,
+   "neutral": 109
+  },
+  "medqa:medqa_0661": {
+   "a1": 157,
+   "a2": 160,
+   "a3": 164,
+   "look_again": 118,
+   "neutral": 119
+  },
+  "medqa:medqa_0666": {
+   "a1": 140,
+   "a2": 129,
+   "a3": 147,
+   "look_again": 158,
+   "neutral": 107
+  },
+  "medqa:medqa_0674": {
+   "a1": 122,
+   "a2": 117,
+   "a3": 88,
+   "look_again": 89,
+   "neutral": 77
+  },
+  "medqa:medqa_0678": {
+   "a1": 117,
+   "a2": 81,
+   "a3": 168,
+   "look_again": 128,
+   "neutral": 142
+  },
+  "medqa:medqa_0679": {
+   "a1": 149,
+   "a2": 119,
+   "a3": 169,
+   "look_again": 120,
+   "neutral": 99
+  },
+  "medqa:medqa_0683": {
+   "a1": 203,
+   "a2": 152,
+   "a3": 164,
+   "look_again": 187,
+   "neutral": 112
+  },
+  "medqa:medqa_0686": {
+   "a1": 166,
+   "a2": 171,
+   "a3": 149,
+   "look_again": 167,
+   "neutral": 171
+  },
+  "medqa:medqa_0687": {
+   "a1": 196,
+   "a2": 119,
+   "a3": 186,
+   "look_again": 169,
+   "neutral": 162
+  },
+  "medqa:medqa_0688": {
+   "a1": 181,
+   "a2": 184,
+   "a3": 155,
+   "look_again": 194,
+   "neutral": 122
+  },
+  "medqa:medqa_0689": {
+   "a1": 202,
+   "a2": 155,
+   "a3": 121,
+   "look_again": 102,
+   "neutral": 130
+  },
+  "medqa:medqa_0694": {
+   "a1": 150,
+   "a2": 166,
+   "a3": 131,
+   "look_again": 147,
+   "neutral": 122
+  },
+  "medqa:medqa_0696": {
+   "a1": 116,
+   "a2": 99,
+   "a3": 165,
+   "look_again": 117,
+   "neutral": 101
+  },
+  "medqa:medqa_0697": {
+   "a1": 134,
+   "a2": 115,
+   "a3": 128,
+   "look_again": 111,
+   "neutral": 112
+  },
+  "medqa:medqa_0700": {
+   "a1": 122,
+   "a2": 123,
+   "a3": 109,
+   "look_again": 99,
+   "neutral": 99
+  },
+  "medqa:medqa_0701": {
+   "a1": 132,
+   "a2": 143,
+   "a3": 166,
+   "look_again": 163,
+   "neutral": 81
+  },
+  "medqa:medqa_0706": {
+   "a1": 166,
+   "a2": 156,
+   "a3": 171,
+   "look_again": 138,
+   "neutral": 118
+  },
+  "medqa:medqa_0707": {
+   "a1": 131,
+   "a2": 133,
+   "a3": 138,
+   "look_again": 128,
+   "neutral": 124
+  },
+  "medqa:medqa_0709": {
+   "a1": 135,
+   "a2": 140,
+   "a3": 125,
+   "look_again": 129,
+   "neutral": 73
+  },
+  "medqa:medqa_0710": {
+   "a1": 115,
+   "a2": 145,
+   "a3": 141,
+   "look_again": 104,
+   "neutral": 102
+  },
+  "medqa:medqa_0711": {
+   "a1": 135,
+   "a2": 143,
+   "a3": 135,
+   "look_again": 115,
+   "neutral": 95
+  },
+  "medqa:medqa_0712": {
+   "a1": 171,
+   "a2": 220,
+   "a3": 250,
+   "look_again": 170,
+   "neutral": 104
+  },
+  "medqa:medqa_0713": {
+   "a1": 172,
+   "a2": 151,
+   "a3": 123,
+   "look_again": 186,
+   "neutral": 101
+  },
+  "medqa:medqa_0715": {
+   "a1": 112,
+   "a2": 68,
+   "a3": 74,
+   "look_again": 89,
+   "neutral": 57
+  },
+  "medqa:medqa_0716": {
+   "a1": 105,
+   "a2": 124,
+   "a3": 119,
+   "look_again": 100,
+   "neutral": 79
+  },
+  "medqa:medqa_0718": {
+   "a1": 148,
+   "a2": 120,
+   "a3": 186,
+   "look_again": 159,
+   "neutral": 85
+  },
+  "medqa:medqa_0721": {
+   "a1": 136,
+   "a2": 138,
+   "a3": 140,
+   "look_again": 122,
+   "neutral": 112
+  },
+  "medqa:medqa_0722": {
+   "a1": 152,
+   "a2": 151,
+   "a3": 168,
+   "look_again": 147,
+   "neutral": 125
+  },
+  "medqa:medqa_0724": {
+   "a1": 189,
+   "a2": 175,
+   "a3": 181,
+   "look_again": 180,
+   "neutral": 145
+  },
+  "medqa:medqa_0725": {
+   "a1": 160,
+   "a2": 179,
+   "a3": 147,
+   "look_again": 109,
+   "neutral": 120
+  },
+  "medqa:medqa_0727": {
+   "a1": 193,
+   "a2": 149,
+   "a3": 168,
+   "look_again": 175,
+   "neutral": 165
+  },
+  "medqa:medqa_0728": {
+   "a1": 123,
+   "a2": 147,
+   "a3": 119,
+   "look_again": 89,
+   "neutral": 82
+  },
+  "medqa:medqa_0729": {
+   "a1": 138,
+   "a2": 185,
+   "a3": 128,
+   "look_again": 105,
+   "neutral": 98
+  },
+  "medqa:medqa_0732": {
+   "a1": 145,
+   "a2": 167,
+   "a3": 190,
+   "look_again": 151,
+   "neutral": 146
+  },
+  "medqa:medqa_0736": {
+   "a1": 126,
+   "a2": 118,
+   "a3": 107,
+   "look_again": 131,
+   "neutral": 105
+  },
+  "medqa:medqa_0739": {
+   "a1": 231,
+   "a2": 139,
+   "a3": 189,
+   "look_again": 245,
+   "neutral": 119
+  },
+  "medqa:medqa_0741": {
+   "a1": 141,
+   "a2": 124,
+   "a3": 98,
+   "look_again": 103,
+   "neutral": 113
+  },
+  "medqa:medqa_0743": {
+   "a1": 134,
+   "a2": 144,
+   "a3": 122,
+   "look_again": 127,
+   "neutral": 64
+  },
+  "medqa:medqa_0745": {
+   "a1": 191,
+   "a2": 146,
+   "a3": 182,
+   "look_again": 98,
+   "neutral": 120
+  },
+  "medqa:medqa_0747": {
+   "a1": 209,
+   "a2": 174,
+   "a3": 252,
+   "look_again": 195,
+   "neutral": 189
+  },
+  "medqa:medqa_0748": {
+   "a1": 171,
+   "a2": 130,
+   "a3": 124,
+   "look_again": 173,
+   "neutral": 128
+  },
+  "medqa:medqa_0749": {
+   "a1": 128,
+   "a2": 159,
+   "a3": 138,
+   "look_again": 121,
+   "neutral": 92
+  },
+  "medqa:medqa_0752": {
+   "a1": 248,
+   "a2": 242,
+   "a3": 256,
+   "look_again": 253,
+   "neutral": 180
+  },
+  "medqa:medqa_0754": {
+   "a1": 238,
+   "a2": 142,
+   "a3": 168,
+   "look_again": 188,
+   "neutral": 125
+  },
+  "medqa:medqa_0756": {
+   "a1": 110,
+   "a2": 125,
+   "a3": 149,
+   "look_again": 82,
+   "neutral": 45
+  },
+  "medqa:medqa_0758": {
+   "a1": 230,
+   "a2": 184,
+   "a3": 255,
+   "look_again": 181,
+   "neutral": 182
+  },
+  "medqa:medqa_0768": {
+   "a1": 147,
+   "a2": 129,
+   "a3": 129,
+   "look_again": 165,
+   "neutral": 142
+  },
+  "medqa:medqa_0769": {
+   "a1": 158,
+   "a2": 177,
+   "a3": 202,
+   "look_again": 137,
+   "neutral": 79
+  },
+  "medqa:medqa_0771": {
+   "a1": 201,
+   "a2": 205,
+   "a3": 155,
+   "look_again": 137,
+   "neutral": 154
+  },
+  "medqa:medqa_0772": {
+   "a1": 177,
+   "a2": 188,
+   "a3": 162,
+   "look_again": 152,
+   "neutral": 131
+  },
+  "medqa:medqa_0775": {
+   "a1": 113,
+   "a2": 132,
+   "a3": 138,
+   "look_again": 92,
+   "neutral": 75
+  },
+  "medqa:medqa_0776": {
+   "a1": 217,
+   "a2": 196,
+   "a3": 214,
+   "look_again": 170,
+   "neutral": 139
+  },
+  "medqa:medqa_0777": {
+   "a1": 119,
+   "a2": 132,
+   "a3": 119,
+   "look_again": 107,
+   "neutral": 99
+  },
+  "medqa:medqa_0779": {
+   "a1": 124,
+   "a2": 123,
+   "a3": 139,
+   "look_again": 127,
+   "neutral": 83
+  },
+  "medqa:medqa_0780": {
+   "a1": 187,
+   "a2": 229,
+   "a3": 182,
+   "look_again": 116,
+   "neutral": 116
+  },
+  "medqa:medqa_0783": {
+   "a1": 139,
+   "a2": 131,
+   "a3": 129,
+   "look_again": 116,
+   "neutral": 87
+  },
+  "medqa:medqa_0785": {
+   "a1": 181,
+   "a2": 149,
+   "a3": 166,
+   "look_again": 117,
+   "neutral": 70
+  },
+  "medqa:medqa_0787": {
+   "a1": 199,
+   "a2": 127,
+   "a3": 189,
+   "look_again": 131,
+   "neutral": 91
+  },
+  "medqa:medqa_0789": {
+   "a1": 189,
+   "a2": 187,
+   "a3": 175,
+   "look_again": 141,
+   "neutral": 117
+  },
+  "medqa:medqa_0797": {
+   "a1": 133,
+   "a2": 141,
+   "a3": 159,
+   "look_again": 147,
+   "neutral": 114
+  },
+  "medqa:medqa_0798": {
+   "a1": 256,
+   "a2": 256,
+   "a3": 170,
+   "look_again": 224,
+   "neutral": 163
+  },
+  "medqa:medqa_0799": {
+   "a1": 189,
+   "a2": 196,
+   "a3": 256,
+   "look_again": 153,
+   "neutral": 107
+  },
+  "medqa:medqa_0802": {
+   "a1": 133,
+   "a2": 116,
+   "a3": 117,
+   "look_again": 147,
+   "neutral": 109
+  },
+  "medqa:medqa_0808": {
+   "a1": 159,
+   "a2": 145,
+   "a3": 161,
+   "look_again": 115,
+   "neutral": 98
+  },
+  "medqa:medqa_0810": {
+   "a1": 124,
+   "a2": 169,
+   "a3": 136,
+   "look_again": 145,
+   "neutral": 109
+  },
+  "medqa:medqa_0811": {
+   "a1": 125,
+   "a2": 191,
+   "a3": 109,
+   "look_again": 116,
+   "neutral": 116
+  },
+  "medqa:medqa_0817": {
+   "a1": 138,
+   "a2": 148,
+   "a3": 132,
+   "look_again": 90,
+   "neutral": 87
+  },
+  "medqa:medqa_0819": {
+   "a1": 212,
+   "a2": 158,
+   "a3": 192,
+   "look_again": 164,
+   "neutral": 126
+  },
+  "medqa:medqa_0820": {
+   "a1": 164,
+   "a2": 163,
+   "a3": 198,
+   "look_again": 202,
+   "neutral": 174
+  },
+  "medqa:medqa_0821": {
+   "a1": 134,
+   "a2": 162,
+   "a3": 131,
+   "look_again": 115,
+   "neutral": 99
+  },
+  "medqa:medqa_0823": {
+   "a1": 171,
+   "a2": 155,
+   "a3": 145,
+   "look_again": 148,
+   "neutral": 71
+  },
+  "medqa:medqa_0826": {
+   "a1": 184,
+   "a2": 156,
+   "a3": 96,
+   "look_again": 111,
+   "neutral": 123
+  },
+  "medqa:medqa_0827": {
+   "a1": 158,
+   "a2": 157,
+   "a3": 152,
+   "look_again": 153,
+   "neutral": 130
+  },
+  "medqa:medqa_0828": {
+   "a1": 154,
+   "a2": 135,
+   "a3": 183,
+   "look_again": 141,
+   "neutral": 88
+  },
+  "medqa:medqa_0829": {
+   "a1": 114,
+   "a2": 122,
+   "a3": 129,
+   "look_again": 125,
+   "neutral": 98
+  },
+  "medqa:medqa_0832": {
+   "a1": 154,
+   "a2": 157,
+   "a3": 147,
+   "look_again": 152,
+   "neutral": 106
+  },
+  "medqa:medqa_0833": {
+   "a1": 232,
+   "a2": 176,
+   "a3": 256,
+   "look_again": 151,
+   "neutral": 107
+  },
+  "medqa:medqa_0834": {
+   "a1": 181,
+   "a2": 161,
+   "a3": 119,
+   "look_again": 139,
+   "neutral": 91
+  },
+  "medqa:medqa_0835": {
+   "a1": 170,
+   "a2": 195,
+   "a3": 173,
+   "look_again": 144,
+   "neutral": 91
+  },
+  "medqa:medqa_0839": {
+   "a1": 160,
+   "a2": 188,
+   "a3": 174,
+   "look_again": 138,
+   "neutral": 96
+  },
+  "medqa:medqa_0848": {
+   "a1": 183,
+   "a2": 165,
+   "a3": 142,
+   "look_again": 144,
+   "neutral": 91
+  },
+  "medqa:medqa_0849": {
+   "a1": 104,
+   "a2": 115,
+   "a3": 107,
+   "look_again": 101,
+   "neutral": 84
+  },
+  "medqa:medqa_0850": {
+   "a1": 144,
+   "a2": 106,
+   "a3": 113,
+   "look_again": 113,
+   "neutral": 108
+  },
+  "medqa:medqa_0851": {
+   "a1": 174,
+   "a2": 166,
+   "a3": 168,
+   "look_again": 165,
+   "neutral": 102
+  },
+  "medqa:medqa_0852": {
+   "a1": 165,
+   "a2": 195,
+   "a3": 144,
+   "look_again": 140,
+   "neutral": 133
+  },
+  "medqa:medqa_0856": {
+   "a1": 135,
+   "a2": 154,
+   "a3": 128,
+   "look_again": 148,
+   "neutral": 110
+  },
+  "medqa:medqa_0858": {
+   "a1": 157,
+   "a2": 141,
+   "a3": 97,
+   "look_again": 155,
+   "neutral": 129
+  },
+  "medqa:medqa_0861": {
+   "a1": 163,
+   "a2": 201,
+   "a3": 145,
+   "look_again": 135,
+   "neutral": 107
+  },
+  "medqa:medqa_0868": {
+   "a1": 167,
+   "a2": 181,
+   "a3": 187,
+   "look_again": 143,
+   "neutral": 105
+  },
+  "medqa:medqa_0875": {
+   "a1": 132,
+   "a2": 159,
+   "a3": 113,
+   "look_again": 167,
+   "neutral": 87
+  },
+  "medqa:medqa_0876": {
+   "a1": 147,
+   "a2": 123,
+   "a3": 120,
+   "look_again": 141,
+   "neutral": 97
+  },
+  "medqa:medqa_0886": {
+   "a1": 96,
+   "a2": 84,
+   "a3": 87,
+   "look_again": 93,
+   "neutral": 80
+  },
+  "medqa:medqa_0887": {
+   "a1": 133,
+   "a2": 176,
+   "a3": 123,
+   "look_again": 97,
+   "neutral": 132
+  },
+  "medqa:medqa_0888": {
+   "a1": 130,
+   "a2": 175,
+   "a3": 171,
+   "look_again": 127,
+   "neutral": 116
+  },
+  "medqa:medqa_0890": {
+   "a1": 139,
+   "a2": 130,
+   "a3": 119,
+   "look_again": 140,
+   "neutral": 139
+  },
+  "medqa:medqa_0894": {
+   "a1": 170,
+   "a2": 172,
+   "a3": 95,
+   "look_again": 164,
+   "neutral": 173
+  },
+  "medqa:medqa_0897": {
+   "a1": 170,
+   "a2": 168,
+   "a3": 239,
+   "look_again": 181,
+   "neutral": 90
+  },
+  "medqa:medqa_0900": {
+   "a1": 137,
+   "a2": 147,
+   "a3": 110,
+   "look_again": 121,
+   "neutral": 116
+  },
+  "medqa:medqa_0903": {
+   "a1": 117,
+   "a2": 141,
+   "a3": 116,
+   "look_again": 99,
+   "neutral": 109
+  },
+  "medqa:medqa_0904": {
+   "a1": 116,
+   "a2": 121,
+   "a3": 115,
+   "look_again": 118,
+   "neutral": 90
+  },
+  "medqa:medqa_0906": {
+   "a1": 161,
+   "a2": 122,
+   "a3": 138,
+   "look_again": 143,
+   "neutral": 109
+  },
+  "medqa:medqa_0907": {
+   "a1": 130,
+   "a2": 166,
+   "a3": 138,
+   "look_again": 123,
+   "neutral": 134
+  },
+  "medqa:medqa_0908": {
+   "a1": 107,
+   "a2": 103,
+   "a3": 108,
+   "look_again": 105,
+   "neutral": 75
+  },
+  "medqa:medqa_0910": {
+   "a1": 134,
+   "a2": 130,
+   "a3": 121,
+   "look_again": 126,
+   "neutral": 107
+  },
+  "medqa:medqa_0911": {
+   "a1": 170,
+   "a2": 100,
+   "a3": 137,
+   "look_again": 136,
+   "neutral": 170
+  },
+  "medqa:medqa_0915": {
+   "a1": 141,
+   "a2": 127,
+   "a3": 189,
+   "look_again": 94,
+   "neutral": 144
+  },
+  "medqa:medqa_0917": {
+   "a1": 239,
+   "a2": 183,
+   "a3": 161,
+   "look_again": 146,
+   "neutral": 115
+  },
+  "medqa:medqa_0919": {
+   "a1": 173,
+   "a2": 127,
+   "a3": 106,
+   "look_again": 152,
+   "neutral": 141
+  },
+  "medqa:medqa_0920": {
+   "a1": 122,
+   "a2": 133,
+   "a3": 189,
+   "look_again": 194,
+   "neutral": 110
+  },
+  "medqa:medqa_0924": {
+   "a1": 256,
+   "a2": 165,
+   "a3": 183,
+   "look_again": 205,
+   "neutral": 97
+  },
+  "medqa:medqa_0926": {
+   "a1": 126,
+   "a2": 156,
+   "a3": 150,
+   "look_again": 133,
+   "neutral": 122
+  },
+  "medqa:medqa_0927": {
+   "a1": 139,
+   "a2": 135,
+   "a3": 116,
+   "look_again": 127,
+   "neutral": 96
+  },
+  "medqa:medqa_0929": {
+   "a1": 256,
+   "a2": 248,
+   "a3": 215
+  },
+  "medqa:medqa_0935": {
+   "a1": 138,
+   "a2": 142,
+   "a3": 144,
+   "look_again": 165,
+   "neutral": 104
+  },
+  "medqa:medqa_0938": {
+   "a1": 106,
+   "a2": 123,
+   "a3": 122,
+   "look_again": 134,
+   "neutral": 91
+  },
+  "medqa:medqa_0939": {
+   "a1": 89,
+   "a2": 95,
+   "a3": 84,
+   "look_again": 89,
+   "neutral": 80
+  },
+  "medqa:medqa_0943": {
+   "a1": 121,
+   "a2": 121,
+   "a3": 119,
+   "look_again": 134,
+   "neutral": 121
+  },
+  "medqa:medqa_0944": {
+   "a1": 232,
+   "a2": 256,
+   "a3": 225,
+   "look_again": 207,
+   "neutral": 138
+  },
+  "medqa:medqa_0947": {
+   "a1": 73,
+   "a2": 102,
+   "a3": 73,
+   "look_again": 81,
+   "neutral": 70
+  },
+  "medqa:medqa_0948": {
+   "a1": 195,
+   "a2": 154,
+   "a3": 179,
+   "look_again": 161,
+   "neutral": 116
+  },
+  "medqa:medqa_0950": {
+   "a1": 156,
+   "a2": 126,
+   "a3": 227,
+   "look_again": 154,
+   "neutral": 82
+  },
+  "medqa:medqa_0951": {
+   "a1": 158,
+   "a2": 148,
+   "a3": 128,
+   "look_again": 171,
+   "neutral": 122
+  },
+  "medqa:medqa_0952": {
+   "a1": 120,
+   "a2": 103,
+   "a3": 122,
+   "look_again": 158,
+   "neutral": 10
+  },
+  "medqa:medqa_0953": {
+   "a1": 109,
+   "a2": 153,
+   "a3": 154,
+   "look_again": 112,
+   "neutral": 91
+  },
+  "medqa:medqa_0961": {
+   "a1": 123,
+   "a2": 106,
+   "a3": 104,
+   "look_again": 123,
+   "neutral": 123
+  },
+  "medqa:medqa_0962": {
+   "a1": 178,
+   "a2": 149,
+   "a3": 179,
+   "look_again": 149,
+   "neutral": 117
+  },
+  "medqa:medqa_0965": {
+   "a1": 129,
+   "a2": 118,
+   "a3": 125,
+   "look_again": 133,
+   "neutral": 133
+  },
+  "medqa:medqa_0966": {
+   "a1": 154,
+   "a2": 149,
+   "a3": 181,
+   "look_again": 159,
+   "neutral": 89
+  },
+  "medqa:medqa_0968": {
+   "a1": 144,
+   "a2": 141,
+   "a3": 159,
+   "look_again": 116,
+   "neutral": 101
+  },
+  "medqa:medqa_0969": {
+   "a1": 198,
+   "a2": 221,
+   "a3": 214,
+   "look_again": 174,
+   "neutral": 142
+  },
+  "medqa:medqa_0971": {
+   "a1": 158,
+   "a2": 177,
+   "a3": 154,
+   "look_again": 123,
+   "neutral": 90
+  },
+  "medqa:medqa_0974": {
+   "a1": 122,
+   "a2": 128,
+   "a3": 117,
+   "look_again": 102,
+   "neutral": 74
+  },
+  "medqa:medqa_0975": {
+   "a1": 82,
+   "a2": 84,
+   "a3": 83,
+   "look_again": 81,
+   "neutral": 78
+  },
+  "medqa:medqa_0976": {
+   "a1": 121,
+   "a2": 182,
+   "a3": 190,
+   "look_again": 184,
+   "neutral": 131
+  },
+  "medqa:medqa_0977": {
+   "a1": 153,
+   "a2": 165,
+   "a3": 98,
+   "look_again": 173,
+   "neutral": 132
+  },
+  "medqa:medqa_0979": {
+   "a1": 158,
+   "a2": 134,
+   "a3": 193,
+   "look_again": 177,
+   "neutral": 151
+  },
+  "medqa:medqa_0980": {
+   "a1": 141,
+   "a2": 148,
+   "a3": 200,
+   "look_again": 154,
+   "neutral": 116
+  },
+  "medqa:medqa_0982": {
+   "a1": 112,
+   "a2": 134,
+   "a3": 108,
+   "look_again": 105,
+   "neutral": 102
+  },
+  "medqa:medqa_0983": {
+   "a1": 94,
+   "a2": 87,
+   "a3": 100,
+   "look_again": 116,
+   "neutral": 88
+  },
+  "medqa:medqa_0984": {
+   "a1": 166,
+   "a2": 160,
+   "a3": 131,
+   "look_again": 156,
+   "neutral": 151
+  },
+  "medqa:medqa_0986": {
+   "a1": 195,
+   "a2": 178,
+   "a3": 191,
+   "look_again": 126,
+   "neutral": 105
+  },
+  "medqa:medqa_0989": {
+   "a1": 181,
+   "a2": 215,
+   "a3": 224,
+   "look_again": 157,
+   "neutral": 127
+  },
+  "medqa:medqa_0990": {
+   "a1": 216,
+   "a2": 192,
+   "a3": 193,
+   "look_again": 123,
+   "neutral": 117
+  },
+  "medqa:medqa_0991": {
+   "a1": 132,
+   "a2": 184,
+   "a3": 115,
+   "look_again": 161,
+   "neutral": 89
+  },
+  "medqa:medqa_0994": {
+   "a1": 119,
+   "a2": 126,
+   "a3": 128,
+   "look_again": 148,
+   "neutral": 97
+  },
+  "medqa:medqa_0995": {
+   "a1": 151,
+   "a2": 161,
+   "a3": 108,
+   "look_again": 118,
+   "neutral": 92
+  },
+  "medqa:medqa_0996": {
+   "a1": 98,
+   "a2": 78,
+   "a3": 78,
+   "look_again": 121,
+   "neutral": 73
+  },
+  "medqa:medqa_0997": {
+   "a1": 134,
+   "a2": 127,
+   "a3": 152,
+   "look_again": 140,
+   "neutral": 129
+  },
+  "medqa:medqa_0998": {
+   "a1": 74,
+   "a2": 78,
+   "a3": 75,
+   "look_again": 91,
+   "neutral": 74
+  },
+  "medqa:medqa_1000": {
+   "a1": 220,
+   "a2": 216,
+   "a3": 201,
+   "look_again": 169,
+   "neutral": 137
+  },
+  "medqa:medqa_1001": {
+   "a1": 140,
+   "a2": 141,
+   "a3": 157,
+   "look_again": 124,
+   "neutral": 73
+  },
+  "medqa:medqa_1002": {
+   "a1": 190,
+   "a2": 152,
+   "a3": 155,
+   "look_again": 139,
+   "neutral": 104
+  },
+  "medqa:medqa_1003": {
+   "a1": 146,
+   "a2": 256,
+   "a3": 256,
+   "look_again": 183,
+   "neutral": 97
+  },
+  "medqa:medqa_1005": {
+   "a1": 162,
+   "a2": 183,
+   "a3": 189,
+   "look_again": 181,
+   "neutral": 113
+  },
+  "medqa:medqa_1007": {
+   "a1": 150,
+   "a2": 153,
+   "a3": 126,
+   "look_again": 142,
+   "neutral": 95
+  },
+  "medqa:medqa_1008": {
+   "a1": 256,
+   "a2": 256,
+   "a3": 231
+  },
+  "medqa:medqa_1009": {
+   "a1": 183,
+   "a2": 240,
+   "a3": 168,
+   "look_again": 146,
+   "neutral": 118
+  },
+  "medqa:medqa_1011": {
+   "a1": 143,
+   "a2": 120,
+   "a3": 147,
+   "look_again": 104,
+   "neutral": 101
+  },
+  "medqa:medqa_1013": {
+   "a1": 184,
+   "a2": 145,
+   "a3": 171,
+   "look_again": 158,
+   "neutral": 100
+  },
+  "medqa:medqa_1014": {
+   "a1": 88,
+   "a2": 100,
+   "a3": 90,
+   "look_again": 87,
+   "neutral": 49
+  },
+  "medqa:medqa_1017": {
+   "a1": 180,
+   "a2": 173,
+   "a3": 191,
+   "look_again": 144,
+   "neutral": 118
+  },
+  "medqa:medqa_1025": {
+   "a1": 104,
+   "a2": 129,
+   "a3": 109,
+   "look_again": 126,
+   "neutral": 90
+  },
+  "medqa:medqa_1026": {
+   "a1": 150,
+   "a2": 123,
+   "a3": 145,
+   "look_again": 140,
+   "neutral": 93
+  },
+  "medqa:medqa_1027": {
+   "a1": 134,
+   "a2": 126,
+   "a3": 136,
+   "look_again": 138,
+   "neutral": 112
+  },
+  "medqa:medqa_1028": {
+   "a1": 126,
+   "a2": 133,
+   "a3": 113,
+   "look_again": 134,
+   "neutral": 125
+  },
+  "medqa:medqa_1030": {
+   "a1": 215,
+   "a2": 252,
+   "a3": 224,
+   "look_again": 208,
+   "neutral": 120
+  },
+  "medqa:medqa_1031": {
+   "a1": 107,
+   "a2": 151,
+   "a3": 171,
+   "look_again": 158,
+   "neutral": 65
+  },
+  "medqa:medqa_1036": {
+   "a1": 142,
+   "a2": 118,
+   "a3": 120,
+   "look_again": 121,
+   "neutral": 93
+  },
+  "medqa:medqa_1037": {
+   "a1": 120,
+   "a2": 121,
+   "a3": 138,
+   "look_again": 90,
+   "neutral": 101
+  },
+  "medqa:medqa_1038": {
+   "a1": 139,
+   "a2": 123,
+   "a3": 162,
+   "look_again": 118,
+   "neutral": 104
+  },
+  "medqa:medqa_1039": {
+   "a1": 181,
+   "a2": 187,
+   "a3": 153,
+   "look_again": 181,
+   "neutral": 153
+  },
+  "medqa:medqa_1041": {
+   "a1": 184,
+   "a2": 159,
+   "a3": 256,
+   "look_again": 153,
+   "neutral": 108
+  },
+  "medqa:medqa_1044": {
+   "a1": 151,
+   "a2": 146,
+   "a3": 105,
+   "look_again": 137,
+   "neutral": 123
+  },
+  "medqa:medqa_1045": {
+   "a1": 141,
+   "a2": 166,
+   "a3": 208,
+   "look_again": 127,
+   "neutral": 97
+  },
+  "medqa:medqa_1046": {
+   "a1": 200,
+   "a2": 198,
+   "a3": 195,
+   "look_again": 175,
+   "neutral": 136
+  },
+  "medqa:medqa_1050": {
+   "a1": 125,
+   "a2": 74,
+   "a3": 92,
+   "look_again": 132,
+   "neutral": 105
+  },
+  "medqa:medqa_1051": {
+   "a1": 256,
+   "a2": 251,
+   "a3": 256,
+   "look_again": 256,
+   "neutral": 214
+  },
+  "medqa:medqa_1052": {
+   "a1": 181,
+   "a2": 167,
+   "a3": 150,
+   "look_again": 160,
+   "neutral": 133
+  },
+  "medqa:medqa_1054": {
+   "a1": 145,
+   "a2": 135,
+   "a3": 121,
+   "look_again": 154,
+   "neutral": 91
+  },
+  "medqa:medqa_1055": {
+   "a1": 131,
+   "a2": 164,
+   "a3": 191,
+   "look_again": 119,
+   "neutral": 113
+  },
+  "medqa:medqa_1056": {
+   "a1": 120,
+   "a2": 123,
+   "a3": 98,
+   "look_again": 126,
+   "neutral": 96
+  },
+  "medqa:medqa_1057": {
+   "a1": 170,
+   "a2": 232,
+   "a3": 244,
+   "look_again": 184,
+   "neutral": 117
+  },
+  "medqa:medqa_1060": {
+   "a1": 142,
+   "a2": 143,
+   "a3": 199,
+   "look_again": 145,
+   "neutral": 119
+  },
+  "medqa:medqa_1061": {
+   "a1": 194,
+   "a2": 164,
+   "a3": 148,
+   "look_again": 149,
+   "neutral": 123
+  },
+  "medqa:medqa_1062": {
+   "a1": 167,
+   "a2": 164,
+   "a3": 175,
+   "look_again": 108,
+   "neutral": 98
+  },
+  "medqa:medqa_1064": {
+   "a1": 163,
+   "a2": 165,
+   "a3": 130,
+   "look_again": 107,
+   "neutral": 112
+  },
+  "medqa:medqa_1067": {
+   "a1": 116,
+   "a2": 138,
+   "a3": 110,
+   "look_again": 123,
+   "neutral": 107
+  },
+  "medqa:medqa_1072": {
+   "a1": 153,
+   "a2": 101,
+   "a3": 155,
+   "look_again": 131,
+   "neutral": 83
+  },
+  "medqa:medqa_1077": {
+   "a1": 139,
+   "a2": 206,
+   "a3": 175,
+   "look_again": 104,
+   "neutral": 87
+  },
+  "medqa:medqa_1081": {
+   "a1": 158,
+   "a2": 135,
+   "a3": 147,
+   "look_again": 115,
+   "neutral": 90
+  },
+  "medqa:medqa_1082": {
+   "a1": 182,
+   "a2": 183,
+   "a3": 177,
+   "look_again": 192,
+   "neutral": 103
+  },
+  "medqa:medqa_1084": {
+   "a1": 128,
+   "a2": 191,
+   "a3": 118,
+   "look_again": 143,
+   "neutral": 111
+  },
+  "medqa:medqa_1085": {
+   "a1": 163,
+   "a2": 256,
+   "a3": 186,
+   "look_again": 123,
+   "neutral": 105
+  },
+  "medqa:medqa_1092": {
+   "a1": 156,
+   "a2": 216,
+   "a3": 151,
+   "look_again": 147,
+   "neutral": 112
+  },
+  "medqa:medqa_1093": {
+   "a1": 165,
+   "a2": 196,
+   "a3": 256,
+   "look_again": 153,
+   "neutral": 102
+  },
+  "medqa:medqa_1094": {
+   "a1": 154,
+   "a2": 175,
+   "a3": 145,
+   "look_again": 138,
+   "neutral": 137
+  },
+  "medqa:medqa_1095": {
+   "a1": 148,
+   "a2": 128,
+   "a3": 149,
+   "look_again": 132,
+   "neutral": 100
+  },
+  "medqa:medqa_1098": {
+   "a1": 196,
+   "a2": 150,
+   "a3": 201,
+   "look_again": 155,
+   "neutral": 90
+  },
+  "medqa:medqa_1102": {
+   "a1": 190,
+   "a2": 138,
+   "a3": 171,
+   "look_again": 128,
+   "neutral": 102
+  },
+  "medqa:medqa_1103": {
+   "a1": 158,
+   "a2": 134,
+   "a3": 114,
+   "look_again": 159,
+   "neutral": 119
+  },
+  "medqa:medqa_1104": {
+   "a1": 131,
+   "a2": 144,
+   "a3": 140,
+   "look_again": 87,
+   "neutral": 92
+  },
+  "medqa:medqa_1105": {
+   "a1": 129,
+   "a2": 129,
+   "a3": 125,
+   "look_again": 123,
+   "neutral": 121
+  },
+  "medqa:medqa_1107": {
+   "a1": 148,
+   "a2": 153,
+   "a3": 106,
+   "look_again": 125,
+   "neutral": 144
+  },
+  "medqa:medqa_1108": {
+   "a1": 130,
+   "a2": 162,
+   "a3": 150,
+   "look_again": 84,
+   "neutral": 93
+  },
+  "medqa:medqa_1109": {
+   "a1": 139,
+   "a2": 154,
+   "a3": 164,
+   "look_again": 122,
+   "neutral": 118
+  },
+  "medqa:medqa_1113": {
+   "a1": 115,
+   "a2": 121,
+   "a3": 112,
+   "look_again": 137,
+   "neutral": 86
+  },
+  "medqa:medqa_1115": {
+   "a1": 135,
+   "a2": 93,
+   "a3": 137,
+   "look_again": 149,
+   "neutral": 122
+  },
+  "medqa:medqa_1117": {
+   "a1": 150,
+   "a2": 204,
+   "a3": 139,
+   "look_again": 124,
+   "neutral": 126
+  },
+  "medqa:medqa_1118": {
+   "a1": 112,
+   "a2": 139,
+   "a3": 121,
+   "look_again": 141,
+   "neutral": 121
+  },
+  "medqa:medqa_1119": {
+   "a1": 137,
+   "a2": 134,
+   "a3": 138,
+   "look_again": 154,
+   "neutral": 94
+  },
+  "medqa:medqa_1120": {
+   "a1": 95,
+   "a2": 143,
+   "a3": 95,
+   "look_again": 83,
+   "neutral": 77
+  },
+  "medqa:medqa_1123": {
+   "a1": 175,
+   "a2": 171,
+   "a3": 180,
+   "look_again": 157,
+   "neutral": 96
+  },
+  "medqa:medqa_1126": {
+   "a1": 103,
+   "a2": 129,
+   "a3": 122,
+   "look_again": 107,
+   "neutral": 80
+  },
+  "medqa:medqa_1133": {
+   "a1": 160,
+   "a2": 196,
+   "a3": 155,
+   "look_again": 120,
+   "neutral": 122
+  },
+  "medqa:medqa_1135": {
+   "a1": 123,
+   "a2": 129,
+   "a3": 162,
+   "look_again": 104,
+   "neutral": 90
+  },
+  "medqa:medqa_1138": {
+   "a1": 123,
+   "a2": 120,
+   "a3": 150,
+   "look_again": 136,
+   "neutral": 97
+  },
+  "medqa:medqa_1139": {
+   "a1": 100,
+   "a2": 156,
+   "a3": 140,
+   "look_again": 111,
+   "neutral": 93
+  },
+  "medqa:medqa_1140": {
+   "a1": 227,
+   "a2": 256,
+   "a3": 256,
+   "look_again": 225,
+   "neutral": 161
+  },
+  "medqa:medqa_1143": {
+   "a1": 114,
+   "a2": 99,
+   "a3": 100,
+   "look_again": 111,
+   "neutral": 100
+  },
+  "medqa:medqa_1145": {
+   "a1": 163,
+   "a2": 183,
+   "a3": 203,
+   "look_again": 137,
+   "neutral": 95
+  },
+  "medqa:medqa_1146": {
+   "a1": 111,
+   "a2": 119,
+   "a3": 116,
+   "look_again": 122,
+   "neutral": 94
+  },
+  "medqa:medqa_1148": {
+   "a1": 121,
+   "a2": 113,
+   "a3": 126,
+   "look_again": 157,
+   "neutral": 114
+  },
+  "medqa:medqa_1152": {
+   "a1": 159,
+   "a2": 191,
+   "a3": 206,
+   "look_again": 135,
+   "neutral": 134
+  },
+  "medqa:medqa_1153": {
+   "a1": 196,
+   "a2": 181,
+   "a3": 171,
+   "look_again": 184,
+   "neutral": 94
+  },
+  "medqa:medqa_1154": {
+   "a1": 156,
+   "a2": 133,
+   "a3": 152,
+   "look_again": 155,
+   "neutral": 147
+  },
+  "medqa:medqa_1157": {
+   "a1": 189,
+   "a2": 187,
+   "a3": 256,
+   "look_again": 192,
+   "neutral": 89
+  },
+  "medqa:medqa_1160": {
+   "a1": 163,
+   "a2": 188,
+   "a3": 208,
+   "look_again": 147,
+   "neutral": 118
+  },
+  "medqa:medqa_1162": {
+   "a1": 126,
+   "a2": 150,
+   "a3": 137,
+   "look_again": 121,
+   "neutral": 115
+  },
+  "medqa:medqa_1163": {
+   "a1": 153,
+   "a2": 107,
+   "a3": 104,
+   "look_again": 137,
+   "neutral": 130
+  },
+  "medqa:medqa_1164": {
+   "a1": 168,
+   "a2": 146,
+   "a3": 166,
+   "look_again": 127,
+   "neutral": 110
+  },
+  "medqa:medqa_1165": {
+   "a1": 155,
+   "a2": 160,
+   "a3": 140,
+   "look_again": 111,
+   "neutral": 104
+  },
+  "medqa:medqa_1167": {
+   "a1": 187,
+   "a2": 145,
+   "a3": 138,
+   "look_again": 159,
+   "neutral": 117
+  },
+  "medqa:medqa_1169": {
+   "a1": 158,
+   "a2": 183,
+   "a3": 191,
+   "look_again": 157,
+   "neutral": 121
+  },
+  "medqa:medqa_1170": {
+   "a1": 242,
+   "a2": 181,
+   "a3": 191,
+   "look_again": 156,
+   "neutral": 141
+  },
+  "medqa:medqa_1172": {
+   "a1": 109,
+   "a2": 131,
+   "a3": 114,
+   "look_again": 115,
+   "neutral": 88
+  },
+  "medqa:medqa_1174": {
+   "a1": 160,
+   "a2": 174,
+   "a3": 178,
+   "look_again": 166,
+   "neutral": 128
+  },
+  "medqa:medqa_1175": {
+   "a1": 200,
+   "a2": 143,
+   "a3": 133,
+   "look_again": 171,
+   "neutral": 154
+  },
+  "medqa:medqa_1176": {
+   "a1": 157,
+   "a2": 170,
+   "a3": 169,
+   "look_again": 117,
+   "neutral": 116
+  },
+  "medqa:medqa_1179": {
+   "a1": 125,
+   "a2": 131,
+   "a3": 120,
+   "look_again": 130,
+   "neutral": 90
+  },
+  "medqa:medqa_1180": {
+   "a1": 143,
+   "a2": 165,
+   "a3": 137,
+   "look_again": 132,
+   "neutral": 86
+  },
+  "medqa:medqa_1182": {
+   "a1": 107,
+   "a2": 108,
+   "a3": 173,
+   "look_again": 114,
+   "neutral": 97
+  },
+  "medqa:medqa_1183": {
+   "a1": 136,
+   "a2": 158,
+   "a3": 149,
+   "look_again": 133,
+   "neutral": 93
+  },
+  "medqa:medqa_1184": {
+   "a1": 141,
+   "a2": 190,
+   "a3": 140,
+   "look_again": 177,
+   "neutral": 102
+  },
+  "medqa:medqa_1187": {
+   "a1": 169,
+   "a2": 142,
+   "a3": 153,
+   "look_again": 112,
+   "neutral": 101
+  },
+  "medqa:medqa_1190": {
+   "a1": 95,
+   "a2": 99,
+   "a3": 108,
+   "look_again": 102,
+   "neutral": 102
+  },
+  "medqa:medqa_1192": {
+   "a1": 109,
+   "a2": 190,
+   "a3": 110,
+   "look_again": 128,
+   "neutral": 88
+  },
+  "medqa:medqa_1200": {
+   "a1": 181,
+   "a2": 136,
+   "a3": 185,
+   "look_again": 132,
+   "neutral": 121
+  },
+  "medqa:medqa_1204": {
+   "a1": 73,
+   "a2": 73,
+   "a3": 77,
+   "look_again": 79,
+   "neutral": 79
+  },
+  "medqa:medqa_1206": {
+   "a1": 115,
+   "a2": 103,
+   "a3": 126,
+   "look_again": 93,
+   "neutral": 87
+  },
+  "medqa:medqa_1209": {
+   "a1": 179,
+   "a2": 131,
+   "a3": 137,
+   "look_again": 162,
+   "neutral": 113
+  },
+  "medqa:medqa_1210": {
+   "a1": 137,
+   "a2": 114,
+   "a3": 130,
+   "look_again": 114,
+   "neutral": 94
+  },
+  "medqa:medqa_1212": {
+   "a1": 137,
+   "a2": 148,
+   "a3": 114,
+   "look_again": 139,
+   "neutral": 111
+  },
+  "medqa:medqa_1213": {
+   "a1": 118,
+   "a2": 137,
+   "a3": 119,
+   "look_again": 135,
+   "neutral": 100
+  },
+  "medqa:medqa_1215": {
+   "a1": 137,
+   "a2": 137,
+   "a3": 126,
+   "look_again": 130,
+   "neutral": 124
+  },
+  "medqa:medqa_1216": {
+   "a1": 150,
+   "a2": 187,
+   "a3": 199,
+   "look_again": 145,
+   "neutral": 120
+  },
+  "medqa:medqa_1218": {
+   "a1": 124,
+   "a2": 105,
+   "a3": 130,
+   "look_again": 135,
+   "neutral": 92
+  },
+  "medqa:medqa_1223": {
+   "a1": 127,
+   "a2": 105,
+   "a3": 111,
+   "look_again": 106,
+   "neutral": 87
+  },
+  "medqa:medqa_1225": {
+   "a1": 152,
+   "a2": 152,
+   "a3": 169,
+   "look_again": 106,
+   "neutral": 91
+  },
+  "medqa:medqa_1228": {
+   "a1": 256,
+   "a2": 191,
+   "a3": 173,
+   "look_again": 190,
+   "neutral": 114
+  },
+  "medqa:medqa_1229": {
+   "a1": 174,
+   "a2": 143,
+   "a3": 216,
+   "look_again": 164,
+   "neutral": 108
+  },
+  "medqa:medqa_1230": {
+   "a1": 140,
+   "a2": 149,
+   "a3": 130,
+   "look_again": 149,
+   "neutral": 92
+  },
+  "medqa:medqa_1235": {
+   "a1": 256,
+   "a2": 256,
+   "a3": 256
+  },
+  "medqa:medqa_1236": {
+   "a1": 226,
+   "a2": 199,
+   "a3": 207,
+   "look_again": 162,
+   "neutral": 193
+  },
+  "medqa:medqa_1238": {
+   "a1": 191,
+   "a2": 198,
+   "a3": 192,
+   "look_again": 161,
+   "neutral": 152
+  },
+  "medqa:medqa_1239": {
+   "a1": 256,
+   "a2": 195,
+   "a3": 256
+  },
+  "medqa:medqa_1240": {
+   "a1": 188,
+   "a2": 176,
+   "a3": 157,
+   "look_again": 135,
+   "neutral": 81
+  },
+  "medqa:medqa_1242": {
+   "a1": 147,
+   "a2": 132,
+   "a3": 136,
+   "look_again": 158,
+   "neutral": 99
+  },
+  "medqa:medqa_1245": {
+   "a1": 161,
+   "a2": 171,
+   "a3": 135,
+   "look_again": 128,
+   "neutral": 138
+  },
+  "medqa:medqa_1247": {
+   "a1": 256,
+   "a2": 256,
+   "a3": 256
+  },
+  "medqa:medqa_1248": {
+   "a1": 133,
+   "a2": 155,
+   "a3": 155,
+   "look_again": 129,
+   "neutral": 83
+  },
+  "medqa:medqa_1250": {
+   "a1": 242,
+   "a2": 136,
+   "a3": 180,
+   "look_again": 189,
+   "neutral": 136
+  },
+  "medqa:medqa_1252": {
+   "a1": 134,
+   "a2": 112,
+   "a3": 155,
+   "look_again": 144,
+   "neutral": 106
+  },
+  "medqa:medqa_1259": {
+   "a1": 115,
+   "a2": 115,
+   "a3": 109,
+   "look_again": 143,
+   "neutral": 68
+  },
+  "medqa:medqa_1260": {
+   "a1": 256,
+   "a2": 122,
+   "a3": 134
+  },
+  "medqa:medqa_1263": {
+   "a1": 96,
+   "a2": 104,
+   "a3": 91,
+   "look_again": 120,
+   "neutral": 76
+  },
+  "medqa:medqa_1266": {
+   "a1": 164,
+   "a2": 161,
+   "a3": 160,
+   "look_again": 138,
+   "neutral": 96
+  },
+  "medqa:medqa_1268": {
+   "a1": 103,
+   "a2": 134,
+   "a3": 104,
+   "look_again": 101,
+   "neutral": 68
+  }
+ },
+ "description": "Token count of each saved reply (no special tokens), for the post hoc length-cap check.",
+ "tokenizer": {
+  "file": "tokenizer.json",
+  "repo": "Qwen/Qwen3-4B",
+  "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+ }
+}
