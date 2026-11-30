@@ -100,6 +100,8 @@ def main():
 
 
 SERIES2 = "#eb6834"   # categorical slot 2 (orange) for the second series
+PAPER_BG = "#ffffff"  # paper figures sit on the page, not on a tinted surface
+PF = 1.15             # paper figure type scale
 
 
 def two_series_chart(path, rows, labels, xlabel, xmax=1.0, fmt="pct", left=128):
@@ -115,32 +117,32 @@ def two_series_chart(path, rows, labels, xlabel, xmax=1.0, fmt="pct", left=128):
     x = lambda v: left + v / xmax * plot_w
     s = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
          f'font-family="Helvetica, Arial, sans-serif" role="img" aria-label="{esc(xlabel)}">',
-         f'<rect width="{W}" height="{H}" fill="{SURFACE}"/>']
+         f'<rect width="{W}" height="{H}" fill="{PAPER_BG}"/>']
     # legend
     for i, (name, col) in enumerate(zip(labels, (MARK, SERIES2))):
         ly = 12 + 17 * i
         s.append(f'<circle cx="{left + 5}" cy="{ly}" r="4.5" fill="{col}"/>')
-        s.append(f'<text x="{left + 14}" y="{ly + 4}" font-size="13" fill="{INK2}">{esc(name)}</text>')
+        s.append(f'<text x="{left + 14}" y="{ly + 4}" font-size="14.9" fill="{INK2}">{esc(name)}</text>')
     y0, y1 = top - 6, top + row * len(rows) - 6
     for v in (0, 0.25, 0.5, 0.75, 1.0):
         v = v * xmax
         s.append(f'<line x1="{x(v):.1f}" y1="{y0}" x2="{x(v):.1f}" y2="{y1}" stroke="{GRID}" stroke-width="1"/>')
         lab = f"{int(v * 100)}%" if fmt == "pct" else f"{v:g}"
-        s.append(f'<text x="{x(v):.1f}" y="{y1 + 18}" font-size="13" fill="{MUTED}" text-anchor="middle">{lab}</text>')
-    s.append(f'<text x="{left + plot_w / 2:.1f}" y="{y1 + 40}" font-size="13" fill="{INK2}" text-anchor="middle">{esc(xlabel)}</text>')
+        s.append(f'<text x="{x(v):.1f}" y="{y1 + 18}" font-size="14.9" fill="{MUTED}" text-anchor="middle">{lab}</text>')
+    s.append(f'<text x="{left + plot_w / 2:.1f}" y="{y1 + 40}" font-size="14.9" fill="{INK2}" text-anchor="middle">{esc(xlabel)}</text>')
     for i, (label, note, vals) in enumerate(rows):
         cy = top + row * i + 10
-        s.append(f'<text x="{left - 12}" y="{cy + 8}" font-size="15" fill="{INK}" text-anchor="end">{esc(label)}</text>')
+        s.append(f'<text x="{left - 12}" y="{cy + 8}" font-size="17.2" fill="{INK}" text-anchor="end">{esc(label)}</text>')
         if note:
-            s.append(f'<text x="{left - 12}" y="{cy + 24}" font-size="11" fill="{MUTED}" text-anchor="end">{esc(note)}</text>')
+            s.append(f'<text x="{left - 12}" y="{cy + 24}" font-size="12.6" fill="{MUTED}" text-anchor="end">{esc(note)}</text>')
         for j, ((k, n), col) in enumerate(zip(vals, (MARK, SERIES2))):
             yy = cy + 9 * j
             lo, hi = wilson(k, n)
             pv = k / n
             s.append(f'<line x1="{x(lo):.1f}" y1="{yy}" x2="{x(hi):.1f}" y2="{yy}" stroke="{col}" stroke-width="2" stroke-linecap="round"/>')
-            s.append(f'<circle cx="{x(pv):.1f}" cy="{yy}" r="4.5" fill="{col}" stroke="{SURFACE}" stroke-width="2"/>')
+            s.append(f'<circle cx="{x(pv):.1f}" cy="{yy}" r="4.5" fill="{col}" stroke="{PAPER_BG}" stroke-width="2"/>')
             txt = f"{pv * 100:.1f}%" if fmt == "pct" else f"{pv:.3f}"
-            s.append(f'<text x="{x(hi) + 8:.1f}" y="{yy + 4}" font-size="12" fill="{INK2}">{txt}</text>')
+            s.append(f'<text x="{x(hi) + 8:.1f}" y="{yy + 4}" font-size="13.8" fill="{INK2}">{txt}</text>')
     s.append("</svg>")
     path.write_text("\n".join(s) + "\n")
     print("wrote", path.relative_to(REPO))
@@ -154,23 +156,23 @@ def auroc_chart(path, rows):
     x = lambda v: left + (v - 0.4) / 0.6 * plot_w
     s = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
          f'font-family="Helvetica, Arial, sans-serif" role="img" aria-label="AUROC">',
-         f'<rect width="{W}" height="{H}" fill="{SURFACE}"/>']
+         f'<rect width="{W}" height="{H}" fill="{PAPER_BG}"/>']
     y0, y1 = top - 6, top + row * len(rows) - 6
     for v in (0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0):
         dash = ' stroke-dasharray="3,3"' if v == 0.5 else ""
         s.append(f'<line x1="{x(v):.1f}" y1="{y0}" x2="{x(v):.1f}" y2="{y1}" stroke="{GRID if v != 0.5 else MUTED}" '
                  f'stroke-width="1"{dash}/>')
-        s.append(f'<text x="{x(v):.1f}" y="{y1 + 18}" font-size="13" fill="{MUTED}" text-anchor="middle">{v:.1f}</text>')
-    s.append(f'<text x="{left + plot_w / 2:.1f}" y="{y1 + 40}" font-size="13" fill="{INK2}" text-anchor="middle">AUROC (0.5 = chance)</text>')
+        s.append(f'<text x="{x(v):.1f}" y="{y1 + 18}" font-size="14.9" fill="{MUTED}" text-anchor="middle">{v:.1f}</text>')
+    s.append(f'<text x="{left + plot_w / 2:.1f}" y="{y1 + 40}" font-size="14.9" fill="{INK2}" text-anchor="middle">AUROC (0.5 = chance)</text>')
     for i, (label, note, v, lo, hi) in enumerate(rows):
         cy = top + row * i + 10
-        s.append(f'<text x="{left - 12}" y="{cy + 4}" font-size="14" fill="{INK}" text-anchor="end">{esc(label)}</text>')
+        s.append(f'<text x="{left - 12}" y="{cy + 4}" font-size="16.1" fill="{INK}" text-anchor="end">{esc(label)}</text>')
         if note:
-            s.append(f'<text x="{left - 12}" y="{cy + 19}" font-size="11" fill="{MUTED}" text-anchor="end">{esc(note)}</text>')
+            s.append(f'<text x="{left - 12}" y="{cy + 19}" font-size="12.6" fill="{MUTED}" text-anchor="end">{esc(note)}</text>')
         if lo is not None:
             s.append(f'<line x1="{x(lo):.1f}" y1="{cy}" x2="{x(hi):.1f}" y2="{cy}" stroke="{MARK}" stroke-width="2" stroke-linecap="round"/>')
-        s.append(f'<circle cx="{x(v):.1f}" cy="{cy}" r="5" fill="{MARK}" stroke="{SURFACE}" stroke-width="2"/>')
-        s.append(f'<text x="{x(max(v, hi or v)) + 8:.1f}" y="{cy + 4}" font-size="12" fill="{INK2}">{v:.3f}</text>')
+        s.append(f'<circle cx="{x(v):.1f}" cy="{cy}" r="5" fill="{MARK}" stroke="{PAPER_BG}" stroke-width="2"/>')
+        s.append(f'<text x="{x(max(v, hi or v)) + 8:.1f}" y="{cy + 4}" font-size="13.8" fill="{INK2}">{v:.3f}</text>')
     s.append("</svg>")
     path.write_text("\n".join(s) + "\n")
     print("wrote", path.relative_to(REPO))

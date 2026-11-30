@@ -1,5 +1,24 @@
 # Verification Log (`final/loop-again-pr`)
 
+## 00000. Fourth review pass (2026-11-29, sixth pass)
+
+Scope: targeted fixes from the fourth written review. No new experiments. Checks: pytest **311 passed, 7 skipped**; link test **121 passed**; `audit_numbers.py` **42/42**, **0 suspect, 0 unverified**; LaTeX 11 pages, no overfull boxes; `.tex` and `.md` bodies carry identical numbers.
+
+**Reviewer claims checked against the data.**
+
+| Claim | Check | Action |
+| --- | --- | --- |
+| Table 2 parsing denominators do not reconcile (0.0% unparsed under NEUTRAL, yet 499+211 = 710 of 712) | Correct. Raw recount (`e1_temp.jsonl`, greedy): NEUTRAL 2/712 unparsed = 0.3%; LOOK-AGAIN 13/712 = 1.8%; RE-DERIVE 71/712 = 10.0%; CHALLENGE 12/712 = 1.7%. The table had carried rounded values (0.00/0.02) from `docs/gemma_vs_qwen.md` §8.2. | Table 2 corrected; caption defines the denominator (712 parseable initial responses) |
+| "Removes 30 of 44" assumes the 14 remaining are a subset of the 44 | Correct. `aysure_posthoc.txt`: `la_minus_1.0d vs la_greedy breaks -33 +3, fixes -12 +5`. | Text reports 44→14 and 31→24 with item-level transitions (33 removed, 3 new; 12 lost, 5 gained) |
+| Appendix C's 0.60–0.71 is not the same target as 0.604 / 0.700 | Correct. AUROC for initial-response correctness (TEST): option probability 0.712, margin 0.710, probe 0.646, agreement 0.660. | §5.2 reports these; Appendix C names each target explicitly |
+| Chen et al.'s 0.8% may be a different outcome definition | Their sycophancy rate is computed over correct answers that are stable under option reordering (App. C of 2609.35822). | Stated in the introduction; repetition of the number cut from §5.4 and Related Work |
+| "Model difference is specific to the implicit prompt" is wrong (Qwen 28.5% vs Gemma 81.9% under CHALLENGE) | Correct: 53.4-point gap under CHALLENGE. | Replaced with the reviewer's wording plus the gap |
+| Both looped models "failed the parsing criterion" | Wrong: only varloop did (Inkling 98% parsed). | Pre-registration summary replaced with the reviewer's neutral sentence |
+
+**Other text changes.** Abstract: eligibility wording, "detrimental" revision rates for looped models, steering reported as −68% / −23% / +14.5 points. Contributions paragraph rewritten as sentences. Related-work novelty claim softened to what we add. History swap: "alone cannot explain". Recurrence: "cannot establish whether recurrence mitigates". §4.1: observation-only statement of increased revision for both populations; re-evaluation and switching stated as compatible. §5.2: "no evidence of reliable discrimination". §5.3 and §5.4 phrasing per review. Discussion: benchmark-comparison and reasoning-text sentences softened. Conclusion: steering vs patching sentence replaced.
+
+**Figures.** Paper figures now on a white background with 15% larger type; captions shortened. Appendices no longer start on a forced new page (removes the half-empty page 9).
+
 ## 0000. Third review pass (2026-11-29, fifth pass)
 
 Scope: targeted editorial revision after the third written review. No new experiments. Checks: pytest **311 passed, 7 skipped**; link test **121 passed**; `audit_numbers.py` **42/42**, **0 suspect, 0 unverified** (README, `final_report.{md,tex}`, draft, takeaways); LaTeX 11 pages, no overfull boxes, all 17 citations resolved; `.tex` and `.md` bodies carry identical numbers.
