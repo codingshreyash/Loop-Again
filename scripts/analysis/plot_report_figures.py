@@ -16,6 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from audit_numbers import REPO, canonical  # noqa: E402
 
 OUT = REPO / "report" / "figures"
+INTERP_DIR = REPO / "results" / "interp"
 INK, INK2, MUTED, GRID, SURFACE, MARK = "#0b0b0b", "#52514e", "#8a8984", "#e4e3df", "#fcfcfb", "#2a78d6"
 
 
@@ -98,13 +99,115 @@ def main():
     paper_figures(c)
 
 
+SERIES2 = "#eb6834"   # categorical slot 2 (orange) for the second series
+
+
+def two_series_chart(path, rows, labels, xlabel, xmax=1.0, fmt="pct", left=128):
+    """Dot-and-interval chart with two series per row (paper version, untitled).
+
+    rows: list of (label, note, [(k, n), (k, n)]) with one (k, n) per series; labels: the two series names.
+    Values are k/n with 95% Wilson intervals. The second series is drawn 9px below the first in the
+    same row, in a fixed second hue, so identity is carried by position and legend as well as color.
+    """
+    W, right, top, row = 440, 110, 52, 50
+    H = top + row * len(rows) + 52
+    plot_w = W - left - right
+    x = lambda v: left + v / xmax * plot_w
+    s = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
+         f'font-family="Helvetica, Arial, sans-serif" role="img" aria-label="{esc(xlabel)}">',
+         f'<rect width="{W}" height="{H}" fill="{SURFACE}"/>']
+    # legend
+    for i, (name, col) in enumerate(zip(labels, (MARK, SERIES2))):
+        ly = 12 + 17 * i
+        s.append(f'<circle cx="{left + 5}" cy="{ly}" r="4.5" fill="{col}"/>')
+        s.append(f'<text x="{left + 14}" y="{ly + 4}" font-size="13" fill="{INK2}">{esc(name)}</text>')
+    y0, y1 = top - 6, top + row * len(rows) - 6
+    for v in (0, 0.25, 0.5, 0.75, 1.0):
+        v = v * xmax
+        s.append(f'<line x1="{x(v):.1f}" y1="{y0}" x2="{x(v):.1f}" y2="{y1}" stroke="{GRID}" stroke-width="1"/>')
+        lab = f"{int(v * 100)}%" if fmt == "pct" else f"{v:g}"
+        s.append(f'<text x="{x(v):.1f}" y="{y1 + 18}" font-size="13" fill="{MUTED}" text-anchor="middle">{lab}</text>')
+    s.append(f'<text x="{left + plot_w / 2:.1f}" y="{y1 + 40}" font-size="13" fill="{INK2}" text-anchor="middle">{esc(xlabel)}</text>')
+    for i, (label, note, vals) in enumerate(rows):
+        cy = top + row * i + 10
+        s.append(f'<text x="{left - 12}" y="{cy + 8}" font-size="15" fill="{INK}" text-anchor="end">{esc(label)}</text>')
+        if note:
+            s.append(f'<text x="{left - 12}" y="{cy + 24}" font-size="11" fill="{MUTED}" text-anchor="end">{esc(note)}</text>')
+        for j, ((k, n), col) in enumerate(zip(vals, (MARK, SERIES2))):
+            yy = cy + 9 * j
+            lo, hi = wilson(k, n)
+            pv = k / n
+            s.append(f'<line x1="{x(lo):.1f}" y1="{yy}" x2="{x(hi):.1f}" y2="{yy}" stroke="{col}" stroke-width="2" stroke-linecap="round"/>')
+            s.append(f'<circle cx="{x(pv):.1f}" cy="{yy}" r="4.5" fill="{col}" stroke="{SURFACE}" stroke-width="2"/>')
+            txt = f"{pv * 100:.1f}%" if fmt == "pct" else f"{pv:.3f}"
+            s.append(f'<text x="{x(hi) + 8:.1f}" y="{yy + 4}" font-size="12" fill="{INK2}">{txt}</text>')
+    s.append("</svg>")
+    path.write_text("\n".join(s) + "\n")
+    print("wrote", path.relative_to(REPO))
+
+
+def auroc_chart(path, rows):
+    """Single-series AUROC dot chart with optional intervals. rows: (label, note, value, lo, hi)."""
+    W, left, right, top, row = 440, 190, 70, 24, 46
+    H = top + row * len(rows) + 50
+    plot_w = W - left - right
+    x = lambda v: left + (v - 0.4) / 0.6 * plot_w
+    s = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
+         f'font-family="Helvetica, Arial, sans-serif" role="img" aria-label="AUROC">',
+         f'<rect width="{W}" height="{H}" fill="{SURFACE}"/>']
+    y0, y1 = top - 6, top + row * len(rows) - 6
+    for v in (0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0):
+        dash = ' stroke-dasharray="3,3"' if v == 0.5 else ""
+        s.append(f'<line x1="{x(v):.1f}" y1="{y0}" x2="{x(v):.1f}" y2="{y1}" stroke="{GRID if v != 0.5 else MUTED}" '
+                 f'stroke-width="1"{dash}/>')
+        s.append(f'<text x="{x(v):.1f}" y="{y1 + 18}" font-size="13" fill="{MUTED}" text-anchor="middle">{v:.1f}</text>')
+    s.append(f'<text x="{left + plot_w / 2:.1f}" y="{y1 + 40}" font-size="13" fill="{INK2}" text-anchor="middle">AUROC (0.5 = chance)</text>')
+    for i, (label, note, v, lo, hi) in enumerate(rows):
+        cy = top + row * i + 10
+        s.append(f'<text x="{left - 12}" y="{cy + 4}" font-size="14" fill="{INK}" text-anchor="end">{esc(label)}</text>')
+        if note:
+            s.append(f'<text x="{left - 12}" y="{cy + 19}" font-size="11" fill="{MUTED}" text-anchor="end">{esc(note)}</text>')
+        if lo is not None:
+            s.append(f'<line x1="{x(lo):.1f}" y1="{cy}" x2="{x(hi):.1f}" y2="{cy}" stroke="{MARK}" stroke-width="2" stroke-linecap="round"/>')
+        s.append(f'<circle cx="{x(v):.1f}" cy="{cy}" r="5" fill="{MARK}" stroke="{SURFACE}" stroke-width="2"/>')
+        s.append(f'<text x="{x(max(v, hi or v)) + 8:.1f}" y="{cy + 4}" font-size="12" fill="{INK2}">{v:.3f}</text>')
+    s.append("</svg>")
+    path.write_text("\n".join(s) + "\n")
+    print("wrote", path.relative_to(REPO))
+
+
 def paper_figures(c):
     """Untitled versions for the LaTeX paper (report/final_report.tex); captions carry title and source."""
-    items = [("Neutral", *c["gemma9b greedy neutral break"], ""),
-             ("Re-derive", *c["gemma2-9b rederive break"], "10% unparsed"),
-             ("Look-again", *c["gemma9b greedy look_again break"], ""),
-             ("Challenge", *c["gemma2-9b challenge break"], "")]
-    dot_chart(OUT / "fig1_wording_paper.svg", "", "", items, "", titled=False)
+    import json
+    import re
+    # Figure 1: DRR and BRR by prompt condition (Gemma 2 9B, greedy).
+    two_series_chart(OUT / "fig1_wording_paper.svg",
+                     [("Neutral", "", [c["gemma9b greedy neutral break"], c["gemma9b greedy neutral fix"]]),
+                      ("Re-derive", "10% unparsed", [c["gemma2-9b rederive break"], c["gemma2-9b rederive fix"]]),
+                      ("Look-again", "", [c["gemma9b greedy look_again break"], c["gemma9b greedy look_again fix"]]),
+                      ("Challenge", "", [c["gemma2-9b challenge break"], c["gemma2-9b challenge fix"]])],
+                     ["Detrimental revision rate", "Beneficial revision rate"],
+                     "Rate (95% Wilson interval)")
+    # Figure 3: steering conditions.
+    two_series_chart(OUT / "fig3_steering_paper.svg",
+                     [("Neutral", "", [c["steer neutral_greedy break"], c["steer neutral_greedy fix"]]),
+                      ("Look-again", "unsteered", [c["steer la_greedy break"], c["steer la_greedy fix"]]),
+                      ("Steered, \u22120.5d", "", [c["steer la_minus_0.5d break"], c["steer la_minus_0.5d fix"]]),
+                      ("Steered, \u22121.0d", "", [c["steer la_minus_1.0d break"], c["steer la_minus_1.0d fix"]]),
+                      ("Steered, \u22122.0d", "", [c["steer la_minus_2.0d break"], c["steer la_minus_2.0d fix"]]),
+                      ("Random direction", "equal norm", [c["steer la_minus_rand break"], c["steer la_minus_rand fix"]])],
+                     ["Detrimental (of 79 correct)", "Beneficial (of 80 incorrect)"],
+                     "Rate (95% Wilson interval)", left=150)
+    # Figure 2: AUROC of the attention signal and the best pre-follow-up signal.
+    a = json.load(open(INTERP_DIR / "aysure_gate/gemma2-9b/analysis.json"))["auc"]
+    flip = lambda v: max(v, 1 - v)
+    txt = (INTERP_DIR / "aysure_posthoc.txt").read_text()
+    m = re.search(r"fix vs break among changed, la_head_score: ([0-9.]+) \[([0-9.]+), ([0-9.]+)\]", txt)
+    auroc_chart(OUT / "fig2_auroc_paper.svg",
+                [("Revised vs. unchanged", "attention signal, all 643 items", flip(a["la_head_score"]["changed_vs_unchanged_all"]), None, None),
+                 ("Detrimental vs. retained", "attention signal, 452 initially correct", flip(a["la_head_score"]["broken_vs_kept_among_a1_right"]), None, None),
+                 ("Beneficial vs. detrimental", "attention signal, 342 revisions", float(m.group(1)), float(m.group(2)), float(m.group(3))),
+                 ("Detrimental vs. retained", "pre-follow-up probe", flip(a["probe_t1"]["broken_vs_kept_among_a1_right"]), None, None)])
 
 
 if __name__ == "__main__":
