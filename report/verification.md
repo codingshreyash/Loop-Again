@@ -1,5 +1,23 @@
 # Verification Log (`final/loop-again-pr`)
 
+## 0000. Third review pass (2026-11-29, fifth pass)
+
+Scope: targeted editorial revision after the third written review. No new experiments. Checks: pytest **311 passed, 7 skipped**; link test **121 passed**; `audit_numbers.py` **42/42**, **0 suspect, 0 unverified** (README, `final_report.{md,tex}`, draft, takeaways); LaTeX 11 pages, no overfull boxes, all 17 citations resolved; `.tex` and `.md` bodies carry identical numbers.
+
+**Reviewer claims checked against the data.**
+
+| Claim | Check | Action |
+| --- | --- | --- |
+| Token budgets inconsistent between §3.4 and §4.1 | Not inconsistent: `MAX_NEW = {e1_temp: 256, e2_wording: 384}`; NEUTRAL/LOOK-AGAIN 256, RE-DERIVE and CHALLENGE 384. §4.1's "the other conditions" was imprecise. | Wording fixed in §3.4, §4.1 and Limitations |
+| Table 4 Inkling interval [0.0, 3.3] cannot be a bootstrap of 0/111 | Correct. `aysure_loop/mini/analysis.txt` bootstrap is [0.000, 0.000]; the table had mixed a Wilson bound into a bootstrap-labelled column. | All looped rows now Wilson: 3/87 [1.2, 9.7], 2/134 [0.4, 5.3], 1/132 [0.1, 4.2], 1/134 [0.1, 4.1], 0/111 [0.0, 3.3]; caption says Wilson |
+| Pre-reg decoding criterion reported for greedy only | Both settings exist (`docs/gemma_vs_qwen.md` §8.1): greedy +0.583 [0.537, 0.626], sampled +0.592 [0.545, 0.635]. | Both reported; outcome relabelled "Criterion met" |
+
+**Text changes.** Title given a descriptive subtitle (reviewer's recommendation). Abstract replaced with the reviewer's version (numbers verified: 44→14 of 79, 31→24 of 80; 0.993/0.525; 0.604 dropped from abstract). Intro no longer claims prior work uses only explicit disagreement; motivates with the Chen et al. 0.8% vs 59.1% gap (stated as different protocols); contributions restated without result summaries; recurrence result called inconclusive, not negative. Related work synthesized in one closing paragraph instead of per-paper positioning. "Revision" defined separately from DRR/BRR; incorrect-to-incorrect revisions excluded explicitly where the 0.525 AUROC appears. Varloop training distribution moved to a footnote. Pre-registration table and the amendment-timing note moved to Appendix A; outcomes relabelled consistently (Supported / Not supported for predictions; Criterion met / not met for rules). §4.1 reframed as "consistent with a prompt-induced tendency to revise" with an explicit statement that re-evaluation is not excluded; "not the product of the additional work" removed; "does not depend on greedy decoding" scoped to the two settings tested. History-swap speculation about "commitment" removed. "Neither looped model shows the effect" → "low detrimental revision rates". Binormal derivation moved to Appendix C; oracle gap (10.4 points) discussed. Patching restrictions stated once in the method paragraph; the pilot described as "no clear benefit over the random-head control". Steering described as partially selective (68% vs 23% reduction) with the Neutral comparison retained. Discussion rewritten around three implications (prompt-dependent evaluation, selective intervention, mechanistic uncertainty); conclusion replaced with the reviewer's version. Appendix B acknowledges the question-difficulty selection effect.
+
+**Figures.** Figure 1 now shows DRR and BRR per condition; new Figure 2 (AUROC comparison: 0.993, 0.992, 0.525 [0.455, 0.595], 0.604) read from `aysure_gate/gemma2-9b/analysis.json` and `aysure_posthoc.txt`; new Figure 3 (steering, all six conditions, both rates). All drawn by `scripts/analysis/plot_report_figures.py` from the audited counts; README figures byte-identical to before.
+
+**Not done.** The equal-sized band patching control still requires GPU `.pt` activations; the paper states its absence once (§5.3).
+
 ## 000. Second review pass (2026-11-29, fourth pass)
 
 Scope: changes from the second written review of the PDF. Checks: pytest **311 passed, 7 skipped**; link test **121 passed**; `audit_numbers.py` **42/42**, **0 suspect, 0 unverified** across README, `final_report.{md,tex}`, draft, takeaways; LaTeX 10 pages, no overfull boxes, all 17 citations resolved; `.tex` and `.md` bodies carry identical numbers.

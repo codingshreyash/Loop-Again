@@ -1,6 +1,6 @@
 # Loop Again: Docs Index
 
-Project: **Loop Again: 'Look Again' Re-asks Expose a Trained Cue, Not a Compute Limit**.
+Project: **Loop Again**. Earlier documents and the archived first README use a longer working title; the final report uses this one.
 This page lists every document in `docs/` with its status. It also has a [glossary of code names](#glossary-of-code-names). Start with **Active / Core**. Each result says if its test was pre-registered; everything else is exploratory.
 
 ---
@@ -9,7 +9,7 @@ This page lists every document in `docs/` with its status. It also has a [glossa
 
 | Document | Status | Summary |
 | --- | --- | --- |
-| [`takeaways.md`](takeaways.md) | `active` | Short summary of all findings: why "look again" acts as a trained cue rather than a compute limit. |
+| [`takeaways.md`](takeaways.md) | `active` | Short summary of all findings: in Gemma 2 9B, "look again" acts as a cue to switch answers rather than a request to re-check. |
 | [`gemma_vs_qwen.md`](gemma_vs_qwen.md) | `active` | Main re-ask experiment (the "contrast run"): why Gemma 2 breaks under "look again" (0.59) and Qwen3 does not (0.01). Decoding check, wording comparison, history swap. |
 | [`loop_prereg.md`](loop_prereg.md) | `active` | Pre-registered design and decision rules for the looped-transformer test (looped-model experiment: `TML-d24-varloop-research` and Inkling 2 Mini). |
 | [`loop_results.md`](loop_results.md) | `active` | Looped-transformer results: clean null on caving (<=3/87 breaks; Inkling 2 Mini 0/111) and accuracy gains from more passes (0.63 -> 0.80). |

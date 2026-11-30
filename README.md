@@ -244,7 +244,7 @@ Without `--yes` the script makes no calls; `--dry-run` prints the prompts. Never
   author = {Ranjan, Shreyash and Kizilbash, Insiah and Hunter, Haiden and Betron, Greg},
   year   = {2026},
   note   = {CS 1684, University of Pittsburgh},
-  url    = {https://github.com/codingshreyash/are-you-sure-about-that}
+  url    = {https://github.com/codingshreyash/Loop-Again}
 }
 ```
 
