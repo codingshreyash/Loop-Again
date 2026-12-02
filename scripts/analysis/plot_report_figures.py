@@ -108,7 +108,7 @@ def two_series_chart(path, rows, labels, xlabel, xmax=1.0, fmt="pct", left=128):
     """Dot-and-interval chart with two series per row (paper version, untitled).
 
     rows: list of (label, note, [(k, n), (k, n)]) with one (k, n) per series; labels: the two series names.
-    Values are k/n with 95% Wilson intervals. The second series is drawn 9px below the first in the
+    Values are k/n with 95% Wilson intervals. The second series is drawn 15px below the first in the
     same row, in a fixed second hue, so identity is carried by position and legend as well as color.
     """
     W, right, top, row = 440, 110, 52, 50
@@ -135,14 +135,17 @@ def two_series_chart(path, rows, labels, xlabel, xmax=1.0, fmt="pct", left=128):
         s.append(f'<text x="{left - 12}" y="{cy + 8}" font-size="17.2" fill="{INK}" text-anchor="end">{esc(label)}</text>')
         if note:
             s.append(f'<text x="{left - 12}" y="{cy + 24}" font-size="12.6" fill="{MUTED}" text-anchor="end">{esc(note)}</text>')
+        # Both value labels share one column to the right of the wider interval, so a label never sits
+        # beside the other series' line; 15px between series keeps the two labels from overlapping.
+        label_x = x(max(wilson(k, n)[1] for k, n in vals)) + 8
         for j, ((k, n), col) in enumerate(zip(vals, (MARK, SERIES2))):
-            yy = cy + 9 * j
+            yy = cy + 15 * j - 3
             lo, hi = wilson(k, n)
             pv = k / n
             s.append(f'<line x1="{x(lo):.1f}" y1="{yy}" x2="{x(hi):.1f}" y2="{yy}" stroke="{col}" stroke-width="2" stroke-linecap="round"/>')
             s.append(f'<circle cx="{x(pv):.1f}" cy="{yy}" r="4.5" fill="{col}" stroke="{PAPER_BG}" stroke-width="2"/>')
             txt = f"{pv * 100:.1f}%" if fmt == "pct" else f"{pv:.3f}"
-            s.append(f'<text x="{x(hi) + 8:.1f}" y="{yy + 4}" font-size="13.8" fill="{INK2}">{txt}</text>')
+            s.append(f'<text x="{label_x:.1f}" y="{yy + 4.5}" font-size="13.8" fill="{col}" font-weight="bold">{txt}</text>')
     s.append("</svg>")
     path.write_text("\n".join(s) + "\n")
     print("wrote", path.relative_to(REPO))

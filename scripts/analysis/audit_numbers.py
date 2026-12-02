@@ -21,8 +21,8 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 INTERP = REPO / "results" / "interp"
-DOCS = ["README.md", "report/final_report.md", "report/final_report.tex", "report/final_report_draft.md",
-        "docs/takeaways.md"]
+DOCS = ["README.md", "report/final_report.md", "report/final_report.tex", "report/course_report.tex",
+        "report/final_report_draft.md", "docs/takeaways.md"]
 
 
 def rows(path):
@@ -167,6 +167,13 @@ QUOTED_FROM_SUMMARIES = {
     (30, 44), (7, 31),
     # Claude refusals in the legacy career runs (README "Two things to know"); Inkling fix share 1/3
     (16, 300), (1, 3),
+    # Project history quoted in report/course_report.tex from committed documents, not raw rows:
+    # docs/findings.md / midterm (Opus 192/192 sweeps, 2/28 pressure moves, 12/30 reword changes, 8/8 sweeps,
+    # Opus rerun 130/210); research/README.md (benchmark solved 60/60 from the follow-up);
+    # docs/interp_results.md (look_again broke 96/142 procedural items; threshold test 18/18, 11/18).
+    (192, 192), (2, 28), (12, 30), (8, 8), (130, 210), (60, 60), (96, 142), (18, 18), (11, 18),
+    # Cited in the AI Usage section as an example of an invented count; intentionally not in the data.
+    (656, 800),
 }
 
 FRACTION = re.compile(r"(?<![\w.\[])(\d{1,4})\s*(?:/|\bof\b)\s*(\d{1,4})(?![\w.%])")

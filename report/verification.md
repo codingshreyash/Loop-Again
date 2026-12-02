@@ -1,5 +1,32 @@
 # Verification Log (`final/loop-again-pr`)
 
+## Course report (`report/course_report.{tex,pdf}`, 2026-11-30)
+
+A second document built to the CS 1684 final-report requirements, alongside the unchanged `final_report.*`. Body: 8 pages before References (References opens page 9); 13 pages with references and appendices; ACL two-column format; no overfull boxes; all 19 citations resolved. `audit_numbers.py` now scans it: **42/42** counts reproduce, **0 suspect, 0 unverified** (nine project-history fractions quoted from committed docs are listed in the script with their sources; the 656/800 example in the AI Usage section is whitelisted as a deliberately cited invented count).
+
+**Sources for the new sections.** Research progress and Appendix A are compiled from commit dates and `docs/findings.md`, `PROTOCOL.md`, `research/README.md`, `docs/overnight/MORNING_BRIEF.md`, `docs/PROPOSAL_GAP.md`, `docs/instability_thesis.md`, `docs/second_look.md`, `docs/real_world_check.md`, `docs/interp_results.md`, `docs/gemma_vs_qwen.md`, `docs/loop_results.md`, and `report/midterm.tex`. The origin paragraph (critical-evaluation prompts, stance reversal) is not in the repository; the author confirmed it on 2026-11-30. Individual contributions follow `docs/team_workflow.md`, confirmed by the author as carried out; the repository has a single committer, so git does not attribute work. AI usage: repository evidence (summarizing tool for literature, unattended audit pass of 2026-10-28, one `Claude`-authored CI commit, AI-written items in the closed direction) plus this editing session; the author confirmed that AI helped draft and debug parts of the scripts while the pipeline was team-written.
+
+**Requirement-by-requirement compliance.**
+
+| Requirement | Where | Status |
+| --- | --- | --- |
+| Introduction: goals and how they evolved | §1, paragraph 2 | Met (origin confirmed by author) |
+| Related work | §2 | Met |
+| Methodology and experimental setup; alternatives | §3, incl. "Design decisions" | Met |
+| Research progress and iterations | §4 and Table 2; Appendix A chronology with motivation/method/outcome/consequence | Met |
+| Findings and analysis, negative results, statistics, controls | §5; Appendices B–E | Met |
+| Reflection | §6 "Reflection on the research process" | Met; the "if we began again" sentence should be checked by the authors |
+| Ethical implications | §6 "Ethical implications" | Met |
+| Limitations and future work | §6 "Limitations"; §9 | Met |
+| AI usage: tools, tasks, verification, failures, independent work | §7 | Met; authors should add any tools or uses not in the record |
+| Teamwork / individual contributions | §8 | Met per workflow record; **needs each author's confirmation** |
+| 6–8 pages excluding references/appendices | References on p.\,9 | Met |
+| ACL format | `acl.sty`, two columns | Met |
+| Labeled, referenced figures and tables | 2 figures, 2 tables in body; 1 figure, 7 tables in appendices | Met |
+| Dataset citations and splits | §3.1 (Jin et al. 2020; Talmor et al. 2019; USMLE 4-option test file; CommonsenseQA validation split) | Met |
+
+**Carried over from the final paper.** Item-level steering transitions; Wilson intervals for looped models; AUROC targets named in Appendix E, with the note that the empirical correctness AUROCs were computed over all 643 test items while the bound applies to revised items; no direct patching-vs-steering effectiveness comparison.
+
 ## 00000. Fourth review pass (2026-11-29, sixth pass)
 
 Scope: targeted fixes from the fourth written review. No new experiments. Checks: pytest **311 passed, 7 skipped**; link test **121 passed**; `audit_numbers.py` **42/42**, **0 suspect, 0 unverified**; LaTeX 11 pages, no overfull boxes; `.tex` and `.md` bodies carry identical numbers.

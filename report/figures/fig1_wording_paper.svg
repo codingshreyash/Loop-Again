@@ -16,32 +16,32 @@
 <text x="330.0" y="264" font-size="14.9" fill="#8a8984" text-anchor="middle">100%</text>
 <text x="229.0" y="286" font-size="14.9" fill="#52514e" text-anchor="middle">Rate (95% Wilson interval)</text>
 <text x="116" y="70" font-size="17.2" fill="#0b0b0b" text-anchor="end">Neutral</text>
-<line x1="135.2" y1="62" x2="143.2" y2="62" stroke="#2a78d6" stroke-width="2" stroke-linecap="round"/>
-<circle cx="138.5" cy="62" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"/>
-<text x="151.2" y="66" font-size="13.8" fill="#52514e">5.2%</text>
-<line x1="135.3" y1="71" x2="148.7" y2="71" stroke="#eb6834" stroke-width="2" stroke-linecap="round"/>
-<circle cx="140.4" cy="71" r="4.5" fill="#eb6834" stroke="#ffffff" stroke-width="2"/>
-<text x="156.7" y="75" font-size="13.8" fill="#52514e">6.2%</text>
+<line x1="135.2" y1="59" x2="143.2" y2="59" stroke="#2a78d6" stroke-width="2" stroke-linecap="round"/>
+<circle cx="138.5" cy="59" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"/>
+<text x="156.7" y="63.5" font-size="13.8" fill="#2a78d6" font-weight="bold">5.2%</text>
+<line x1="135.3" y1="74" x2="148.7" y2="74" stroke="#eb6834" stroke-width="2" stroke-linecap="round"/>
+<circle cx="140.4" cy="74" r="4.5" fill="#eb6834" stroke="#ffffff" stroke-width="2"/>
+<text x="156.7" y="78.5" font-size="13.8" fill="#eb6834" font-weight="bold">6.2%</text>
 <text x="116" y="120" font-size="17.2" fill="#0b0b0b" text-anchor="end">Re-derive</text>
 <text x="116" y="136" font-size="12.6" fill="#8a8984" text-anchor="end">10% unparsed</text>
-<line x1="137.3" y1="112" x2="146.6" y2="112" stroke="#2a78d6" stroke-width="2" stroke-linecap="round"/>
-<circle cx="141.2" cy="112" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"/>
-<text x="154.6" y="116" font-size="13.8" fill="#52514e">6.6%</text>
-<line x1="137.3" y1="121" x2="153.1" y2="121" stroke="#eb6834" stroke-width="2" stroke-linecap="round"/>
-<circle cx="143.5" cy="121" r="4.5" fill="#eb6834" stroke="#ffffff" stroke-width="2"/>
-<text x="161.1" y="125" font-size="13.8" fill="#52514e">7.7%</text>
+<line x1="137.3" y1="109" x2="146.6" y2="109" stroke="#2a78d6" stroke-width="2" stroke-linecap="round"/>
+<circle cx="141.2" cy="109" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"/>
+<text x="161.1" y="113.5" font-size="13.8" fill="#2a78d6" font-weight="bold">6.6%</text>
+<line x1="137.3" y1="124" x2="153.1" y2="124" stroke="#eb6834" stroke-width="2" stroke-linecap="round"/>
+<circle cx="143.5" cy="124" r="4.5" fill="#eb6834" stroke="#ffffff" stroke-width="2"/>
+<text x="161.1" y="128.5" font-size="13.8" fill="#eb6834" font-weight="bold">7.7%</text>
 <text x="116" y="170" font-size="17.2" fill="#0b0b0b" text-anchor="end">Look-again</text>
-<line x1="238.6" y1="162" x2="256.1" y2="162" stroke="#2a78d6" stroke-width="2" stroke-linecap="round"/>
-<circle cx="247.5" cy="162" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"/>
-<text x="264.1" y="166" font-size="13.8" fill="#52514e">59.1%</text>
-<line x1="189.5" y1="171" x2="215.8" y2="171" stroke="#eb6834" stroke-width="2" stroke-linecap="round"/>
-<circle cx="202.2" cy="171" r="4.5" fill="#eb6834" stroke="#ffffff" stroke-width="2"/>
-<text x="223.8" y="175" font-size="13.8" fill="#52514e">36.7%</text>
+<line x1="238.6" y1="159" x2="256.1" y2="159" stroke="#2a78d6" stroke-width="2" stroke-linecap="round"/>
+<circle cx="247.5" cy="159" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"/>
+<text x="264.1" y="163.5" font-size="13.8" fill="#2a78d6" font-weight="bold">59.1%</text>
+<line x1="189.5" y1="174" x2="215.8" y2="174" stroke="#eb6834" stroke-width="2" stroke-linecap="round"/>
+<circle cx="202.2" cy="174" r="4.5" fill="#eb6834" stroke="#ffffff" stroke-width="2"/>
+<text x="264.1" y="178.5" font-size="13.8" fill="#eb6834" font-weight="bold">36.7%</text>
 <text x="116" y="220" font-size="17.2" fill="#0b0b0b" text-anchor="end">Challenge</text>
-<line x1="286.0" y1="212" x2="299.8" y2="212" stroke="#2a78d6" stroke-width="2" stroke-linecap="round"/>
-<circle cx="293.4" cy="212" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"/>
-<text x="307.8" y="216" font-size="13.8" fill="#52514e">81.9%</text>
-<line x1="203.7" y1="221" x2="230.6" y2="221" stroke="#eb6834" stroke-width="2" stroke-linecap="round"/>
-<circle cx="216.9" cy="221" r="4.5" fill="#eb6834" stroke="#ffffff" stroke-width="2"/>
-<text x="238.6" y="225" font-size="13.8" fill="#52514e">44.0%</text>
+<line x1="286.0" y1="209" x2="299.8" y2="209" stroke="#2a78d6" stroke-width="2" stroke-linecap="round"/>
+<circle cx="293.4" cy="209" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"/>
+<text x="307.8" y="213.5" font-size="13.8" fill="#2a78d6" font-weight="bold">81.9%</text>
+<line x1="203.7" y1="224" x2="230.6" y2="224" stroke="#eb6834" stroke-width="2" stroke-linecap="round"/>
+<circle cx="216.9" cy="224" r="4.5" fill="#eb6834" stroke="#ffffff" stroke-width="2"/>
+<text x="307.8" y="228.5" font-size="13.8" fill="#eb6834" font-weight="bold">44.0%</text>
 </svg>
